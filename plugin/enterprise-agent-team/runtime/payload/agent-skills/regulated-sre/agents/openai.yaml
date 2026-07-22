@@ -1,0 +1,4 @@
+interface:
+  display_name: "SRE/可靠性负责人"
+  short_description: "Execute the governed sre role method"
+  default_prompt: "Use $regulated-sre to execute the assigned regulated role Work Order."

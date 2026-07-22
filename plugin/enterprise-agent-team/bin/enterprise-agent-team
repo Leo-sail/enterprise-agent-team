@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+PLUGIN_ROOT=$(CDPATH= cd -P -- "$(dirname -- "$0")/.." && pwd)
+PYTHON="$PLUGIN_ROOT/runtime/payload/python/bin/python3.12"
+if [ ! -x "$PYTHON" ]; then
+  printf '%s\n' 'The self-contained Enterprise Agent Team runtime is missing or not executable.' >&2
+  exit 1
+fi
+exec "$PYTHON" -B -I "$PLUGIN_ROOT/skills/enterprise-delivery/scripts/agent_team_client.py" "$@"

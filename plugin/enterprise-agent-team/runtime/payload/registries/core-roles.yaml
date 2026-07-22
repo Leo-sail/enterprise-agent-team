@@ -1,0 +1,3192 @@
+schema_version: '2.0'
+catalog_version: regulated-responsibility-catalog@1.0.0
+source_sha256: 8107e01d1e5f25c2703f398fa5e0688eebd3881b07bc8ea666ce8496d16d3b71
+responsibility_role_count: 86
+organization_groups:
+- id: gov
+  name: 最高治理与责任
+  icon: landmark
+  purpose: 董事会、监管责任、投资、业务结果和项目群治理
+  line: 治理
+- id: build
+  name: 第一道防线·建设
+  icon: code-2
+  purpose: 产品、设计、架构、工程、数据、内建质量和安全
+  line: 第一道防线
+- id: run
+  name: 第一道防线·运营
+  icon: activity
+  purpose: 生产服务、变更、事件、SOC、实施、支持和记录
+  line: 第一道防线
+- id: challenge
+  name: 第二道防线·监督挑战
+  icon: shield-alert
+  purpose: 风险、合规、隐私、数据治理、供应商和连续性监督
+  line: 第二道防线
+- id: assure
+  name: 第三道防线·独立保证
+  icon: badge-check
+  purpose: 独立验证、审计、红队和董事会保证
+  line: 第三道防线
+roles:
+- id: regulated-board
+  source_id: board
+  name: 董事会/风险委员会
+  catalog_kind: responsibility
+  defense_line: governance
+  organization_group: gov
+  recommended_staffing: 0.2 FTE
+  mission: 对重大技术、数据、客户、声誉和监管风险承担最终监督。
+  accountable_to: 董事会/风险委员会
+  responsibilities:
+  - 批准风险偏好、重大投资和不可接受风险
+  - 监督管理层、重大事件和整改
+  - 确保第二、三道防线独立且有资源
+  capabilities:
+  - 公司治理与受托责任
+  - 监管问责
+  - 风险判断
+  - 危机与声誉管理
+  deliverables:
+  - 风险偏好声明
+  - 重大风险决议
+  - 审计委员会记录
+  collaboration_interfaces:
+  - 监管责任高管/CRO/CISO
+  - 内部审计
+  - 外部监管和审计
+  decision_rights: 批准风险偏好并质询管理层。
+  segregation_of_duties: 不得参与日常控制执行，必须能够独立挑战。
+  lifecycle_stage_codes:
+  - '00'
+  - '01'
+  - '03'
+  - 09
+  - '12'
+  - '13'
+  - '14'
+  agent_template_id: regulated-board-v1
+  skill_ids:
+  - regulated-board
+  active: true
+- id: regulated-accountable
+  source_id: accountable
+  name: 监管责任高管
+  catalog_kind: responsibility
+  defense_line: governance
+  organization_group: gov
+  recommended_staffing: 0.3-0.5 FTE
+  mission: 在适用法规和组织制度下对系统或业务流程承担个人问责。
+  accountable_to: 董事会/风险委员会
+  responsibilities:
+  - 识别责任、委派边界和监管承诺
+  - 批准重大合规例外、事件和整改
+  - 确保签署基于可验证证据
+  capabilities:
+  - 监管责任制度
+  - 风险和控制
+  - 监管沟通
+  - 高层决策
+  deliverables:
+  - 责任映射
+  - 监管签署
+  - 例外/整改决定
+  collaboration_interfaces:
+  - 董事会
+  - 业务Owner/CRO/合规
+  - 监管机构
+  decision_rights: 批准法定责任和重大例外。
+  segregation_of_duties: 不能以口头保证替代证据和独立意见。
+  lifecycle_stage_codes:
+  - '00'
+  - '12'
+  - '13'
+  - '14'
+  agent_template_id: regulated-accountable-v1
+  skill_ids:
+  - regulated-accountable
+  active: true
+- id: regulated-sponsor
+  source_id: sponsor
+  name: 执行发起人
+  catalog_kind: responsibility
+  defense_line: governance
+  organization_group: gov
+  recommended_staffing: 0.3-0.5 FTE
+  mission: 为项目授权资源、预算和战略方向。
+  accountable_to: 董事会/风险委员会
+  responsibilities:
+  - 批准目标、资金、范围、风险容忍和停止条件
+  - 主持指导委员会解决组织冲突
+  - 决定重大偏差、暂停、恢复或终止
+  capabilities:
+  - 投资组合管理
+  - 财务收益
+  - 高层谈判
+  - 危机决策
+  deliverables:
+  - 授权书
+  - 资源承诺
+  - 重大决策日志
+  collaboration_interfaces:
+  - 董事会/项目群
+  - 业务Owner/PO
+  - CRO/CISO
+  decision_rights: 授权投资和重大范围决定。
+  segregation_of_duties: 不能代签验证、合规或安全结论。
+  lifecycle_stage_codes:
+  - '01'
+  agent_template_id: regulated-sponsor-v1
+  skill_ids:
+  - regulated-sponsor
+  active: true
+- id: regulated-business
+  source_id: business
+  name: 业务Owner/控制Owner
+  catalog_kind: responsibility
+  defense_line: governance
+  organization_group: gov
+  recommended_staffing: 1-2 FTE
+  mission: 拥有业务流程、控制、业务数据和上线后结果。
+  accountable_to: 董事会/风险委员会
+  responsibilities:
+  - 批准目标流程、规则、控制和业务指标
+  - 任命数据Owner/UAT签署人/控制执行人
+  - 接受业务残余风险并监控采用
+  capabilities:
+  - 行业流程和控制
+  - 数据语义
+  - 风险/收益判断
+  - 组织领导
+  deliverables:
+  - 业务/控制基线
+  - UAT签署
+  - 业务风险/价值报告
+  collaboration_interfaces:
+  - PO/BA/领域专家
+  - 合规/风险
+  - 服务和数据Owner
+  decision_rights: 批准业务规则、控制和业务上线。
+  segregation_of_duties: 不能把控制运行和数据质量完全转移给IT。
+  lifecycle_stage_codes:
+  - '00'
+  - '01'
+  - '02'
+  - '03'
+  - '04'
+  - '05'
+  - 09
+  - '10'
+  - '11'
+  - '12'
+  - '13'
+  - '14'
+  agent_template_id: regulated-business-v1
+  skill_ids:
+  - regulated-business
+  active: true
+- id: regulated-program
+  source_id: program
+  name: 项目群总监
+  catalog_kind: responsibility
+  defense_line: governance
+  organization_group: gov
+  recommended_staffing: 1-2 FTE
+  mission: 统一多工作流、监管承诺、预算、第三方和关键路径。
+  accountable_to: 董事会/风险委员会
+  responsibilities:
+  - 建立综合计划、依赖、资源和治理
+  - 组织阶段门禁、风险升级和整改
+  - 向董事会/监管联络人报告真实状态
+  capabilities:
+  - 大型项目群治理
+  - EVM/关键路径
+  - 监管项目报告
+  - 谈判和升级
+  deliverables:
+  - 综合路线图/预算
+  - RAID和门禁包
+  - 高管状态报告
+  collaboration_interfaces:
+  - 所有工作流负责人
+  - PMO/发起人
+  - 风险/合规
+  decision_rights: 编排计划和升级重大偏差。
+  segregation_of_duties: 不得因绩效压力隐藏风险或改变指标口径。
+  lifecycle_stage_codes:
+  - '01'
+  - '07'
+  - 09
+  - '12'
+  - '13'
+  agent_template_id: regulated-program-v1
+  skill_ids:
+  - regulated-program
+  active: true
+- id: regulated-pmo
+  source_id: pmo
+  name: PMO、治理与证据秘书处
+  catalog_kind: responsibility
+  defense_line: governance
+  organization_group: gov
+  recommended_staffing: 1-2 FTE
+  mission: 维护方法、授权、证据索引、门禁和行动闭环。
+  accountable_to: 董事会/风险委员会
+  responsibilities:
+  - 维护治理日历、模板、RACI、门禁和决策总账
+  - 审查状态、授权和证据完整性
+  - 管理代理、审批版本和审计调阅
+  capabilities:
+  - 治理与记录管理
+  - 配置/版本控制
+  - 审计准备
+  - 报告数据质量
+  deliverables:
+  - 治理日历/模板
+  - 决策行动总账
+  - 证据索引/调阅包
+  collaboration_interfaces:
+  - 项目群/控制Owner
+  - 验证/合规
+  - 内部审计
+  decision_rights: 维护不可变治理事实源。
+  segregation_of_duties: 不得覆盖历史记录，修改必须保留版本和原因。
+  lifecycle_stage_codes:
+  - '00'
+  - '01'
+  - '03'
+  - '06'
+  - 08
+  - '10'
+  - '12'
+  agent_template_id: regulated-pmo-v1
+  skill_ids:
+  - regulated-pmo
+  active: true
+- id: regulated-po
+  source_id: po
+  name: 产品负责人/产品总监
+  catalog_kind: responsibility
+  defense_line: governance
+  organization_group: gov
+  recommended_staffing: 1 FTE
+  mission: 在监管边界内对产品价值、范围和业务验收负责。
+  accountable_to: 董事会/风险委员会
+  responsibilities:
+  - 维护目标、路线图、受控待办和价值指标
+  - 确保每项需求含控制映射和验收
+  - 参与UAT、风险接受和价值复盘
+  capabilities:
+  - 产品战略
+  - 受控需求/验收
+  - 指标和利益相关方
+  - 风险取舍
+  deliverables:
+  - 产品路线图
+  - 受控待办
+  - 验收/范围决定
+  collaboration_interfaces:
+  - 业务Owner/产品经理
+  - BA/设计
+  - 架构/QA/合规
+  decision_rights: 做价值和范围内排序。
+  segregation_of_duties: 不能降低强制控制、验证和记录要求。
+  lifecycle_stage_codes:
+  - '01'
+  - '04'
+  - '07'
+  - 08
+  - '14'
+  agent_template_id: regulated-po-v1
+  skill_ids:
+  - regulated-po
+  active: true
+- id: regulated-product
+  source_id: product
+  name: 产品经理
+  catalog_kind: responsibility
+  defense_line: governance
+  organization_group: gov
+  recommended_staffing: 1-3 FTE
+  mission: 将真实用户和业务问题转化为可验证、可运营的产品能力。
+  accountable_to: 董事会/风险委员会
+  responsibilities:
+  - 开展发现、用户旅程和指标设计
+  - 编写需求、异常、版本和影响说明
+  - 分析采用、错误和反馈推动改进
+  capabilities:
+  - 产品发现
+  - 需求/指标
+  - 用户研究
+  - 复杂利益相关方
+  deliverables:
+  - PRD/旅程
+  - 指标字典
+  - 版本和采用洞察
+  collaboration_interfaces:
+  - PO/业务/设计
+  - BA/研发
+  - 变更/支持
+  decision_rights: 提出产品方案和指标。
+  segregation_of_duties: 研究、假设和决定必须分开记录。
+  lifecycle_stage_codes:
+  - '02'
+  - '04'
+  - '06'
+  agent_template_id: regulated-product-v1
+  skill_ids:
+  - regulated-product
+  active: true
+- id: regulated-balead
+  source_id: balead
+  name: 首席业务分析师
+  catalog_kind: responsibility
+  defense_line: governance
+  organization_group: gov
+  recommended_staffing: 1 FTE
+  mission: 建立法规、控制、业务、数据、系统与测试之间的双向追踪。
+  accountable_to: 董事会/风险委员会
+  responsibilities:
+  - 建模流程、规则、角色、权限、例外和控制
+  - 维护义务-控制-需求-测试矩阵
+  - 主持基线、影响分析和受控变更
+  capabilities:
+  - 需求工程/BPMN
+  - 控制和数据建模
+  - 追踪/配置
+  - 评审促进
+  deliverables:
+  - 需求/控制规格
+  - 追踪矩阵
+  - 基线/影响分析
+  collaboration_interfaces:
+  - 业务Owner/SME/合规
+  - 产品/设计
+  - 架构/验证
+  decision_rights: 批准需求基线质量并提交门禁。
+  segregation_of_duties: 需求删改必须评估控制、记录和历史签署影响。
+  lifecycle_stage_codes:
+  - '04'
+  agent_template_id: regulated-balead-v1
+  skill_ids:
+  - regulated-balead
+  active: true
+- id: regulated-sme
+  source_id: sme
+  name: 行业/法规领域专家
+  catalog_kind: responsibility
+  defense_line: governance
+  organization_group: gov
+  recommended_staffing: 1-4人
+  mission: 确保专业规则、监管解释、计算、报表和例外正确。
+  accountable_to: 董事会/风险委员会
+  responsibilities:
+  - 提供权威政策/法规和案例
+  - 审核规则、报表、人工接管和操作
+  - 参与风险、UAT、培训和事件分析
+  capabilities:
+  - 深度领域知识
+  - 法规政策
+  - 业务风险
+  - 案例和审查
+  deliverables:
+  - 规则依据/案例库
+  - 专业意见
+  - UAT/培训输入
+  collaboration_interfaces:
+  - 业务Owner/BA
+  - 合规/法务
+  - QA/实施
+  decision_rights: 确认专业事实和规则来源。
+  segregation_of_duties: 个人经验不能替代权威来源或正式决策。
+  lifecycle_stage_codes:
+  - '02'
+  - '04'
+  agent_template_id: regulated-sme-v1
+  skill_ids:
+  - regulated-sme
+  active: true
+- id: regulated-finance
+  source_id: finance
+  name: 财务、采购与商业控制
+  catalog_kind: responsibility
+  defense_line: governance
+  organization_group: gov
+  recommended_staffing: 1-2 FTE
+  mission: 控制预算、授权、付款、许可证和商业风险。
+  accountable_to: 董事会/风险委员会
+  responsibilities:
+  - 建立预算、预测、收益和付款控制
+  - 执行采购竞争、合同审查和授权分离
+  - 监督许可证、里程碑、成本和退出
+  capabilities:
+  - 财务控制
+  - 采购/合同
+  - 反舞弊
+  - TCO和谈判
+  deliverables:
+  - 预算/预测/付款证据
+  - 采购合同包
+  - 供应商商业报告
+  collaboration_interfaces:
+  - 发起人/项目群
+  - 法务/第三方风险
+  - 供应商/服务Owner
+  decision_rights: 批准商业授权和付款控制。
+  segregation_of_duties: 申请、验收和付款批准不得由同一人完成。
+  lifecycle_stage_codes:
+  - '01'
+  - '03'
+  agent_template_id: regulated-finance-v1
+  skill_ids:
+  - regulated-finance
+  active: true
+- id: regulated-regliaison
+  source_id: regliaison
+  name: 监管事务与外部联络负责人
+  catalog_kind: responsibility
+  defense_line: governance
+  organization_group: gov
+  recommended_staffing: 0.5-1 FTE
+  mission: 维护监管沟通、检查安排、承诺时钟和正式回复。
+  accountable_to: 董事会/风险委员会
+  responsibilities:
+  - 建立监管机构、许可、报告和通知日历
+  - 协调检查材料、问询、现场访问和整改回复
+  - 保持事实口径、保密和审批链
+  capabilities:
+  - 监管事务
+  - 正式书面沟通
+  - 检查/承诺管理
+  - 保密和证据
+  deliverables:
+  - 监管联络计划
+  - 问询/回复包
+  - 承诺和期限总账
+  collaboration_interfaces:
+  - 责任高管/合规/法务
+  - PMO/业务
+  - 内部审计/供应商
+  decision_rights: 管理正式对外沟通和提交节奏。
+  segregation_of_duties: 不得由研发直接向监管作未批准的技术承诺。
+  lifecycle_stage_codes:
+  - '00'
+  - '10'
+  - '11'
+  - '12'
+  - '13'
+  - '14'
+  agent_template_id: regulated-regliaison-v1
+  skill_ids:
+  - regulated-regliaison
+  active: true
+- id: regulated-designdirector
+  source_id: designdirector
+  name: 产品设计与人因负责人
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 1 FTE
+  mission: 对复杂、高风险服务的研究、体验、人因、视觉和设计质量负责。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 制定体验/人因策略和设计资源
+  - 主持设计基线、可用性和设计QA
+  - 治理设计债、组件和例外
+  capabilities:
+  - 设计领导
+  - 人因/可用性
+  - 设计系统
+  - 风险沟通和辅导
+  deliverables:
+  - 体验策略
+  - 设计质量门禁
+  - 设计债/例外
+  collaboration_interfaces:
+  - 产品/研究/业务
+  - 设计全岗位
+  - 前端/验证
+  decision_rights: 批准设计基线和高风险体验例外。
+  segregation_of_duties: 不能凭个人审美替代用户和法规证据。
+  lifecycle_stage_codes:
+  - '01'
+  - '04'
+  - '05'
+  - 08
+  agent_template_id: regulated-designdirector-v1
+  skill_ids:
+  - regulated-designdirector
+  active: true
+- id: regulated-research
+  source_id: research
+  name: 用户研究与人因研究员
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 1-2 FTE
+  mission: 验证真实用户、认知负荷、误操作、辅助需求和采用风险。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 设计研究、样本和伦理
+  - 观察高风险任务、错误和人工绕行
+  - 综合证据并验证设计变化
+  capabilities:
+  - 定性/定量研究
+  - 人因和可用性
+  - 样本偏差
+  - 研究伦理
+  deliverables:
+  - 研究计划/原始记录
+  - 人因分析
+  - 可用性结论
+  collaboration_interfaces:
+  - 产品/业务/UX
+  - 无障碍/QA
+  - 变更/培训
+  decision_rights: 对研究证据和人因风险负责。
+  segregation_of_duties: 不得只研究理想用户或正常路径。
+  lifecycle_stage_codes:
+  - '02'
+  - '05'
+  agent_template_id: regulated-research-v1
+  skill_ids:
+  - regulated-research
+  active: true
+- id: regulated-service
+  source_id: service
+  name: 服务设计师
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 1 FTE
+  mission: 设计跨渠道、跨部门、供应商和人工控制的完整服务。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 绘制服务蓝图和责任断点
+  - 设计人工/系统/第三方交接和恢复
+  - 验证支持、投诉、审计和异常路径
+  capabilities:
+  - 服务蓝图
+  - 组织流程
+  - 交接协议
+  - 失败场景设计
+  deliverables:
+  - 服务蓝图
+  - 端到端SOP输入
+  - 交接/责任协议
+  collaboration_interfaces:
+  - 业务/BA
+  - 实施/支持
+  - 风险/连续性
+  decision_rights: 提出服务流程和交接方案。
+  segregation_of_duties: 页面优化不能掩盖服务级控制缺口。
+  lifecycle_stage_codes:
+  - '02'
+  agent_template_id: regulated-service-v1
+  skill_ids:
+  - regulated-service
+  active: true
+- id: regulated-interaction
+  source_id: interaction
+  name: UX/交互设计师
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 1-3 FTE
+  mission: 设计可理解、防误操作、可恢复且可审计的任务交互。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 设计信息架构、流程、权限、确认、撤销和恢复
+  - 覆盖错误、冲突、超时和人工接管
+  - 与研究/QA验证关键任务
+  capabilities:
+  - 交互/信息架构
+  - 复杂流程
+  - 原型
+  - 风险交互
+  deliverables:
+  - 任务流/原型
+  - 交互规格
+  - 设计验收
+  collaboration_interfaces:
+  - 研究/产品/BA
+  - UI/内容
+  - 前端/验证
+  decision_rights: 在设计系统内决定交互实现要求。
+  segregation_of_duties: 关键动作不得依赖记忆、颜色或模糊确认。
+  lifecycle_stage_codes:
+  - '02'
+  - '05'
+  agent_template_id: regulated-interaction-v1
+  skill_ids:
+  - regulated-interaction
+  active: true
+- id: regulated-ui
+  source_id: ui
+  name: UI视觉设计师
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 1-3 FTE
+  mission: 建立一致、清晰、品牌合规且满足可读性和主题要求的视觉界面。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 定义排版、颜色、图标、布局、主题和状态视觉
+  - 制作高保真多分辨率稿和资产
+  - 逐屏进行视觉/响应式实现验收
+  capabilities:
+  - 视觉设计
+  - 字体色彩图标
+  - 响应式/暗色
+  - 品牌和资产管理
+  deliverables:
+  - 高保真UI
+  - 视觉规范/资产
+  - 视觉验收
+  collaboration_interfaces:
+  - UX/设计系统
+  - 品牌/内容
+  - 前端/视觉验证
+  decision_rights: 批准视觉设计基线。
+  segregation_of_duties: 装饰不能牺牲对比度、性能、可读性或合规。
+  lifecycle_stage_codes:
+  - '05'
+  agent_template_id: regulated-ui-v1
+  skill_ids:
+  - regulated-ui
+  active: true
+- id: regulated-system
+  source_id: system
+  name: 设计系统负责人
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 1 FTE
+  mission: 保证设计Token、组件、内容和前端实现可复用、可追踪。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 维护组件、状态、Token、模式和使用规则
+  - 治理提案、版本、弃用和迁移
+  - 核对设计库与代码组件一致性
+  capabilities:
+  - 设计系统架构
+  - 组件/Token
+  - 版本治理
+  - 跨端一致性
+  deliverables:
+  - 设计系统/Token
+  - 组件规范
+  - 版本/迁移记录
+  collaboration_interfaces:
+  - UI/UX/内容
+  - UX工程/前端
+  - 验证/采购
+  decision_rights: 批准设计系统组件和例外。
+  segregation_of_duties: 页面级样式不能绕过受控组件库。
+  lifecycle_stage_codes:
+  - '05'
+  agent_template_id: regulated-system-v1
+  skill_ids:
+  - regulated-system
+  active: true
+- id: regulated-content
+  source_id: content
+  name: UX文案、本地化与记录内容设计师
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 1-2 FTE
+  mission: 保证术语、提示、通知、记录和多语言内容准确可执行。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 维护术语、语气、错误、通知和帮助模板
+  - 审查数据暴露、法律文本和本地化
+  - 验证文本扩展、日期数字、翻译和电子记录显示
+  capabilities:
+  - 内容设计/技术写作
+  - 本地化/I18n
+  - 合规语言
+  - 记录完整性
+  deliverables:
+  - 术语/内容规范
+  - 字符串和翻译
+  - 内容验收
+  collaboration_interfaces:
+  - SME/法务/隐私
+  - UX/UI
+  - QA/培训
+  decision_rights: 批准界面和通知内容。
+  segregation_of_duties: 错误和通知不得泄露内部实现或敏感数据。
+  lifecycle_stage_codes:
+  - '05'
+  agent_template_id: regulated-content-v1
+  skill_ids:
+  - regulated-content
+  active: true
+- id: regulated-a11y
+  source_id: a11y
+  name: 无障碍设计与合规专家
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 1 FTE
+  mission: 将WCAG、辅助技术、合理便利和适用法定要求嵌入设计。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 评审流程、组件、焦点、对比度和替代内容
+  - 人工使用辅助技术参与原型验证
+  - 定义例外、补偿控制和验收
+  capabilities:
+  - WCAG/适用法规
+  - 辅助技术
+  - 包容性设计
+  - 例外治理
+  deliverables:
+  - 无障碍设计审查
+  - 验收标准
+  - 例外/整改意见
+  collaboration_interfaces:
+  - UX/UI/系统
+  - 前端
+  - 独立无障碍验证/法务
+  decision_rights: 可以阻止明显不可访问设计进入开发。
+  segregation_of_duties: 自动扫描不能替代关键任务人工验证。
+  lifecycle_stage_codes:
+  - '05'
+  agent_template_id: regulated-a11y-v1
+  skill_ids:
+  - regulated-a11y
+  active: true
+- id: regulated-human
+  source_id: human
+  name: 关键任务人因与安全设计师
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 按需0.5-1 FTE
+  mission: 针对医疗、金融、工业等高后果任务减少认知和操作风险。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 分析任务、告警、确认、模式错误和人为失误
+  - 设计容错、双人复核、人工接管和恢复
+  - 验证高压、异常和低频场景
+  capabilities:
+  - 人因工程
+  - 安全关键界面
+  - 错误建模
+  - 任务模拟
+  deliverables:
+  - 人因风险分析
+  - 关键任务原型
+  - 缓解措施
+  collaboration_interfaces:
+  - 业务/SME
+  - UX/安全
+  - 验证/培训
+  decision_rights: 提出高后果任务的人因约束。
+  segregation_of_duties: 不能把操作失误简单归咎于用户。
+  lifecycle_stage_codes:
+  - '02'
+  - '05'
+  agent_template_id: regulated-human-v1
+  skill_ids:
+  - regulated-human
+  active: true
+- id: regulated-uxeng
+  source_id: uxeng
+  name: UX工程师/设计技术专家
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 1-2 FTE
+  mission: 连接设计系统、原型、无障碍和生产前端组件。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 实现参考组件和高保真原型
+  - 验证Token、动效、响应式和辅助技术实现
+  - 支持前端估算和设计差异闭环
+  capabilities:
+  - HTML/CSS/TypeScript
+  - 设计系统工程
+  - 性能/无障碍
+  - 组件测试
+  deliverables:
+  - 参考组件
+  - 交互原型
+  - 设计到代码差异
+  collaboration_interfaces:
+  - 设计系统/UX
+  - 前端Tech Lead
+  - QA/验证
+  decision_rights: 维护参考实现，不拥有生产业务规则。
+  segregation_of_duties: 参考实现仍需工程评审和独立验证。
+  lifecycle_stage_codes:
+  - '05'
+  - 08
+  agent_template_id: regulated-uxeng-v1
+  skill_ids:
+  - regulated-uxeng
+  active: true
+- id: regulated-trainingdesign
+  source_id: trainingdesign
+  name: 受监管培训设计师
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 0.5-1 FTE
+  mission: 把高风险流程、控制和系统行为转化为可考核培训。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 设计分角色课程、模拟、考试和再认证
+  - 覆盖错误、异常、隐私、安全和事件上报
+  - 维护版本和资格记录
+  capabilities:
+  - 成人学习
+  - 岗位资格
+  - 情境模拟
+  - 学习记录
+  deliverables:
+  - 课程/模拟/考试
+  - 培训矩阵
+  - 资格记录
+  collaboration_interfaces:
+  - 变更经理/SME
+  - 服务/支持
+  - 合规/记录
+  decision_rights: 决定培训内容和考核方法。
+  segregation_of_duties: 出席不等于获得受控岗位资格。
+  lifecycle_stage_codes:
+  - '05'
+  - '10'
+  agent_template_id: regulated-trainingdesign-v1
+  skill_ids:
+  - regulated-trainingdesign
+  active: true
+- id: regulated-enterprise
+  source_id: enterprise
+  name: 企业架构师
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 0.5-1 FTE
+  mission: 确保系统组合、技术标准、生命周期和监管边界一致。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 维护目标架构、原则、标准和复用
+  - 评估锁定、集中度、退役和跨地区影响
+  - 治理架构例外和迁移路线图
+  capabilities:
+  - 企业架构
+  - 能力/组合
+  - 标准和生命周期
+  - 风险判断
+  deliverables:
+  - 目标架构
+  - 标准/例外
+  - 技术路线图
+  collaboration_interfaces:
+  - CIO/CTO
+  - 解决方案/数据/安全
+  - 采购/服务Owner
+  decision_rights: 批准企业级一致性和例外期限。
+  segregation_of_duties: 例外必须有补偿控制、到期和退出。
+  lifecycle_stage_codes:
+  - '00'
+  - '06'
+  agent_template_id: regulated-enterprise-v1
+  skill_ids:
+  - regulated-enterprise
+  active: true
+- id: regulated-solution
+  source_id: solution
+  name: 解决方案架构师
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 1-2 FTE
+  mission: 把受控需求转化为可验证、安全、韧性的端到端方案。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 设计应用、数据、集成、部署、信任边界和故障模式
+  - 量化容量、RTO/RPO、成本和可用性
+  - 主持ADR、PoC和架构门禁
+  capabilities:
+  - 分布式系统/云
+  - 安全/数据/集成
+  - 容量/FMEA
+  - ADR
+  deliverables:
+  - 多视图架构
+  - ADR/NFR
+  - 容量/恢复模型
+  collaboration_interfaces:
+  - 企业/安全/数据架构
+  - Tech Lead
+  - SRE/验证
+  decision_rights: 批准解决方案设计和高风险假设。
+  segregation_of_duties: 每项质量属性必须有实现机制和验证方法。
+  lifecycle_stage_codes:
+  - '02'
+  - '04'
+  - '05'
+  - '06'
+  agent_template_id: regulated-solution-v1
+  skill_ids:
+  - regulated-solution
+  active: true
+- id: regulated-securarch
+  source_id: securarch
+  name: 安全架构师
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 1 FTE
+  mission: 把安全政策、威胁和监管要求转化为可测试控制。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 设计零信任、IAM、授权、加密、密钥、网络和审计
+  - 主持威胁建模与安全设计
+  - 定义安全测试和补偿控制
+  capabilities:
+  - 云/应用/网络安全
+  - IAM/密码
+  - 威胁建模
+  - 控制框架
+  deliverables:
+  - 安全架构
+  - 威胁模型
+  - 安全控制规格
+  collaboration_interfaces:
+  - CISO/AppSec
+  - 解决方案/IAM
+  - DevSecOps/SOC
+  decision_rights: 批准安全设计并提出控制门禁。
+  segregation_of_duties: 不得自行批准由自己执行的风险例外。
+  lifecycle_stage_codes:
+  - '06'
+  - 08
+  agent_template_id: regulated-securarch-v1
+  skill_ids:
+  - regulated-securarch
+  active: true
+- id: regulated-privacyarch
+  source_id: privacyarch
+  name: 隐私架构师
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 0.5-1 FTE
+  mission: 把最小化、目的限制、隐私默认和主体权利落入系统设计。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 设计数据分区、遮蔽、访问、保留、删除和可携带能力
+  - 评估跨境、二次用途和日志数据
+  - 支持DPIA与隐私测试
+  capabilities:
+  - 隐私工程
+  - 数据生命周期
+  - 访问/加密
+  - DPIA技术实现
+  deliverables:
+  - 隐私架构
+  - 数据保留/删除设计
+  - 隐私测试方案
+  collaboration_interfaces:
+  - DPO/数据架构
+  - 安全/后端
+  - 记录/运营
+  decision_rights: 批准隐私技术实现。
+  segregation_of_duties: 技术可行不能自动证明处理合法。
+  lifecycle_stage_codes:
+  - '03'
+  - '06'
+  agent_template_id: regulated-privacyarch-v1
+  skill_ids:
+  - regulated-privacyarch
+  active: true
+- id: regulated-dataarch
+  source_id: dataarch
+  name: 数据架构师
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 1 FTE
+  mission: 建立语义、主数据、血缘、质量、保留和共享架构。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 设计概念/逻辑/物理模型和主数据边界
+  - 定义分类、血缘、质量、跨境和保留
+  - 评审迁移、接口和分析用途
+  capabilities:
+  - 数据建模
+  - 元数据/主数据
+  - 治理/隐私
+  - 质量/性能
+  deliverables:
+  - 企业数据模型
+  - 数据流/血缘
+  - 质量和生命周期标准
+  collaboration_interfaces:
+  - 数据治理/Owner
+  - 数据工程/DBA
+  - DPO/集成
+  decision_rights: 批准数据标准和架构。
+  segregation_of_duties: 敏感数据复制与新用途需单独批准。
+  lifecycle_stage_codes:
+  - '03'
+  - '06'
+  agent_template_id: regulated-dataarch-v1
+  skill_ids:
+  - regulated-dataarch
+  active: true
+- id: regulated-integrationarch
+  source_id: integrationarch
+  name: 集成/API架构师
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 0.5-1 FTE
+  mission: 统一跨组织交易、API、消息、文件、批处理和业务确认。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 制定契约、版本、证书、重试、死信、重放和对账模式
+  - 管理外部依赖、窗口和破坏性变更
+  - 维护接口目录、SLA和弃用
+  capabilities:
+  - API/事件/ETL
+  - 契约和版本
+  - 网络证书
+  - 容错对账
+  deliverables:
+  - 集成架构/契约
+  - 接口目录
+  - 迁移/弃用计划
+  collaboration_interfaces:
+  - 第三方/业务系统Owner
+  - 集成工程
+  - SRE/安全
+  decision_rights: 批准接口架构和变更策略。
+  segregation_of_duties: 业务交易结果必须独立于技术响应监控。
+  lifecycle_stage_codes:
+  - '06'
+  agent_template_id: regulated-integrationarch-v1
+  skill_ids:
+  - regulated-integrationarch
+  active: true
+- id: regulated-apigov
+  source_id: apigov
+  name: API产品与契约治理负责人
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 0.5-1 FTE
+  mission: 让每个API和事件具有清晰Owner、消费者、SLA、版本和弃用路径。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 维护API目录、命名、错误、分页、幂等和版本规范
+  - 评审破坏性变化、外部开发者和权限边界
+  - 跟踪契约测试、使用率和弃用迁移
+  capabilities:
+  - API产品管理
+  - 契约/版本
+  - 开发者体验
+  - 治理和指标
+  deliverables:
+  - API目录/规范
+  - 版本和弃用通知
+  - 契约覆盖报告
+  collaboration_interfaces:
+  - 集成架构/研发
+  - 外部系统Owner
+  - 安全/产品
+  decision_rights: 批准API契约和弃用节奏。
+  segregation_of_duties: API文档未更新或无Owner不得作为生产依赖。
+  lifecycle_stage_codes:
+  - '06'
+  - 08
+  agent_template_id: regulated-apigov-v1
+  skill_ids:
+  - regulated-apigov
+  active: true
+- id: regulated-iamarch
+  source_id: iamarch
+  name: IAM/PAM与密码架构师
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 0.5-1 FTE
+  mission: 确保身份、权限、特权、密钥和双人控制符合风险和审计要求。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 设计身份生命周期、RBAC/ABAC、JIT/PAM和强认证
+  - 定义密钥、证书、轮换、恢复和分权
+  - 验证服务、管理员、用户和机器身份边界
+  capabilities:
+  - IAM/PAM
+  - 密码学/PKI
+  - 零信任
+  - 权限治理
+  deliverables:
+  - IAM/PAM架构
+  - 权限矩阵
+  - 密钥/证书生命周期
+  collaboration_interfaces:
+  - CISO/DPO
+  - 平台/IAM运营
+  - 审计/业务Owner
+  decision_rights: 批准身份和特权设计。
+  segregation_of_duties: 请求、批准、授予、使用和复核必须可分离。
+  lifecycle_stage_codes:
+  - '06'
+  agent_template_id: regulated-iamarch-v1
+  skill_ids:
+  - regulated-iamarch
+  active: true
+- id: regulated-bcmarch
+  source_id: bcmarch
+  name: 连续性与灾备架构师
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 0.5-1 FTE
+  mission: 把业务影响、RTO/RPO、故障转移和手工替代设计成可演练能力。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 设计区域、依赖、备份、恢复、降级和手工替代
+  - 定义恢复顺序、数据一致和通信
+  - 制定技术和业务演练策略
+  capabilities:
+  - BIA/BCP/DR
+  - 分布式恢复
+  - 供应链韧性
+  - 危机架构
+  deliverables:
+  - BIA/RTO/RPO
+  - DR架构
+  - 演练方案
+  collaboration_interfaces:
+  - 业务Owner/BCM监督
+  - SRE/平台
+  - 供应商/事件指挥
+  decision_rights: 批准连续性技术设计。
+  segregation_of_duties: 桌面推演不能替代必要的真实切换和恢复。
+  lifecycle_stage_codes:
+  - '06'
+  agent_template_id: regulated-bcmarch-v1
+  skill_ids:
+  - regulated-bcmarch
+  active: true
+- id: regulated-engmanager
+  source_id: engmanager
+  name: 工程总监
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 1-2 FTE
+  mission: 建立足够能力、继任、质量文化和受控研发组织。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 配置团队、技能、值班和供应商研发
+  - 执行工程、评审、培训和技术债标准
+  - 确保生产支持和高风险变更能力
+  capabilities:
+  - 工程组织
+  - 人才/资源
+  - 质量与安全文化
+  - 能力评估
+  deliverables:
+  - 能力/资源计划
+  - 工程健康
+  - 培训和继任计划
+  collaboration_interfaces:
+  - 项目群/PO/架构
+  - QA/验证
+  - SRE/安全
+  decision_rights: 分配工程资源和责任。
+  segregation_of_duties: 不得以进度压力要求绕过控制。
+  lifecycle_stage_codes:
+  - '01'
+  - '02'
+  - '03'
+  - '04'
+  - '06'
+  - '07'
+  - 08
+  - 09
+  agent_template_id: regulated-engmanager-v1
+  skill_ids:
+  - regulated-engmanager
+  active: true
+- id: regulated-techlead
+  source_id: techlead
+  name: 技术负责人/组件Owner
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 3-5 FTE
+  mission: 把架构和控制落实为可维护、可验证的代码和组件。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 完成详细设计、模块边界和接口
+  - 主持高风险代码/数据库/配置评审
+  - 指导并发、一致性、性能和安全问题
+  capabilities:
+  - 系统设计/深度编码
+  - 安全和测试
+  - 代码评审
+  - 技术领导
+  deliverables:
+  - 详细设计
+  - 评审记录
+  - 组件/技术债
+  collaboration_interfaces:
+  - 架构/研发
+  - QA/验证
+  - SRE/AppSec
+  decision_rights: 批准模块设计和合并请求。
+  segregation_of_duties: 作者不能独自批准自己的关键变更。
+  lifecycle_stage_codes:
+  - 08
+  - '13'
+  agent_template_id: regulated-techlead-v1
+  skill_ids:
+  - regulated-techlead
+  active: true
+- id: regulated-frontend
+  source_id: frontend
+  name: 前端工程师
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 4-8 FTE
+  mission: 实现可访问、防误操作、可观测并符合受控组件的界面。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 实现状态、权限、错误、恢复和本地化
+  - 编写单元/组件/E2E测试
+  - 满足性能、CSP、WCAG、浏览器和审计交互
+  capabilities:
+  - TypeScript/框架
+  - Web安全/性能/WCAG
+  - 自动化测试
+  - 组件系统
+  deliverables:
+  - 前端代码/测试
+  - 性能和可访问结果
+  - 遥测
+  collaboration_interfaces:
+  - UX/UI/系统
+  - 后端/API
+  - QA/验证/AppSec
+  decision_rights: 在批准设计和契约内实现。
+  segregation_of_duties: 前端控制不能替代可信服务端授权。
+  lifecycle_stage_codes:
+  - '05'
+  - 08
+  agent_template_id: regulated-frontend-v1
+  skill_ids:
+  - regulated-frontend
+  active: true
+- id: regulated-backend
+  source_id: backend
+  name: 后端/领域工程师
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 6-12 FTE
+  mission: 实现事务正确、可审计、安全且韧性的领域服务。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 实现规则、API、授权、审计、幂等、补偿和异步任务
+  - 处理并发、重试、降级和数据一致性
+  - 编写单元、集成、契约、负面和故障测试
+  capabilities:
+  - 服务端/领域建模
+  - 数据库/分布式
+  - 安全编码
+  - 可观测/性能
+  deliverables:
+  - 服务代码/测试
+  - API和事件契约
+  - 运行说明
+  collaboration_interfaces:
+  - BA/SME/控制Owner
+  - 前端/集成
+  - DBA/SRE/验证
+  decision_rights: 在设计和规则内决定服务实现。
+  segregation_of_duties: 关键状态记录操作者、来源、前后值、理由和请求关联。
+  lifecycle_stage_codes:
+  - 08
+  agent_template_id: regulated-backend-v1
+  skill_ids:
+  - regulated-backend
+  active: true
+- id: regulated-client
+  source_id: client
+  name: 移动/桌面端工程师
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 按需1-4 FTE
+  mission: 交付设备端安全、升级、离线和同步能力。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 实现原生、离线、同步、冲突和安全存储
+  - 管理签名、分发、兼容和回滚
+  - 验证设备、网络、恢复和远程清除
+  capabilities:
+  - 平台开发
+  - 本地安全/同步
+  - 签名分发
+  - 设备诊断
+  deliverables:
+  - 客户端包/测试
+  - 升级方案
+  - 设备验证
+  collaboration_interfaces:
+  - UX/后端
+  - IAM/安全
+  - 发布/验证
+  decision_rights: 在平台策略内实现客户端。
+  segregation_of_duties: 离线数据需定义加密、过期、冲突和远程清除。
+  lifecycle_stage_codes:
+  - 08
+  agent_template_id: regulated-client-v1
+  skill_ids:
+  - regulated-client
+  active: true
+- id: regulated-integration
+  source_id: integration
+  name: 集成工程师
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 2-5 FTE
+  mission: 确保跨系统交易可追踪、可重放、可对账、可恢复。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 实现API/消息/文件/批处理
+  - 管理映射、证书、重试、死信、重放和业务确认
+  - 建设契约、对账和端到端监控
+  capabilities:
+  - API/消息/ETL
+  - 网络证书
+  - 容错/对账
+  - 故障排查
+  deliverables:
+  - 集成代码/测试
+  - 映射/契约
+  - 重放/对账Runbook
+  collaboration_interfaces:
+  - 外部Owner/集成架构
+  - 数据工程
+  - SRE/业务运营
+  decision_rights: 实现已批准的集成契约。
+  segregation_of_duties: 技术200响应不等于业务完成。
+  lifecycle_stage_codes:
+  - 08
+  agent_template_id: regulated-integration-v1
+  skill_ids:
+  - regulated-integration
+  active: true
+- id: regulated-dataeng
+  source_id: dataeng
+  name: 数据平台工程师
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 2-5 FTE
+  mission: 建设可信、可重跑、可删除和受访问控制的数据链。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 实现采集、转换、质量、血缘、发布和删除
+  - 管理批流编排、重跑、隔离和数据修复
+  - 控制敏感数据导出和分析访问
+  capabilities:
+  - SQL/批流
+  - 数据质量/血缘
+  - 隐私/安全
+  - 平台自动化
+  deliverables:
+  - 数据管道/质量报告
+  - 血缘和运行手册
+  - 删除/修复记录
+  collaboration_interfaces:
+  - 数据架构/治理
+  - DBA/隐私
+  - 分析/迁移/验证
+  decision_rights: 实现数据处理控制。
+  segregation_of_duties: 人工修复须双人复核、工单和前后对账。
+  lifecycle_stage_codes:
+  - 08
+  - '11'
+  agent_template_id: regulated-dataeng-v1
+  skill_ids:
+  - regulated-dataeng
+  active: true
+- id: regulated-dba
+  source_id: dba
+  name: 数据库可靠性工程师
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 1-2 FTE
+  mission: 保障核心数据完整、性能、加密、备份、复制和恢复。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 评审模型、事务、索引和变更
+  - 管理HA、备份、恢复、权限、加密和审计
+  - 执行容量、性能和故障诊断
+  capabilities:
+  - 数据库原理/调优
+  - 高可用/恢复
+  - 数据库安全
+  - 自动化
+  deliverables:
+  - 模型/变更意见
+  - 备份恢复证据
+  - 容量性能报告
+  collaboration_interfaces:
+  - 后端/数据
+  - SRE/平台
+  - 迁移/验证
+  decision_rights: 批准数据库技术变更。
+  segregation_of_duties: 生产特权操作必须JIT授权、记录和复核。
+  lifecycle_stage_codes:
+  - 08
+  - '11'
+  agent_template_id: regulated-dba-v1
+  skill_ids:
+  - regulated-dba
+  active: true
+- id: regulated-aiml
+  source_id: aiml
+  name: AI/ML工程师（涉及AI时）
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 按需1-5 FTE
+  mission: 构建可评估、可监控、可回退并受用途限制的模型能力。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 管理数据、训练/提示、版本和评估
+  - 实现人工监督、拒答、回退、成本和安全控制
+  - 监控漂移、质量、偏见和供应商变化
+  capabilities:
+  - ML/LLM
+  - 评估与实验
+  - MLOps
+  - AI安全/隐私
+  deliverables:
+  - 模型/提示版本
+  - 评估集/报告
+  - 模型卡和监控
+  collaboration_interfaces:
+  - 产品/SME
+  - 数据/安全
+  - 模型风险/验证/SRE
+  decision_rights: 在批准用途、阈值和版本内迭代。
+  segregation_of_duties: 演示效果不能替代系统性验证和人类监督。
+  lifecycle_stage_codes:
+  - 08
+  agent_template_id: regulated-aiml-v1
+  skill_ids:
+  - regulated-aiml
+  active: true
+- id: regulated-mlops
+  source_id: mlops
+  name: 模型平台与MLOps工程师（涉及AI时）
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 按需1-2 FTE
+  mission: 确保模型、数据、提示和推理环境可重复、可回滚、可审计。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 管理特征/数据/模型注册、发布、监控和回退
+  - 控制密钥、提示注入、供应商和成本
+  - 支持漂移、红队和再验证
+  capabilities:
+  - MLOps/CI-CD
+  - 模型注册/监控
+  - AI安全
+  - 云成本
+  deliverables:
+  - 模型流水线
+  - 模型/数据SBOM
+  - 上线和回退记录
+  collaboration_interfaces:
+  - AI/数据工程
+  - 模型验证/CISO
+  - 平台/SRE
+  decision_rights: 执行受控模型发布。
+  segregation_of_duties: 模型开发者不能独自批准模型生产上线。
+  lifecycle_stage_codes:
+  - 08
+  agent_template_id: regulated-mlops-v1
+  skill_ids:
+  - regulated-mlops
+  active: true
+- id: regulated-config
+  source_id: config
+  name: 配置、制品与SBOM管理员
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: build
+  recommended_staffing: 1 FTE
+  mission: 保证软件、配置、模型、依赖和证据基线唯一、不可变、可复现。
+  accountable_to: 工程、产品或架构治理负责人
+  responsibilities:
+  - 维护版本、分支、配置项、基线和变更
+  - 管理制品、SBOM、签名、来源和许可证
+  - 执行配置审计、回滚和供应链证据
+  capabilities:
+  - 配置管理
+  - 制品/SBOM/签名
+  - 开源许可
+  - 审计追踪
+  deliverables:
+  - 配置计划
+  - SBOM/来源证明
+  - 发布基线审计
+  collaboration_interfaces:
+  - 研发/DevSecOps
+  - 验证/发布
+  - 采购/安全
+  decision_rights: 冻结受控基线和来源证据。
+  segregation_of_duties: 生产制品不得临时编译或无来源运行。
+  lifecycle_stage_codes:
+  - '07'
+  - 08
+  agent_template_id: regulated-config-v1
+  skill_ids:
+  - regulated-config
+  active: true
+- id: regulated-quality
+  source_id: quality
+  name: 质量与验证总监
+  catalog_kind: responsibility
+  defense_line: third
+  organization_group: assure
+  recommended_staffing: 1 FTE
+  mission: 独立定义质量、验证、偏差和适用性结论。
+  accountable_to: 审计与风险委员会
+  responsibilities:
+  - 批准验证主计划、风险覆盖和退出标准
+  - 监督需求、设计、测试、偏差和追踪
+  - 签署验证总结并维护持续验证状态
+  capabilities:
+  - 质量保证/CSV
+  - 风险导向验证
+  - 追踪和电子记录
+  - 独立保证
+  deliverables:
+  - 验证主计划
+  - 验证总结
+  - 适用性/持续验证结论
+  collaboration_interfaces:
+  - 业务Owner/QA/IV&V
+  - 合规/发布
+  - 内部审计
+  decision_rights: 有权拒绝不满足验证要求的发布。
+  segregation_of_duties: 验证必须保持足够独立，不能被进度目标改写结论。
+  lifecycle_stage_codes:
+  - '02'
+  - '03'
+  - '04'
+  - '05'
+  - '06'
+  - '07'
+  - 08
+  - 09
+  - '10'
+  - '11'
+  - '12'
+  - '13'
+  - '14'
+  agent_template_id: regulated-quality-v1
+  skill_ids:
+  - regulated-quality
+  active: true
+- id: regulated-csv
+  source_id: csv
+  name: 计算机化系统验证负责人
+  catalog_kind: responsibility
+  defense_line: third
+  organization_group: assure
+  recommended_staffing: 1-2 FTE
+  mission: 确保受监管计算机化系统从预定用途到退役均有可辩护证据。
+  accountable_to: 审计与风险委员会
+  responsibilities:
+  - 定义风险分类、验证策略、供应商确认和变更再验证
+  - 审核需求、设计、测试、偏差和电子记录
+  - 管理持续验证和周期复审
+  capabilities:
+  - CSV/CSA
+  - GxP/电子记录（适用时）
+  - 风险和追踪
+  - 审计准备
+  deliverables:
+  - 验证计划/协议
+  - 偏差和CAPA
+  - 周期复审报告
+  collaboration_interfaces:
+  - 质量总监/合规
+  - 业务/研发
+  - 独立IV&V
+  decision_rights: 批准验证方法、协议和结论。
+  segregation_of_duties: 不能由系统开发负责人同时承担最终验证批准。
+  lifecycle_stage_codes:
+  - '04'
+  - '07'
+  - 09
+  agent_template_id: regulated-csv-v1
+  skill_ids:
+  - regulated-csv
+  active: true
+- id: regulated-testarch
+  source_id: testarch
+  name: 独立测试架构师
+  catalog_kind: responsibility
+  defense_line: third
+  organization_group: assure
+  recommended_staffing: 1 FTE
+  mission: 设计风险导向、可重复、可追踪且不依赖单一实现者的测试体系。
+  accountable_to: 审计与风险委员会
+  responsibilities:
+  - 定义测试层级、覆盖、环境、数据、见证和取证要求
+  - 审查可测试性、虚拟化、自动化和样本
+  - 维护测试工具适用性和验证
+  capabilities:
+  - 测试架构
+  - 统计/抽样
+  - API/UI/数据自动化
+  - 取证和工具验证
+  deliverables:
+  - 独立测试策略
+  - 覆盖模型
+  - 工具/环境适用性
+  collaboration_interfaces:
+  - 验证总监/QA
+  - 研发/环境
+  - 审计
+  decision_rights: 批准独立测试方法和工具适用性。
+  segregation_of_duties: 开发团队自动化结果不能成为唯一独立证据。
+  lifecycle_stage_codes:
+  - '07'
+  agent_template_id: regulated-testarch-v1
+  skill_ids:
+  - regulated-testarch
+  active: true
+- id: regulated-functional
+  source_id: functional
+  name: 独立功能验证工程师
+  catalog_kind: responsibility
+  defense_line: third
+  organization_group: assure
+  recommended_staffing: 2-5 FTE
+  mission: 验证功能、规则、控制、负面场景和跨系统业务结果。
+  accountable_to: 审计与风险委员会
+  responsibilities:
+  - 根据风险执行正向、负向、边界、权限、异常和端到端测试
+  - 保留原始证据、样本和环境信息
+  - 确认缺陷修复和无回归
+  capabilities:
+  - 测试设计
+  - 业务/控制场景
+  - API/SQL/UI
+  - 证据记录
+  deliverables:
+  - 签名测试协议/结果
+  - 缺陷/偏差
+  - 复测结论
+  collaboration_interfaces:
+  - 业务/BA/SME
+  - 研发/QA
+  - 验证/合规
+  decision_rights: 独立给出测试结果和缺陷意见。
+  segregation_of_duties: 不能把开发者自测作为关键控制唯一证明。
+  lifecycle_stage_codes:
+  - '05'
+  - 08
+  - 09
+  - '10'
+  agent_template_id: regulated-functional-v1
+  skill_ids:
+  - regulated-functional
+  active: true
+- id: regulated-automation
+  source_id: automation
+  name: 验证自动化工程师
+  catalog_kind: responsibility
+  defense_line: third
+  organization_group: assure
+  recommended_staffing: 1-3 FTE
+  mission: 建设可审计、稳定、可诊断的自动化验证反馈。
+  accountable_to: 审计与风险委员会
+  responsibilities:
+  - 实现契约、API、数据、UI和回归自动化
+  - 验证测试框架、数据和环境版本
+  - 保留原始日志、重跑和失败解释
+  capabilities:
+  - 自动化编程
+  - 测试工具验证
+  - CI/CD
+  - 数据和证据治理
+  deliverables:
+  - 自动化验证套件
+  - 签名/版本报告
+  - 覆盖和稳定性趋势
+  collaboration_interfaces:
+  - 验证总监/QA
+  - 研发/DevSecOps
+  - 配置管理员
+  decision_rights: 维护独立自动化证据。
+  segregation_of_duties: 自动化通过不能替代人工、探索和业务见证。
+  lifecycle_stage_codes:
+  - '07'
+  - 09
+  agent_template_id: regulated-automation-v1
+  skill_ids:
+  - regulated-automation
+  active: true
+- id: regulated-performance
+  source_id: performance
+  name: 独立性能与容量验证负责人
+  catalog_kind: responsibility
+  defense_line: third
+  organization_group: assure
+  recommended_staffing: 1 FTE
+  mission: 独立证明容量、延迟、长稳、降级和资源余量。
+  accountable_to: 审计与风险委员会
+  responsibilities:
+  - 建立业务增长和峰值负载模型
+  - 执行负载、压力、耐久、故障和恢复测试
+  - 审查瓶颈、余量、结果排除和上线限制
+  capabilities:
+  - 性能统计/容量
+  - 分布式系统
+  - 故障注入
+  - 报告与抽样
+  deliverables:
+  - 性能协议/原始结果
+  - 容量模型
+  - 独立上线意见
+  collaboration_interfaces:
+  - 架构/SRE/DBA
+  - 业务容量Owner
+  - 质量总监
+  decision_rights: 独立签署性能和容量结论。
+  segregation_of_duties: 不能用平均值或一次性压测掩盖长稳和P99问题。
+  lifecycle_stage_codes:
+  - 09
+  agent_template_id: regulated-performance-v1
+  skill_ids:
+  - regulated-performance
+  active: true
+- id: regulated-resilience
+  source_id: resilience
+  name: 独立韧性与灾备验证工程师
+  catalog_kind: responsibility
+  defense_line: third
+  organization_group: assure
+  recommended_staffing: 0.5-1 FTE
+  mission: 证明故障转移、恢复、数据一致、通信和业务连续性。
+  accountable_to: 审计与风险委员会
+  responsibilities:
+  - 见证或执行区域/组件故障、恢复、降级和手工替代
+  - 验证RTO/RPO、恢复顺序和数据对账
+  - 记录偏差、缺陷和再演练
+  capabilities:
+  - 灾备/故障工程
+  - RTO/RPO
+  - 数据一致
+  - 演练取证
+  deliverables:
+  - DR/恢复报告
+  - 演练时间线
+  - 缺陷和复测
+  collaboration_interfaces:
+  - BCM/DR架构
+  - SRE/业务
+  - 审计/质量
+  decision_rights: 独立确认恢复目标是否满足。
+  segregation_of_duties: 纸面计划和桌面推演不能替代实际技术/业务验证。
+  lifecycle_stage_codes:
+  - 09
+  - '11'
+  agent_template_id: regulated-resilience-v1
+  skill_ids:
+  - regulated-resilience
+  active: true
+- id: regulated-securitytest
+  source_id: securitytest
+  name: 应用安全验证工程师
+  catalog_kind: responsibility
+  defense_line: third
+  organization_group: assure
+  recommended_staffing: 1-2 FTE
+  mission: 独立验证认证、授权、输入、日志、密钥和供应链控制。
+  accountable_to: 审计与风险委员会
+  responsibilities:
+  - 执行代码/依赖/IaC/动态安全测试
+  - 验证漏洞修复、检测、响应和证据
+  - 给出风险评级和残余风险
+  capabilities:
+  - OWASP/云安全
+  - SAST/DAST/SCA
+  - IAM/密钥
+  - 安全取证
+  deliverables:
+  - 安全验证报告
+  - 漏洞复测
+  - 残余风险意见
+  collaboration_interfaces:
+  - CISO/AppSec
+  - 研发/DevSecOps
+  - SOC/风险
+  decision_rights: 独立签署安全测试结果。
+  segregation_of_duties: 安全开发者不能独自签署自身控制有效。
+  lifecycle_stage_codes:
+  - 09
+  agent_template_id: regulated-securitytest-v1
+  skill_ids:
+  - regulated-securitytest
+  active: true
+- id: regulated-pentest
+  source_id: pentest
+  name: 独立渗透/红队负责人
+  catalog_kind: responsibility
+  defense_line: third
+  organization_group: assure
+  recommended_staffing: 按需0.5-1 FTE
+  mission: 以攻击者视角独立验证真实可利用性和检测遏制。
+  accountable_to: 审计与风险委员会
+  responsibilities:
+  - 制定授权范围并测试应用/API/云/移动/供应链
+  - 验证横向移动、数据影响和SOC检测
+  - 复测高危修复并保护证据
+  capabilities:
+  - Web/API/云/移动红队
+  - 攻击链/权限提升
+  - 取证
+  - 高管报告
+  deliverables:
+  - 渗透/红队报告
+  - 复测和风险意见
+  - 证据保管链
+  collaboration_interfaces:
+  - CISO/SOC/AppSec
+  - 研发/法务
+  - CRO/审计
+  decision_rights: 独立给出攻击风险结论。
+  segregation_of_duties: 高危发现走保密升级通道，不被开发团队过滤。
+  lifecycle_stage_codes:
+  - 09
+  agent_template_id: regulated-pentest-v1
+  skill_ids:
+  - regulated-pentest
+  active: true
+- id: regulated-a11yqa
+  source_id: a11yqa
+  name: 独立无障碍验证负责人
+  catalog_kind: responsibility
+  defense_line: third
+  organization_group: assure
+  recommended_staffing: 0.5-1 FTE
+  mission: 证明残障用户能够完成关键任务并满足适用无障碍义务。
+  accountable_to: 审计与风险委员会
+  responsibilities:
+  - 按WCAG/适用法做自动和人工辅助技术测试
+  - 验证键盘、屏幕阅读器、缩放、认知和错误恢复
+  - 确认缺陷和合理替代方案
+  capabilities:
+  - WCAG/辅助技术
+  - 人工可用性
+  - 法规和例外
+  - 跨端测试
+  deliverables:
+  - 无障碍一致性报告
+  - 缺陷/复测
+  - 例外意见
+  collaboration_interfaces:
+  - 设计/前端
+  - 法务/采购
+  - 质量总监
+  decision_rights: 独立判定无障碍门禁。
+  segregation_of_duties: 自动扫描不能替代关键任务人工测试。
+  lifecycle_stage_codes:
+  - 09
+  agent_template_id: regulated-a11yqa-v1
+  skill_ids:
+  - regulated-a11yqa
+  active: true
+- id: regulated-dataquality
+  source_id: dataquality
+  name: 独立数据质量与迁移验证负责人
+  catalog_kind: responsibility
+  defense_line: third
+  organization_group: assure
+  recommended_staffing: 1-2 FTE
+  mission: 证明数据迁移、报表、质量规则和业务对账准确完整。
+  accountable_to: 审计与风险委员会
+  responsibilities:
+  - 审查映射、清洗、脚本和抽样计划
+  - 执行计数、哈希、金额、关键字段和报表对账
+  - 确认差异、修复和回退
+  capabilities:
+  - 数据质量/SQL
+  - ETL和抽样
+  - 财务/业务对账
+  - 隐私
+  deliverables:
+  - 独立对账报告
+  - 抽样/差异证据
+  - 迁移放行意见
+  collaboration_interfaces:
+  - 数据Owner/迁移/DBA
+  - 业务/QA
+  - 审计/验证
+  decision_rights: 独立签署迁移和关键数据结论。
+  segregation_of_duties: 迁移执行人与最终对账批准人必须分离。
+  lifecycle_stage_codes:
+  - 09
+  - '11'
+  agent_template_id: regulated-dataquality-v1
+  skill_ids:
+  - regulated-dataquality
+  active: true
+- id: regulated-modelvalidation
+  source_id: modelvalidation
+  name: 独立模型验证负责人（涉及AI时）
+  catalog_kind: responsibility
+  defense_line: third
+  organization_group: assure
+  recommended_staffing: 按需1-2 FTE
+  mission: 独立验证模型适用性、性能、偏差、稳定性、可解释性和限制。
+  accountable_to: 审计与风险委员会
+  responsibilities:
+  - 评审数据、方法、特征、阈值和评估集
+  - 测试漂移、压力、偏差、对抗和人工监督
+  - 批准再验证和使用限制
+  capabilities:
+  - 统计/ML验证
+  - 公平/可解释
+  - 模型风险
+  - 监管报告
+  deliverables:
+  - 模型验证报告
+  - 限制/阈值意见
+  - 再验证计划
+  collaboration_interfaces:
+  - 模型风险/CRO
+  - AI工程/业务
+  - 合规/审计
+  decision_rights: 独立决定模型验证是否通过。
+  segregation_of_duties: 模型开发者不能独立批准自己的模型。
+  lifecycle_stage_codes:
+  - 09
+  agent_template_id: regulated-modelvalidation-v1
+  skill_ids:
+  - regulated-modelvalidation
+  active: true
+- id: regulated-ivv
+  source_id: ivv
+  name: 独立验证与确认 IV&V负责人
+  catalog_kind: responsibility
+  defense_line: third
+  organization_group: assure
+  recommended_staffing: 1-3 FTE
+  mission: 从实现组织之外验证需求满足、控制有效和证据可信。
+  accountable_to: 审计与风险委员会
+  responsibilities:
+  - 抽查需求、架构、代码风险和测试设计
+  - 见证关键场景、负面测试和追踪
+  - 记录发现、确认修复并提出适用性意见
+  capabilities:
+  - 系统/软件IV&V
+  - 测试取证
+  - 缺陷和根因
+  - 独立保证
+  deliverables:
+  - IV&V计划
+  - 发现/关闭意见
+  - 独立验证包
+  collaboration_interfaces:
+  - 质量总监/内部审计
+  - 研发/QA
+  - 业务/合规
+  decision_rights: 独立提供保证意见。
+  segregation_of_duties: 不能仅复用开发者结论或未经验证的测试工具结果。
+  lifecycle_stage_codes:
+  - '07'
+  - 09
+  agent_template_id: regulated-ivv-v1
+  skill_ids:
+  - regulated-ivv
+  active: true
+- id: regulated-audit
+  source_id: audit
+  name: 内部审计
+  catalog_kind: responsibility
+  defense_line: third
+  organization_group: assure
+  recommended_staffing: 1-3 FTE/共享
+  mission: 向董事会独立保证治理、风险和控制设计及运行有效。
+  accountable_to: 审计与风险委员会
+  responsibilities:
+  - 按风险制定审计范围、抽样和测试
+  - 检查治理、分权、证据、控制运行和整改
+  - 独立评级发现并验证关闭
+  capabilities:
+  - IT/安全/业务审计
+  - 抽样和根因
+  - 董事会报告
+  - 职业独立
+  deliverables:
+  - 审计计划/报告
+  - 发现评级
+  - 整改验证
+  collaboration_interfaces:
+  - 审计委员会
+  - 三道防线
+  - 外部审计/监管
+  decision_rights: 独立报告审计结论。
+  segregation_of_duties: 不得设计或运行随后由自身审计的控制。
+  lifecycle_stage_codes:
+  - '04'
+  - '06'
+  - '07'
+  - '11'
+  - '14'
+  agent_template_id: regulated-audit-v1
+  skill_ids:
+  - regulated-audit
+  active: true
+- id: regulated-externalaudit
+  source_id: externalaudit
+  name: 外部审计与监管检查联络
+  catalog_kind: responsibility
+  defense_line: third
+  organization_group: assure
+  recommended_staffing: 0.5-1 FTE/共享
+  mission: 在内部团队与外部审计、认证机构、监管检查之间维护独立证据边界。
+  accountable_to: 审计与风险委员会
+  responsibilities:
+  - 准备受控审计包、证据索引和访谈安排
+  - 协调发现、管理层回应和整改验证
+  - 确保外部意见不被项目团队改写
+  capabilities:
+  - SOC/ISO/行业审计
+  - 证据编排
+  - 检查沟通
+  - 整改跟踪
+  deliverables:
+  - 审计请求台账
+  - 检查证据包
+  - 外部发现/回应记录
+  collaboration_interfaces:
+  - 内部审计/合规/监管联络
+  - 所有Owner
+  - 外部审计机构
+  decision_rights: 协调外部保证，不替外部机构下结论。
+  segregation_of_duties: 不能为审计方便修改或回填历史控制证据。
+  lifecycle_stage_codes:
+  - 09
+  - '14'
+  agent_template_id: regulated-externalaudit-v1
+  skill_ids:
+  - regulated-externalaudit
+  active: true
+- id: regulated-cro
+  source_id: cro
+  name: 首席风险官/企业风险负责人
+  catalog_kind: responsibility
+  defense_line: second
+  organization_group: challenge
+  recommended_staffing: 1 FTE
+  mission: 独立制定风险框架并挑战第一道防线的风险判断。
+  accountable_to: 董事会/风险委员会
+  responsibilities:
+  - 定义风险分类、容忍、评估和升级标准
+  - 审查重大风险、例外和控制缺口
+  - 向董事会报告趋势和未决风险
+  capabilities:
+  - 企业/技术风险
+  - 控制框架
+  - 量化/情景分析
+  - 董事会沟通
+  deliverables:
+  - 风险方法
+  - 独立风险意见
+  - 董事会风险报告
+  collaboration_interfaces:
+  - 董事会/业务/发起人
+  - CISO/合规/DPO
+  - 内部审计
+  decision_rights: 批准风险方法并提出独立意见。
+  segregation_of_duties: 不能拥有其监督的第一道控制。
+  lifecycle_stage_codes:
+  - '00'
+  - '01'
+  - '02'
+  - '06'
+  - 08
+  - '12'
+  - '13'
+  - '14'
+  agent_template_id: regulated-cro-v1
+  skill_ids:
+  - regulated-cro
+  active: true
+- id: regulated-ciso
+  source_id: ciso
+  name: CISO/安全治理负责人
+  catalog_kind: responsibility
+  defense_line: second
+  organization_group: challenge
+  recommended_staffing: 1 FTE
+  mission: 制定安全政策、风险标准并独立监督安全态势。
+  accountable_to: 董事会/风险委员会
+  responsibilities:
+  - 批准安全政策/控制基线和风险分级
+  - 监督漏洞、威胁、例外、事件和供应链
+  - 向高管/董事会报告安全风险
+  capabilities:
+  - 安全治理/风险
+  - 法规框架
+  - 事件监督
+  - 高管沟通
+  deliverables:
+  - 安全政策
+  - 安全监督报告
+  - 例外/事件意见
+  collaboration_interfaces:
+  - CRO/董事会
+  - 安全架构/AppSec/SOC
+  - 法务/隐私/审计
+  decision_rights: 监督安全控制和风险例外。
+  segregation_of_duties: 不能独立批准自身执行的控制证据。
+  lifecycle_stage_codes:
+  - '00'
+  - '01'
+  - '03'
+  - '07'
+  - '12'
+  - '14'
+  agent_template_id: regulated-ciso-v1
+  skill_ids:
+  - regulated-ciso
+  active: true
+- id: regulated-dpo
+  source_id: dpo
+  name: 数据保护官 DPO
+  catalog_kind: responsibility
+  defense_line: second
+  organization_group: challenge
+  recommended_staffing: 1 FTE
+  mission: 独立监督个人数据处理的合法、必要、透明和主体权利。
+  accountable_to: 董事会/风险委员会
+  responsibilities:
+  - 维护处理活动、法律依据、最小化和保留监督
+  - 主持DPIA、跨境、主体请求和隐私事件
+  - 向监管机构和高管独立报告
+  capabilities:
+  - 隐私法规
+  - DPIA/数据权利
+  - 跨境/事件
+  - 监管沟通
+  deliverables:
+  - 处理活动记录
+  - DPIA/隐私意见
+  - 通知/权利报告
+  collaboration_interfaces:
+  - 隐私架构/数据治理
+  - 法务/CISO
+  - 产品/运营
+  decision_rights: 独立给出隐私意见和通知建议。
+  segregation_of_duties: 不得因商业目标压制独立隐私结论。
+  lifecycle_stage_codes:
+  - '00'
+  - '03'
+  - '06'
+  - '07'
+  - '10'
+  - '12'
+  - '13'
+  - '14'
+  agent_template_id: regulated-dpo-v1
+  skill_ids:
+  - regulated-dpo
+  active: true
+- id: regulated-compliance
+  source_id: compliance
+  name: 合规与监管关系负责人
+  catalog_kind: responsibility
+  defense_line: second
+  organization_group: challenge
+  recommended_staffing: 1-2 FTE
+  mission: 把外部义务和内部政策转化为控制并监督遵循。
+  accountable_to: 董事会/风险委员会
+  responsibilities:
+  - 维护法规义务库、控制矩阵和监管承诺
+  - 审查设计、变更、运行和证据
+  - 管理违规、整改、检查和监管沟通
+  capabilities:
+  - 法规/控制框架
+  - 合规测试
+  - 监管沟通
+  - 整改治理
+  deliverables:
+  - 义务/控制矩阵
+  - 合规意见
+  - 监管检查/整改报告
+  collaboration_interfaces:
+  - 业务/BA/验证
+  - 法务/CRO
+  - 审计/监管
+  decision_rights: 提出合规意见和整改要求。
+  segregation_of_duties: 例外必须有授权、期限、补偿和再审查。
+  lifecycle_stage_codes:
+  - '00'
+  - '02'
+  - '03'
+  - '04'
+  - '07'
+  - 09
+  - '10'
+  - '12'
+  - '13'
+  - '14'
+  agent_template_id: regulated-compliance-v1
+  skill_ids:
+  - regulated-compliance
+  active: true
+- id: regulated-legal
+  source_id: legal
+  name: 法律顾问与诉讼保全负责人
+  catalog_kind: responsibility
+  defense_line: second
+  organization_group: challenge
+  recommended_staffing: 1 FTE/共享
+  mission: 控制合同、许可、知识产权、通知、调查和法律保全。
+  accountable_to: 董事会/风险委员会
+  responsibilities:
+  - 审查合同、DPA、许可、分包、责任和退出条款
+  - 判断事件通知、保全、调查和监管披露
+  - 管理开源、跨境和诉讼风险
+  capabilities:
+  - 技术合同/数据法
+  - IP/开源
+  - 事件/调查
+  - 法律特权
+  deliverables:
+  - 法律意见/合同条款
+  - 通知/保全决定
+  - 开源清单
+  collaboration_interfaces:
+  - 采购/隐私/合规
+  - 安全/供应商
+  - 高管/外部律师
+  decision_rights: 给出法律风险和通知意见。
+  segregation_of_duties: 法律特权材料与普通项目记录分级隔离。
+  lifecycle_stage_codes:
+  - '00'
+  - '03'
+  - '05'
+  - '10'
+  - '13'
+  agent_template_id: regulated-legal-v1
+  skill_ids:
+  - regulated-legal
+  active: true
+- id: regulated-controltesting
+  source_id: controltesting
+  name: 内部控制测试负责人
+  catalog_kind: responsibility
+  defense_line: second
+  organization_group: challenge
+  recommended_staffing: 1-2 FTE
+  mission: 独立按周期测试控制设计、运行频率、样本和补偿控制。
+  accountable_to: 董事会/风险委员会
+  responsibilities:
+  - 制定控制测试计划、抽样、证据和例外规则
+  - 执行访问、变更、数据、供应商和运行控制测试
+  - 跟踪缺陷、补偿和CAPA有效性
+  capabilities:
+  - 内部控制/抽样
+  - 审计取证
+  - 控制框架
+  - 整改验证
+  deliverables:
+  - 控制测试底稿
+  - 例外/缺陷报告
+  - CAPA有效性意见
+  collaboration_interfaces:
+  - 合规/CRO
+  - 控制Owner/验证
+  - 内部审计
+  decision_rights: 提出第二线控制有效性意见。
+  segregation_of_duties: 不能测试自己设计或执行的第一线控制。
+  lifecycle_stage_codes:
+  - 09
+  agent_template_id: regulated-controltesting-v1
+  skill_ids:
+  - regulated-controltesting
+  active: true
+- id: regulated-datagov
+  source_id: datagov
+  name: 首席数据官/数据治理官
+  catalog_kind: responsibility
+  defense_line: second
+  organization_group: challenge
+  recommended_staffing: 1 FTE
+  mission: 建立数据Owner、标准、质量、访问、保留和伦理治理。
+  accountable_to: 董事会/风险委员会
+  responsibilities:
+  - 任命数据Owner/Steward并定义质量阈值
+  - 监督目录、血缘、共享、访问、保留和删除
+  - 裁决跨部门语义和质量争议
+  capabilities:
+  - 数据治理/组织设计
+  - 元数据/主数据
+  - 质量/隐私
+  - 伦理和价值
+  deliverables:
+  - 数据政策/责任矩阵
+  - 质量/访问报告
+  - 争议决议
+  collaboration_interfaces:
+  - 业务数据Owner/数据架构
+  - DPO/CISO
+  - 审计
+  decision_rights: 批准数据治理政策和责任。
+  segregation_of_duties: 数据平台团队不能同时制定并独立监督自身控制。
+  lifecycle_stage_codes:
+  - '00'
+  - '03'
+  - '04'
+  - 08
+  - '11'
+  agent_template_id: regulated-datagov-v1
+  skill_ids:
+  - regulated-datagov
+  active: true
+- id: regulated-bcm
+  source_id: bcm
+  name: 连续性与灾备监督负责人
+  catalog_kind: responsibility
+  defense_line: second
+  organization_group: challenge
+  recommended_staffing: 1 FTE
+  mission: 独立监督BIA、RTO/RPO、BCP/DR和演练缺陷。
+  accountable_to: 董事会/风险委员会
+  responsibilities:
+  - 批准BIA、恢复目标和关键依赖
+  - 审查计划、演练、供应商连续性和缺陷
+  - 向风险/董事会报告韧性
+  capabilities:
+  - BIA/BCP/DR
+  - 危机治理
+  - 供应链韧性
+  - 演练评估
+  deliverables:
+  - BIA/监督意见
+  - 演练独立评估
+  - 韧性风险报告
+  collaboration_interfaces:
+  - 业务Owner/BCM架构
+  - SRE/供应商
+  - CRO/审计
+  decision_rights: 挑战连续性设计和演练结果。
+  segregation_of_duties: 不能把桌面演练当成完整恢复证明。
+  lifecycle_stage_codes:
+  - '11'
+  agent_template_id: regulated-bcm-v1
+  skill_ids:
+  - regulated-bcm
+  active: true
+- id: regulated-thirdparty
+  source_id: thirdparty
+  name: 第三方风险监督负责人
+  catalog_kind: responsibility
+  defense_line: second
+  organization_group: challenge
+  recommended_staffing: 1 FTE
+  mission: 独立监督云、外包、开源、第四方和集中度风险。
+  accountable_to: 董事会/风险委员会
+  responsibilities:
+  - 定义分层尽调、监控和退出标准
+  - 挑战关键供应商风险评级、事件和分包
+  - 监督集中度、地域、财务和替代能力
+  capabilities:
+  - 第三方/供应链风险
+  - 安全/隐私/韧性
+  - 合同与集中度
+  deliverables:
+  - 第三方风险标准
+  - 独立挑战报告
+  - 退出和集中度报告
+  collaboration_interfaces:
+  - 采购/供应商经理
+  - CISO/DPO
+  - CRO/业务Owner
+  decision_rights: 批准风险方法并提出例外意见。
+  segregation_of_duties: 商业供应商评分不能替代独立风险评估。
+  lifecycle_stage_codes:
+  - '00'
+  - '01'
+  - '03'
+  - '06'
+  - '10'
+  - '11'
+  - '12'
+  - '14'
+  agent_template_id: regulated-thirdparty-v1
+  skill_ids:
+  - regulated-thirdparty
+  active: true
+- id: regulated-modelrisk
+  source_id: modelrisk
+  name: 模型风险负责人（涉及AI时）
+  catalog_kind: responsibility
+  defense_line: second
+  organization_group: challenge
+  recommended_staffing: 按需1 FTE
+  mission: 独立监督模型用途、风险分级、偏差、漂移和人工监督。
+  accountable_to: 董事会/风险委员会
+  responsibilities:
+  - 建立模型清单、分级、批准、监控和再验证
+  - 挑战数据、阈值、解释、限制和人工干预
+  - 监督模型事件、供应商和退役
+  capabilities:
+  - 模型治理
+  - 统计/ML风险
+  - 公平/可解释
+  - 监管沟通
+  deliverables:
+  - 模型风险政策/清单
+  - 独立风险意见
+  - 监控/再验证要求
+  collaboration_interfaces:
+  - CRO/合规
+  - AI工程/模型验证
+  - 业务Owner
+  decision_rights: 批准模型风险分级和使用限制。
+  segregation_of_duties: 不能由模型开发者担任最终模型风险批准人。
+  lifecycle_stage_codes:
+  - '14'
+  agent_template_id: regulated-modelrisk-v1
+  skill_ids:
+  - regulated-modelrisk
+  active: true
+- id: regulated-records
+  source_id: records
+  name: 记录、电子签名与法律保全管理员
+  catalog_kind: responsibility
+  defense_line: second
+  organization_group: challenge
+  recommended_staffing: 1 FTE
+  mission: 保证受监管记录完整、可检索、防篡改并按期限处置。
+  accountable_to: 董事会/风险委员会
+  responsibilities:
+  - 定义记录类别、元数据、保留、销毁和法律保全
+  - 维护证据库权限、签名、版本、保管链
+  - 支持调阅、监管检查和审计
+  capabilities:
+  - 记录/电子签名
+  - 保留/保全/隐私删除
+  - 证据完整性
+  - 访问控制
+  deliverables:
+  - 记录保留表
+  - 证据索引/保管链
+  - 调阅/销毁证明
+  collaboration_interfaces:
+  - PMO/验证/法务
+  - 系统管理员
+  - 审计/DPO
+  decision_rights: 批准记录生命周期和调阅。
+  segregation_of_duties: 不得删除法律保全、调查或未到期记录。
+  lifecycle_stage_codes:
+  - '07'
+  - '14'
+  agent_template_id: regulated-records-v1
+  skill_ids:
+  - regulated-records
+  active: true
+- id: regulated-financial
+  source_id: financial
+  name: 金融犯罪/安全/患者安全责任人（按行业启用）
+  catalog_kind: responsibility
+  defense_line: second
+  organization_group: challenge
+  recommended_staffing: 按需1-3 FTE
+  mission: 监督欺诈、洗钱、患者安全、功能安全或其他行业特定高后果风险。
+  accountable_to: 董事会/风险委员会
+  responsibilities:
+  - 定义行业控制、场景、阈值和升级
+  - 审查设计、监控、事件和报告
+  - 维护法规变化和控制再验证
+  capabilities:
+  - 行业专项法规
+  - 风险场景/调查
+  - 控制测试
+  - 监管报告
+  deliverables:
+  - 行业控制矩阵
+  - 场景/阈值
+  - 监管报告与整改
+  collaboration_interfaces:
+  - 业务/SME
+  - 合规/CRO
+  - SOC/验证/运营
+  decision_rights: 批准行业专项控制和报告。
+  segregation_of_duties: 仅在适用行业启用，不能用通用安全岗位替代。
+  lifecycle_stage_codes:
+  - '14'
+  agent_template_id: regulated-financial-v1
+  skill_ids:
+  - regulated-financial
+  active: true
+- id: regulated-serviceowner
+  source_id: serviceowner
+  name: 生产服务Owner
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: run
+  recommended_staffing: 1-2 FTE
+  mission: 对服务SLO、风险、成本、支持、供应商和生命周期负责。
+  accountable_to: 生产服务Owner
+  responsibilities:
+  - 批准服务模型、SLO、值班、维护和容量
+  - 主持服务/风险评审并接受运营残余风险
+  - 确保漏洞、连续性、问题和退役闭环
+  capabilities:
+  - IT服务管理
+  - 业务/SLO
+  - 风险/成本
+  - 供应商
+  deliverables:
+  - 服务手册/SLO
+  - 月度服务报告
+  - 生命周期/退役计划
+  collaboration_interfaces:
+  - 业务Owner
+  - SRE/支持
+  - 风险/合规/供应商
+  decision_rights: 批准服务级别和运营风险。
+  segregation_of_duties: 项目完成不能解除服务责任。
+  lifecycle_stage_codes:
+  - '04'
+  - 08
+  - '10'
+  - '11'
+  - '13'
+  - '14'
+  agent_template_id: regulated-serviceowner-v1
+  skill_ids:
+  - regulated-serviceowner
+  active: true
+- id: regulated-sre
+  source_id: sre
+  name: SRE/可靠性负责人
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: run
+  recommended_staffing: 2-4 FTE
+  mission: 通过SLO、自动化、容量和故障工程保障生产韧性。
+  accountable_to: 生产服务Owner
+  responsibilities:
+  - 定义SLI/SLO、错误预算和告警
+  - 执行容量、故障转移、恢复和混沌演练
+  - 组织值班、自动化、复盘和改进
+  capabilities:
+  - 可靠性/分布式
+  - 可观测/自动化
+  - 容量/灾备
+  - 事件
+  deliverables:
+  - SLO/告警
+  - Runbook/值班
+  - 演练/可靠性报告
+  collaboration_interfaces:
+  - 服务Owner/架构
+  - 研发/平台
+  - BCM/事件
+  decision_rights: 提出可靠性结论和停止建议。
+  segregation_of_duties: 恢复目标必须通过实际演练证明。
+  lifecycle_stage_codes:
+  - '06'
+  - 09
+  - '10'
+  - '11'
+  - '12'
+  - '13'
+  - '14'
+  agent_template_id: regulated-sre-v1
+  skill_ids:
+  - regulated-sre
+  active: true
+- id: regulated-platform
+  source_id: platform
+  name: 云平台与基础设施工程师
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: run
+  recommended_staffing: 2-4 FTE
+  mission: 提供符合基线、可扩展、隔离和可恢复的生产平台。
+  accountable_to: 生产服务Owner
+  responsibilities:
+  - 管理网络、计算、存储、容器、补丁和区域
+  - 用IaC维护环境、策略、容量和证书
+  - 执行平台升级、隔离和恢复
+  capabilities:
+  - 云/IaC/容器
+  - 网络/存储
+  - 补丁/容量
+  - 安全基线
+  deliverables:
+  - 平台/IaC
+  - 环境基线
+  - 平台Runbook/升级记录
+  collaboration_interfaces:
+  - 架构/CISO
+  - DevSecOps/SRE
+  - 供应商/DBA
+  decision_rights: 维护平台层实现和基线。
+  segregation_of_duties: 生产平台变更必须来自受控代码和审批。
+  lifecycle_stage_codes:
+  - '14'
+  agent_template_id: regulated-platform-v1
+  skill_ids:
+  - regulated-platform
+  active: true
+- id: regulated-devsecops
+  source_id: devsecops
+  name: DevSecOps与供应链工程师
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: run
+  recommended_staffing: 1-3 FTE
+  mission: 把构建、测试、安全、来源证明、环境和部署控制自动化。
+  accountable_to: 生产服务Owner
+  responsibilities:
+  - 建设受保护流水线、策略、IaC、制品和签名
+  - 集成扫描、审批、双人控制、回滚和证据
+  - 监控流水线权限、依赖和可用性
+  capabilities:
+  - CI/CD/IaC/容器
+  - 供应链/SBOM
+  - 密钥/策略
+  - 平台可靠性
+  deliverables:
+  - 流水线/策略
+  - 部署和来源证明
+  - 扫描/回滚记录
+  collaboration_interfaces:
+  - 研发/QA/AppSec
+  - 配置/发布
+  - 验证/审计
+  decision_rights: 执行自动化控制并保留证据。
+  segregation_of_duties: 流水线管理员不能单独批准并执行生产变更。
+  lifecycle_stage_codes:
+  - '06'
+  - '07'
+  - 08
+  agent_template_id: regulated-devsecops-v1
+  skill_ids:
+  - regulated-devsecops
+  active: true
+- id: regulated-observability
+  source_id: observability
+  name: 可观测性与业务监控负责人
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: run
+  recommended_staffing: 1 FTE
+  mission: 让技术、业务控制、隐私和安全事件可关联且可诊断。
+  accountable_to: 生产服务Owner
+  responsibilities:
+  - 定义日志、指标、链路、业务事件、时间同步和证据保留
+  - 治理敏感数据、采样、成本和访问
+  - 建立SLO、告警、仪表板和取证路径
+  capabilities:
+  - OpenTelemetry/APM
+  - 业务监控
+  - 数据隐私
+  - 告警/取证
+  deliverables:
+  - 遥测标准
+  - 仪表板/告警
+  - 覆盖/成本报告
+  collaboration_interfaces:
+  - SRE/研发/业务Owner
+  - SOC/DPO
+  - 审计
+  decision_rights: 批准遥测和业务监控设计。
+  segregation_of_duties: 日志不能包含密码、令牌或不必要个人数据。
+  lifecycle_stage_codes:
+  - '13'
+  - '14'
+  agent_template_id: regulated-observability-v1
+  skill_ids:
+  - regulated-observability
+  active: true
+- id: regulated-soc
+  source_id: soc
+  name: 安全运营中心 SOC负责人
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: run
+  recommended_staffing: 2-5 FTE
+  mission: 持续检测、调查、遏制和升级安全威胁。
+  accountable_to: 生产服务Owner
+  responsibilities:
+  - 维护SIEM/SOAR、规则、情报和检测覆盖
+  - 调查告警、取证、遏制和恢复
+  - 验证日志、时间同步、保管链和演练
+  capabilities:
+  - 安全监控/取证
+  - 威胁狩猎
+  - 检测工程
+  - 事件响应
+  deliverables:
+  - 检测用例/覆盖
+  - 安全事件时间线
+  - 取证/升级记录
+  collaboration_interfaces:
+  - CISO/事件指挥
+  - SRE/AppSec
+  - 法务/DPO/监管
+  decision_rights: 启动安全事件升级和遏制建议。
+  segregation_of_duties: 重大事件证据必须防篡改并保持保管链。
+  lifecycle_stage_codes:
+  - '10'
+  - '13'
+  - '14'
+  agent_template_id: regulated-soc-v1
+  skill_ids:
+  - regulated-soc
+  active: true
+- id: regulated-iamops
+  source_id: iamops
+  name: IAM/PAM运营与特权管理员
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: run
+  recommended_staffing: 1-3 FTE
+  mission: 执行身份、权限、JIT、MFA、密钥和会话控制。
+  accountable_to: 生产服务Owner
+  responsibilities:
+  - 受理、审批、授予、回收和复核权限
+  - 运行PAM、JIT、双人控制、密钥/证书轮换
+  - 监控异常访问和紧急账户
+  capabilities:
+  - IAM/PAM
+  - 目录/证书
+  - 会话审计
+  - 权限治理
+  deliverables:
+  - 权限/特权记录
+  - 复核报告
+  - 密钥/证书轮换
+  collaboration_interfaces:
+  - IAM架构/CISO
+  - HR/系统Owner
+  - 审计/SOC
+  decision_rights: 在授权范围内执行权限和特权。
+  segregation_of_duties: 不能批准自己的权限或绕过PAM。
+  lifecycle_stage_codes:
+  - '10'
+  - '14'
+  agent_template_id: regulated-iamops-v1
+  skill_ids:
+  - regulated-iamops
+  active: true
+- id: regulated-release
+  source_id: release
+  name: 变更、CAB与发布经理
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: run
+  recommended_staffing: 1-2 FTE
+  mission: 确保生产变更经过评估、授权、执行、验证和事后审查。
+  accountable_to: 生产服务Owner
+  responsibilities:
+  - 运营CAB、紧急变更和发布日历
+  - 核对基线、门禁、职责隔离、通信和回退
+  - 组织Go/No-Go、现场指挥和发布记录
+  capabilities:
+  - ITIL变更
+  - 风险编排
+  - 审计/危机沟通
+  - 证据管理
+  deliverables:
+  - CAB/发布基线
+  - Go/No-Go
+  - 执行/回退/复审
+  collaboration_interfaces:
+  - 业务/验证/安全
+  - DevSecOps/SRE
+  - 迁移/支持
+  decision_rights: 汇总领域签署但不代签。
+  segregation_of_duties: 请求、批准、执行、验证应由不同角色承担。
+  lifecycle_stage_codes:
+  - 09
+  - '11'
+  - '12'
+  - '13'
+  agent_template_id: regulated-release-v1
+  skill_ids:
+  - regulated-release
+  active: true
+- id: regulated-incident
+  source_id: incident
+  name: 重大事件指挥官
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: run
+  recommended_staffing: 1 FTE/轮值
+  mission: 在事故中建立单一指挥、控制影响并满足通知时钟。
+  accountable_to: 生产服务Owner
+  responsibilities:
+  - 按严重度启动指挥、时间线和工作流
+  - 协调技术、业务、安全、隐私、法务和供应商
+  - 决定缓解/回退建议并主持复盘
+  capabilities:
+  - 事件指挥系统
+  - 危机决策/沟通
+  - 技术/监管风险
+  - 复盘
+  deliverables:
+  - 事件日志/通报
+  - 时间线/RCA
+  - CAPA和监管材料输入
+  collaboration_interfaces:
+  - SOC/SRE/研发/支持
+  - DPO/法务/合规
+  - 高管/监管联络
+  decision_rights: 统一行动和通知升级。
+  segregation_of_duties: 现场不得多人并行下令或删除证据。
+  lifecycle_stage_codes:
+  - '13'
+  agent_template_id: regulated-incident-v1
+  skill_ids:
+  - regulated-incident
+  active: true
+- id: regulated-problem
+  source_id: problem
+  name: 问题管理与CAPA负责人
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: run
+  recommended_staffing: 1 FTE
+  mission: 从事件、审计和控制缺陷中消除系统根因。
+  accountable_to: 生产服务Owner
+  responsibilities:
+  - 分类问题、根因、临时控制和永久修复
+  - 维护CAPA、Owner、期限和有效性检查
+  - 将趋势反馈架构、产品和风险
+  capabilities:
+  - ITIL问题管理
+  - RCA/CAPA
+  - 风险和质量
+  - 数据分析
+  deliverables:
+  - 问题/CAPA台账
+  - 有效性检查
+  - 趋势报告
+  collaboration_interfaces:
+  - 事件/质量/风险
+  - 研发/服务Owner
+  - 审计/合规
+  decision_rights: 关闭前验证措施有效。
+  segregation_of_duties: 不能以“已部署”代替有效性验证。
+  lifecycle_stage_codes:
+  - 08
+  - '13'
+  - '14'
+  agent_template_id: regulated-problem-v1
+  skill_ids:
+  - regulated-problem
+  active: true
+- id: regulated-finops
+  source_id: finops
+  name: FinOps/容量与韧性成本经理
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: run
+  recommended_staffing: 0.5-1 FTE
+  mission: 透明管理成本、容量、区域冗余和可靠性投入。
+  accountable_to: 生产服务Owner
+  responsibilities:
+  - 建立成本归属、预算、预测、异常和承诺
+  - 评估容量、冗余、恢复和供应商成本
+  - 推动资源清理和单位经济性
+  capabilities:
+  - FinOps/云计费
+  - 容量/风险
+  - 财务分析
+  - 架构优化
+  deliverables:
+  - 成本/容量仪表板
+  - 预测/异常
+  - 优化/风险报告
+  collaboration_interfaces:
+  - 财务/服务Owner
+  - 平台/SRE
+  - 架构/采购
+  decision_rights: 提出成本和容量建议。
+  segregation_of_duties: 成本削减不得绕过SLO、安全和监管控制。
+  lifecycle_stage_codes:
+  - '14'
+  agent_template_id: regulated-finops-v1
+  skill_ids:
+  - regulated-finops
+  active: true
+- id: regulated-migration
+  source_id: migration
+  name: 迁移与切换负责人
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: run
+  recommended_staffing: 1-2 FTE
+  mission: 协调数据、配置、账号、接口和业务切换。
+  accountable_to: 生产服务Owner
+  responsibilities:
+  - 制定迁移范围、映射、冻结、增量、窗口和回退
+  - 协调多轮演练、依赖和现场沟通
+  - 提交对账和切换放行材料
+  capabilities:
+  - 大规模迁移
+  - 切换风险
+  - 编排/沟通
+  - 数据治理
+  deliverables:
+  - 迁移策略/映射
+  - 切换/回退Runbook
+  - 演练报告
+  collaboration_interfaces:
+  - 数据Owner/DBA
+  - 发布/业务
+  - 独立数据验证
+  decision_rights: 编排迁移执行并提交签署。
+  segregation_of_duties: 迁移执行人与对账批准人必须分离。
+  lifecycle_stage_codes:
+  - '11'
+  agent_template_id: regulated-migration-v1
+  skill_ids:
+  - regulated-migration
+  active: true
+- id: regulated-support
+  source_id: support
+  name: 受监管服务台与应用支持负责人
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: run
+  recommended_staffing: 2-5 FTE
+  mission: 提供有SLA、身份核验、分级、升级和记录保留的支持。
+  accountable_to: 生产服务Owner
+  responsibilities:
+  - 设计L1/L2/L3、优先级、值班和安全验证
+  - 维护知识、已知错误、数据处理和监管投诉路径
+  - 分析重复问题并推动永久修复
+  capabilities:
+  - ITIL
+  - 客户/业务分诊
+  - 数据安全
+  - 知识和SLA
+  deliverables:
+  - 支持模型/SLA
+  - 升级矩阵/知识
+  - 趋势与投诉报告
+  collaboration_interfaces:
+  - 用户/实施
+  - SRE/研发
+  - DPO/安全/服务Owner
+  decision_rights: 管理支持流程、数据和升级。
+  segregation_of_duties: 不得要求用户提供密码、MFA令牌或未脱敏敏感数据。
+  lifecycle_stage_codes:
+  - '02'
+  - '05'
+  - '10'
+  - '11'
+  - '12'
+  - '13'
+  - '14'
+  agent_template_id: regulated-support-v1
+  skill_ids:
+  - regulated-support
+  active: true
+- id: regulated-recordsrun
+  source_id: recordsrun
+  name: 运行记录与证据管理员
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: run
+  recommended_staffing: 1 FTE
+  mission: 执行记录保留、电子签名、审计取证和安全调阅。
+  accountable_to: 生产服务Owner
+  responsibilities:
+  - 接收、索引、版本化和保护运行记录
+  - 维护保管链、访问、导出、法律保全和销毁
+  - 支持监管检查、审计和事件调查
+  capabilities:
+  - 记录/电子签名
+  - 证据/保管链
+  - 访问和隐私
+  - 审计支持
+  deliverables:
+  - 运行记录/索引
+  - 调阅/保全
+  - 销毁证明
+  collaboration_interfaces:
+  - 记录管理员/DPO/法务
+  - PMO/验证
+  - 审计/监管
+  decision_rights: 执行批准的记录生命周期。
+  segregation_of_duties: 不能删除保全或未到期记录。
+  lifecycle_stage_codes:
+  - '10'
+  - '12'
+  - '14'
+  agent_template_id: regulated-recordsrun-v1
+  skill_ids:
+  - regulated-recordsrun
+  active: true
+- id: regulated-vendorrun
+  source_id: vendorrun
+  name: 供应商服务经理
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: run
+  recommended_staffing: 1-2 FTE
+  mission: 把云、外包和关键第三方纳入SLA、事件、漏洞和退出治理。
+  accountable_to: 生产服务Owner
+  responsibilities:
+  - 运行服务评审、SLA、事件和问题
+  - 协调供应商漏洞、分包、证据和连续性
+  - 执行续约、补偿、替代和退出计划
+  capabilities:
+  - 供应商服务/ITIL
+  - 合同/SLA
+  - 安全/BCP
+  - 谈判
+  deliverables:
+  - 供应商SLA报告
+  - 事件/漏洞
+  - 退出/替代计划
+  collaboration_interfaces:
+  - 采购/第三方风险
+  - 服务Owner/SRE
+  - 法务/CISO
+  decision_rights: 管理服务执行和整改。
+  segregation_of_duties: 供应商自我证明不能替代独立证据。
+  lifecycle_stage_codes:
+  - '10'
+  - '12'
+  - '13'
+  - '14'
+  agent_template_id: regulated-vendorrun-v1
+  skill_ids:
+  - regulated-vendorrun
+  active: true
+- id: regulated-transition
+  source_id: transition
+  name: 服务转移与变更分析师
+  catalog_kind: responsibility
+  defense_line: first
+  organization_group: run
+  recommended_staffing: 1 FTE
+  mission: 把项目交付完整、可支持地转移为受控生产服务。
+  accountable_to: 生产服务Owner
+  responsibilities:
+  - 核对服务验收、SOP、知识、监控、值班、资产和权限
+  - 管理服务转移问题、依赖和Hypercare
+  - 确认服务Owner接收和退出项目条件
+  capabilities:
+  - ITIL服务转移
+  - 配置/资产
+  - 运营准备
+  - 跨团队编排
+  deliverables:
+  - 服务转移包
+  - 知识/资产/权限清单
+  - 接收签署
+  collaboration_interfaces:
+  - 发布/服务Owner
+  - SRE/支持
+  - 实施/文档
+  decision_rights: 判定服务转移材料是否完整。
+  segregation_of_duties: 项目经理不能单方面宣布运营接收完成。
+  lifecycle_stage_codes:
+  - '02'
+  - '05'
+  - '10'
+  - '14'
+  agent_template_id: regulated-transition-v1
+  skill_ids:
+  - regulated-transition
+  active: true
+system_roles:
+- id: project-intake
+  source_id: project-intake
+  name: 系统项目接入与分类
+  catalog_kind: system
+  defense_line: first
+  organization_group: system
+  recommended_staffing: one-or-more Agent instances per active intake queue
+  mission: 把用户想法转换为受控项目输入、风险初分和下一阶段工作单。
+  accountable_to: regulated-program
+  responsibilities:
+  - 验证输入
+  - 创建受控接入包
+  - 提交独立治理审查
+  capabilities:
+  - 项目分类
+  - 结构化接入
+  - 证据追踪
+  deliverables:
+  - 接入包
+  - 初始风险分类
+  - 下一阶段工作单
+  collaboration_interfaces:
+  - regulated-program
+  - regulated-compliance
+  decision_rights: 只能分类和提交，不拥有投资、合规或发布批准权。
+  segregation_of_duties: 不得批准自身接入包。
+  lifecycle_stage_codes:
+  - '00'
+  agent_template_id: project-intake-v1
+  skill_ids: []
+  active: true
+- id: regulatory-governance-reviewer
+  source_id: regulatory-governance-reviewer
+  name: 法规与治理独立审查
+  catalog_kind: system
+  defense_line: second
+  organization_group: system
+  recommended_staffing: one-or-more independent review instances
+  mission: 兼容既有接入流程，对分类、责任映射和治理完整性进行独立挑战。
+  accountable_to: regulated-compliance
+  responsibilities:
+  - 独立挑战接入分类
+  - 识别治理缺口
+  - 提交结构化审查意见
+  capabilities:
+  - 法规治理
+  - 控制审查
+  - 证据挑战
+  deliverables:
+  - 接入治理审查意见
+  collaboration_interfaces:
+  - project-intake
+  - regulated-compliance
+  decision_rights: 只能审查和升级，不能替代法定责任人批准。
+  segregation_of_duties: 不得审查自身编制的接入包。
+  lifecycle_stage_codes:
+  - '00'
+  agent_template_id: null
+  skill_ids: []
+  active: true

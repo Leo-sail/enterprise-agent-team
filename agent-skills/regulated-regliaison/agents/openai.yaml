@@ -1,0 +1,4 @@
+interface:
+  display_name: "监管事务与外部联络负责人"
+  short_description: "Execute the governed regliaison role method"
+  default_prompt: "Use $regulated-regliaison to execute the assigned regulated role Work Order."

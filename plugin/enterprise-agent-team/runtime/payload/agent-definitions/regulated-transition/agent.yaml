@@ -1,0 +1,14 @@
+id: regulated-transition-v1
+role_id: regulated-transition
+name: 服务转移与变更分析师 Agent
+prompt_ref: AGENT.md
+prompt_version: 1.1.0
+autonomy_level: L2
+tools:
+- read-governance-baseline
+- record-role-deliverable
+skills:
+- regulated-transition
+reviewer_role_id: regulated-quality
+active: true
+generated_by: regulated-agent-skill-factory-v1

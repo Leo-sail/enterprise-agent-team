@@ -1,0 +1,4 @@
+interface:
+  display_name: "隐私架构师"
+  short_description: "Execute the governed privacyarch role method"
+  default_prompt: "Use $regulated-privacyarch to execute the assigned regulated role Work Order."

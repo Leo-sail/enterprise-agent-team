@@ -1,0 +1,4 @@
+interface:
+  display_name: "产品设计与人因负责人"
+  short_description: "Execute the governed designdirector role method"
+  default_prompt: "Use $regulated-designdirector to execute the assigned regulated role Work Order."

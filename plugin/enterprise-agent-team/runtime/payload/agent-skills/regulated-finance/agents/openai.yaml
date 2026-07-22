@@ -1,0 +1,4 @@
+interface:
+  display_name: "财务、采购与商业控制"
+  short_description: "Execute the governed finance role method"
+  default_prompt: "Use $regulated-finance to execute the assigned regulated role Work Order."

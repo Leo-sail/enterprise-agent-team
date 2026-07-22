@@ -1,0 +1,4 @@
+interface:
+  display_name: "移动/桌面端工程师"
+  short_description: "Execute the governed client role method"
+  default_prompt: "Use $regulated-client to execute the assigned regulated role Work Order."

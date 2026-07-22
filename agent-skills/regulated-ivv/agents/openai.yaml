@@ -1,0 +1,4 @@
+interface:
+  display_name: "独立验证与确认 IV&V负责人"
+  short_description: "Execute the governed ivv role method"
+  default_prompt: "Use $regulated-ivv to execute the assigned regulated role Work Order."

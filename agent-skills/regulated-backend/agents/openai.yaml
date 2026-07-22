@@ -1,0 +1,4 @@
+interface:
+  display_name: "后端/领域工程师"
+  short_description: "Execute the governed backend role method"
+  default_prompt: "Use $regulated-backend to execute the assigned regulated role Work Order."

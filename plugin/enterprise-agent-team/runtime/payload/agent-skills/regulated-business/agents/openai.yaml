@@ -1,0 +1,4 @@
+interface:
+  display_name: "业务Owner/控制Owner"
+  short_description: "Execute the governed business role method"
+  default_prompt: "Use $regulated-business to execute the assigned regulated role Work Order."

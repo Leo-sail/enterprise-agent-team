@@ -1,0 +1,4 @@
+interface:
+  display_name: "集成工程师"
+  short_description: "Execute the governed integration role method"
+  default_prompt: "Use $regulated-integration to execute the assigned regulated role Work Order."

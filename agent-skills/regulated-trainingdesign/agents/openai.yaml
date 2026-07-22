@@ -1,0 +1,4 @@
+interface:
+  display_name: "受监管培训设计师"
+  short_description: "Execute the governed trainingdesign role method"
+  default_prompt: "Use $regulated-trainingdesign to execute the assigned regulated role Work Order."

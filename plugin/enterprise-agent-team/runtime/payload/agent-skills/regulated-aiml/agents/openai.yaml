@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI/ML工程师（涉及AI时）"
+  short_description: "Execute the governed aiml role method"
+  default_prompt: "Use $regulated-aiml to execute the assigned regulated role Work Order."

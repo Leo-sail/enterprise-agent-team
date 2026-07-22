@@ -1,0 +1,14 @@
+id: regulated-modelrisk-v1
+role_id: regulated-modelrisk
+name: 模型风险负责人（涉及AI时） Agent
+prompt_ref: AGENT.md
+prompt_version: 1.1.0
+autonomy_level: L1
+tools:
+- read-governance-baseline
+- record-role-deliverable
+skills:
+- regulated-modelrisk
+reviewer_role_id: regulated-audit
+active: true
+generated_by: regulated-agent-skill-factory-v1

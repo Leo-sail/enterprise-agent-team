@@ -1,0 +1,4 @@
+interface:
+  display_name: "企业架构师"
+  short_description: "Execute the governed enterprise role method"
+  default_prompt: "Use $regulated-enterprise to execute the assigned regulated role Work Order."

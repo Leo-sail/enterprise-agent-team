@@ -1,0 +1,4 @@
+interface:
+  display_name: "数据保护官 DPO"
+  short_description: "Execute the governed dpo role method"
+  default_prompt: "Use $regulated-dpo to execute the assigned regulated role Work Order."

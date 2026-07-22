@@ -1,0 +1,4 @@
+interface:
+  display_name: "记录、电子签名与法律保全管理员"
+  short_description: "Execute the governed records role method"
+  default_prompt: "Use $regulated-records to execute the assigned regulated role Work Order."

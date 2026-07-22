@@ -1,0 +1,4 @@
+interface:
+  display_name: "董事会/风险委员会"
+  short_description: "Execute the governed board role method"
+  default_prompt: "Use $regulated-board to execute the assigned regulated role Work Order."

@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "package_name": "enterprise-agent-team",
+  "canonical_skill_path": "plugin/enterprise-agent-team/skills/enterprise-delivery",
+  "runtime_path": "plugin/enterprise-agent-team/runtime",
+  "plugin_manifest_path": "plugin/enterprise-agent-team/.codex-plugin/plugin.json",
+  "hosts": {
+    "claude": {
+      "display_name": "Claude Code",
+      "cli_commands": [
+        "claude"
+      ],
+      "global_skill_path": ".claude/skills/enterprise-agent-team",
+      "include_openai_metadata": false,
+      "invocation_hint": "/enterprise-agent-team or a matching natural-language request",
+      "supported_surface": "Claude Code with local command execution",
+      "unsupported_surface": "consumer claude.ai and Claude desktop chat"
+    },
+    "codex": {
+      "display_name": "OpenAI Codex",
+      "cli_commands": [
+        "codex"
+      ],
+      "global_skill_path": ".codex/skills/enterprise-agent-team",
+      "include_openai_metadata": true,
+      "invocation_hint": "$enterprise-agent-team or a matching natural-language request",
+      "supported_surface": "Codex CLI, Codex app and compatible Codex Skill surfaces",
+      "unsupported_surface": "consumer chatgpt.com and ordinary ChatGPT desktop chat"
+    }
+  }
+}

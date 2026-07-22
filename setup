@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+PYTHON="$ROOT/plugin/enterprise-agent-team/runtime/payload/python/bin/python3.12"
+if [ ! -x "$PYTHON" ]; then
+  printf '%s\n' 'The repository runtime is missing. Use a verified release archive.' >&2
+  exit 1
+fi
+if [ "$#" -eq 0 ]; then
+  exec "$PYTHON" -B -I "$ROOT/scripts/manage_host_skills.py" install --host auto
+fi
+exec "$PYTHON" -B -I "$ROOT/scripts/manage_host_skills.py" install "$@"

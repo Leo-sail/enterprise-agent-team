@@ -1,0 +1,4 @@
+interface:
+  display_name: "应用安全验证工程师"
+  short_description: "Execute the governed securitytest role method"
+  default_prompt: "Use $regulated-securitytest to execute the assigned regulated role Work Order."

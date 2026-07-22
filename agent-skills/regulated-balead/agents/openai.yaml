@@ -1,0 +1,4 @@
+interface:
+  display_name: "首席业务分析师"
+  short_description: "Execute the governed balead role method"
+  default_prompt: "Use $regulated-balead to execute the assigned regulated role Work Order."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "问题管理与CAPA负责人"
+  short_description: "Execute the governed problem role method"
+  default_prompt: "Use $regulated-problem to execute the assigned regulated role Work Order."

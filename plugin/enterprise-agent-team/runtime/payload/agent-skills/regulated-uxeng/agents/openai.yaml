@@ -1,0 +1,4 @@
+interface:
+  display_name: "UX工程师/设计技术专家"
+  short_description: "Execute the governed uxeng role method"
+  default_prompt: "Use $regulated-uxeng to execute the assigned regulated role Work Order."

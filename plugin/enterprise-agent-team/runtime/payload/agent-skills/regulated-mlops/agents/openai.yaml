@@ -1,0 +1,4 @@
+interface:
+  display_name: "模型平台与MLOps工程师（涉及AI时）"
+  short_description: "Execute the governed mlops role method"
+  default_prompt: "Use $regulated-mlops to execute the assigned regulated role Work Order."

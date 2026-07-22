@@ -1,0 +1,4 @@
+interface:
+  display_name: "法律顾问与诉讼保全负责人"
+  short_description: "Execute the governed legal role method"
+  default_prompt: "Use $regulated-legal to execute the assigned regulated role Work Order."

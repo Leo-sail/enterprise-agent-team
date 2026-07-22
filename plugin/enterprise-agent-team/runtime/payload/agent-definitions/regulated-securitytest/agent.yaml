@@ -1,0 +1,14 @@
+id: regulated-securitytest-v1
+role_id: regulated-securitytest
+name: 应用安全验证工程师 Agent
+prompt_ref: AGENT.md
+prompt_version: 1.1.0
+autonomy_level: L1
+tools:
+- read-governance-baseline
+- record-role-deliverable
+skills:
+- regulated-securitytest
+reviewer_role_id: regulated-accountable
+active: true
+generated_by: regulated-agent-skill-factory-v1

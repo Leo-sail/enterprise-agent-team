@@ -1,0 +1,4 @@
+interface:
+  display_name: "独立功能验证工程师"
+  short_description: "Execute the governed functional role method"
+  default_prompt: "Use $regulated-functional to execute the assigned regulated role Work Order."

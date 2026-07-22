@@ -1,0 +1,4 @@
+interface:
+  display_name: "首席风险官/企业风险负责人"
+  short_description: "Execute the governed cro role method"
+  default_prompt: "Use $regulated-cro to execute the assigned regulated role Work Order."

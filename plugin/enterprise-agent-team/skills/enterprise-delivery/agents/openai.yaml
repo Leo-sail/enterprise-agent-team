@@ -1,0 +1,4 @@
+interface:
+  display_name: "Enterprise Agent Team"
+  short_description: "Run governed delivery, composition, releases, and rollback"
+  default_prompt: "Use $enterprise-delivery to select a governed nested workflow composition and execute my enterprise delivery with evidence."

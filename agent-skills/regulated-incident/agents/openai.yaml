@@ -1,0 +1,4 @@
+interface:
+  display_name: "重大事件指挥官"
+  short_description: "Execute the governed incident role method"
+  default_prompt: "Use $regulated-incident to execute the assigned regulated role Work Order."

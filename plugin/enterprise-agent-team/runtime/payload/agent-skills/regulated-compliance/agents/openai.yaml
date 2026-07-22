@@ -1,0 +1,4 @@
+interface:
+  display_name: "合规与监管关系负责人"
+  short_description: "Execute the governed compliance role method"
+  default_prompt: "Use $regulated-compliance to execute the assigned regulated role Work Order."

@@ -1,0 +1,160 @@
+schema_version: "1.0"
+policy_name: "enterprise-long-term-memory-and-reflection"
+policy_version: "3.1"
+
+owned_component:
+  repository: "Leo-sail/ai-reflect"
+  commit: "954ffdc7c746782eda72009eb5d2fdcc2d611cbb"
+  ownership: "same-author"
+  integration_mode: "author-owned-code-reuse-and-adaptation"
+  external_authorization_required: false
+  attribution_as_third_party_required: false
+
+memory_scopes:
+  - "organization"
+  - "user_preference"
+  - "regulatory_control"
+  - "independent_assurance"
+
+memory_content_classes:
+  - "user_profile"
+  - "development_preference"
+  - "user_capability"
+  - "system_rule"
+  - "deidentified_project_retrospective"
+
+project_isolation:
+  long_term_memory_may_store_project_details: false
+  project_id_persistence_in_memory_records: false
+  project_scopes_allowed: false
+  program_scopes_allowed: false
+  raw_project_event_refs_allowed: false
+  raw_project_paths_allowed: false
+  source_code_requirements_architecture_defects_allowed: false
+  credentials_customer_data_and_identifiers_allowed: false
+  retrospective_requires_deidentification: true
+  retrospective_evidence_ref_prefix: "deidentified-evidence://sha256:"
+  cross_project_retrieval_allowed: false
+  cross_project_handoff_allowed: false
+  project_rules_authority: "<project-workspace>/.enterprise-agent/project-rules.yaml"
+
+memory_types:
+  - "semantic"
+  - "episodic"
+  - "procedural"
+  - "preference"
+  - "capability"
+  - "performance"
+  - "governance"
+  - "negative"
+  - "temporal"
+  - "evidence_linked"
+
+source_classes:
+  - "human_approved"
+  - "system_record"
+  - "user_volunteered"
+  - "tool_observed"
+  - "user_confirmed"
+  - "reviewer_conclusion"
+  - "agent_inferred"
+
+candidate_policy:
+  default_status: "proposed"
+  direct_agent_write_to_confirmed: false
+  forced_falsification_required: true
+  evidence_refs_required: true
+  deduplication_required: true
+  contradiction_detection_required: true
+  high_risk_human_or_independent_review_required: true
+
+ingestion_policy:
+  incremental_watermarks_required: true
+  backlog_hard_limits_required: true
+  source_statuses:
+    - "data"
+    - "empty"
+    - "schema_drift"
+    - "access_denied"
+    - "corrupt"
+    - "partial"
+  credential_file_denylist_required: true
+  deterministic_redaction_required: true
+  raw_transcript_copy_to_memory_forbidden: true
+  future_timestamp_rejection_required: true
+
+storage_policy:
+  authoritative_metadata_store: "postgresql"
+  event_store_required: true
+  artifact_store_required: true
+  semantic_index_rebuildable: true
+  relation_graph_rebuildable: true
+  synced_knowledge_and_local_bindings_separated: true
+
+retrieval_policy:
+  authorization_before_semantic_search: true
+  tenant_isolation_required: true
+  project_isolation_required: true
+  independent_assurance_isolation_required: true
+  memory_is_data_not_instruction: true
+  context_token_budget_required: true
+  semantic_preservation_required: true
+  duplicate_context_removal_allowed: true
+  requirement_truncation_for_token_savings_forbidden: true
+  disputed_and_stale_labels_required: true
+  retrieval_audit_required: true
+
+write_policy:
+  draft_first_default: true
+  atomic_write_required: true
+  pre_write_hash_required: true
+  rollback_required: true
+  sentinel_blocks_for_external_configs: true
+  external_config_body_overwrite_forbidden: true
+
+retention_policy:
+  ttl_required: true
+  confidence_decay_supported: true
+  supersede_instead_of_destructive_overwrite: true
+  tombstones_required: true
+  legal_hold_supported: true
+  subject_export_supported: true
+  cascading_deletion_proof_required: true
+
+reflection_schedule:
+  task_completion: true
+  failure_event: true
+  daily_consolidation: true
+  weekly_project_retro: true
+  monthly_role_learning: true
+  quarterly_governance_review: true
+  model_skill_or_tool_change: true
+
+feedback_policy:
+  correction_rate_required: true
+  engagement_cross_check_required: true
+  task_success_cross_check_required: true
+  retrieval_utility_required: true
+  false_memory_rate_required: true
+  correction_drop_alone_must_not_reward: true
+
+implemented_closed_loop:
+  incremental_internal_event_cursor: true
+  empty_source_state_is_explicit: true
+  forced_falsification_target_recorded: true
+  reflection_writes_candidates_only: true
+  content_hash_deduplication: true
+  contradiction_blocks_confirmation: true
+  atomic_supersession_lineage: true
+  harmful_feedback_quarantines_memory: true
+  retrieval_audit_and_utility_metrics: true
+  ttl_confidence_decay_and_stale_state: true
+  legal_hold_aware_tombstone: true
+
+mcp_policy:
+  read_only_default: true
+  local_bindings_exposed: false
+  re_redaction_required: true
+  exact_scope_filtering_required: true
+  result_limits_required: true
+  audit_required: true

@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.internal/schemas/memory-record.schema.json",
+  "title": "Enterprise MemoryRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "memory_id",
+    "tenant_id",
+    "namespace",
+    "content_class",
+    "memory_type",
+    "statement",
+    "source_class",
+    "source_refs",
+    "evidence_refs",
+    "confidence",
+    "observation_count",
+    "created_at",
+    "last_observed_at",
+    "sensitivity",
+    "retention_policy",
+    "status",
+    "content_hash",
+    "writer_agent",
+    "version"
+  ],
+  "properties": {
+    "memory_id": {
+      "type": "string",
+      "pattern": "^mem_[A-Za-z0-9_-]{8,}$"
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "namespace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "scope_id"],
+      "properties": {
+        "scope": {
+          "enum": ["organization", "user_preference", "regulatory_control", "independent_assurance"]
+        },
+        "scope_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role_id": {
+          "type": ["string", "null"]
+        },
+        "agent_instance_id": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "content_class": {
+      "enum": [
+        "user_profile",
+        "development_preference",
+        "user_capability",
+        "system_rule",
+        "deidentified_project_retrospective"
+      ]
+    },
+    "memory_type": {
+      "enum": [
+        "semantic",
+        "episodic",
+        "procedural",
+        "preference",
+        "capability",
+        "performance",
+        "governance",
+        "negative",
+        "temporal",
+        "evidence_linked"
+      ]
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000
+    },
+    "source_class": {
+      "enum": [
+        "human_approved",
+        "system_record",
+        "user_volunteered",
+        "tool_observed",
+        "user_confirmed",
+        "reviewer_conclusion",
+        "agent_inferred"
+      ]
+    },
+    "source_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "observation_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_confirmed_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "valid_from": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "sensitivity": {
+      "enum": ["public", "internal", "confidential", "restricted"]
+    },
+    "residency": {
+      "type": ["string", "null"]
+    },
+    "legal_basis": {
+      "type": ["string", "null"]
+    },
+    "retention_policy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "under_review",
+        "confirmed",
+        "disputed",
+        "stale",
+        "superseded",
+        "tombstoned"
+      ]
+    },
+    "contradiction_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "supersedes": {
+      "type": ["string", "null"]
+    },
+    "superseded_by": {
+      "type": ["string", "null"]
+    },
+    "legal_hold": {
+      "type": "boolean"
+    },
+    "retrieval_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "accepted_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rejected_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "harmful_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "last_retrieved_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "tombstone_reason": {
+      "type": ["string", "null"]
+    },
+    "deleted_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "writer_agent": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewer": {
+      "type": ["string", "null"]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

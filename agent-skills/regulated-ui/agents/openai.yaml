@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI视觉设计师"
+  short_description: "Execute the governed ui role method"
+  default_prompt: "Use $regulated-ui to execute the assigned regulated role Work Order."

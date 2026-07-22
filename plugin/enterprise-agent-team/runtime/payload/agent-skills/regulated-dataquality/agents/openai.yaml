@@ -1,0 +1,4 @@
+interface:
+  display_name: "独立数据质量与迁移验证负责人"
+  short_description: "Execute the governed dataquality role method"
+  default_prompt: "Use $regulated-dataquality to execute the assigned regulated role Work Order."

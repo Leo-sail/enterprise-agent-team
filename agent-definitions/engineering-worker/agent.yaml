@@ -1,0 +1,11 @@
+id: "engineering-worker-v1"
+role_id: "regulated-engmanager"
+name: "工程执行Agent"
+prompt_ref: "AGENT.md"
+prompt_version: "1.1.0"
+autonomy_level: "L2"
+tools:
+  - "produce-work-artifact"
+skills: []
+reviewer_role_id: "regulated-quality"
+active: true

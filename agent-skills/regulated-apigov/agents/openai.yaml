@@ -1,0 +1,4 @@
+interface:
+  display_name: "API产品与契约治理负责人"
+  short_description: "Execute the governed apigov role method"
+  default_prompt: "Use $regulated-apigov to execute the assigned regulated role Work Order."

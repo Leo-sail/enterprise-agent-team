@@ -1,0 +1,14 @@
+id: regulated-pmo-v1
+role_id: regulated-pmo
+name: PMO、治理与证据秘书处 Agent
+prompt_ref: AGENT.md
+prompt_version: 1.1.0
+autonomy_level: L2
+tools:
+- read-governance-baseline
+- record-role-deliverable
+skills:
+- regulated-pmo
+reviewer_role_id: regulated-compliance
+active: true
+generated_by: regulated-agent-skill-factory-v1

@@ -1,0 +1,4 @@
+interface:
+  display_name: "工程总监"
+  short_description: "Execute the governed engmanager role method"
+  default_prompt: "Use $regulated-engmanager to execute the assigned regulated role Work Order."

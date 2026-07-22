@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+SCRIPT_ROOT=$(CDPATH= cd -P -- "$(dirname -- "$0")" && pwd)
+for PACKAGE_ROOT in "$SCRIPT_ROOT/../../.." "$SCRIPT_ROOT/../../enterprise-agent-team" "$SCRIPT_ROOT/../../../.."; do
+  PYTHON="$PACKAGE_ROOT/runtime/payload/python/bin/python3.12"
+  FACTORY="$PACKAGE_ROOT/runtime/payload/scripts/extension_factory.py"
+  if [ -x "$PYTHON" ] && [ -f "$FACTORY" ]; then
+    exec "$PYTHON" -B -I "$FACTORY" "$@"
+  fi
+done
+printf '%s\n' 'The verified extension factory runtime is unavailable.' >&2
+exit 1

@@ -1,0 +1,4 @@
+interface:
+  display_name: "产品负责人/产品总监"
+  short_description: "Execute the governed po role method"
+  default_prompt: "Use $regulated-po to execute the assigned regulated role Work Order."

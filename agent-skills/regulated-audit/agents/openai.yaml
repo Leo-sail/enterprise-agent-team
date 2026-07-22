@@ -1,0 +1,4 @@
+interface:
+  display_name: "内部审计"
+  short_description: "Execute the governed audit role method"
+  default_prompt: "Use $regulated-audit to execute the assigned regulated role Work Order."

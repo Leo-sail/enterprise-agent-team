@@ -1,0 +1,4 @@
+interface:
+  display_name: "模型风险负责人（涉及AI时）"
+  short_description: "Execute the governed modelrisk role method"
+  default_prompt: "Use $regulated-modelrisk to execute the assigned regulated role Work Order."

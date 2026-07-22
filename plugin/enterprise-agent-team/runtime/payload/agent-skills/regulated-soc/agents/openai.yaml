@@ -1,0 +1,4 @@
+interface:
+  display_name: "安全运营中心 SOC负责人"
+  short_description: "Execute the governed soc role method"
+  default_prompt: "Use $regulated-soc to execute the assigned regulated role Work Order."

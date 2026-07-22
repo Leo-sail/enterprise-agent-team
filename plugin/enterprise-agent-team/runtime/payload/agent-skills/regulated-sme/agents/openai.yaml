@@ -1,0 +1,4 @@
+interface:
+  display_name: "行业/法规领域专家"
+  short_description: "Execute the governed sme role method"
+  default_prompt: "Use $regulated-sme to execute the assigned regulated role Work Order."

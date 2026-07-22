@@ -1,0 +1,4 @@
+interface:
+  display_name: "集成/API架构师"
+  short_description: "Execute the governed integrationarch role method"
+  default_prompt: "Use $regulated-integrationarch to execute the assigned regulated role Work Order."

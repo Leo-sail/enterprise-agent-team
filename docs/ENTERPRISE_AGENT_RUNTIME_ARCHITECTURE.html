@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enterprise Agent Team 运行架构图</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #536170;
+      --line: #cdd7df;
+      --paper: #f4f7f8;
+      --panel: #ffffff;
+      --teal: #007f7a;
+      --teal-soft: #dff4f1;
+      --blue: #1769aa;
+      --blue-soft: #e5f1fb;
+      --green: #287640;
+      --green-soft: #e6f5e9;
+      --gold: #9a6500;
+      --gold-soft: #fff2cf;
+      --red: #b23a48;
+      --red-soft: #fbe8ea;
+      --slate: #405260;
+      --slate-soft: #e8edf0;
+      --purple: #7857a8;
+      --purple-soft: #f0eafa;
+      --shadow: 0 10px 28px rgba(22, 33, 43, .08);
+    }
+
+    * { box-sizing: border-box; }
+    html { background: var(--paper); }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      letter-spacing: 0;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .shell { max-width: 1680px; margin: 0 auto; padding: 28px clamp(18px, 3vw, 48px) 52px; }
+    .eyebrow { color: var(--teal); font-weight: 800; font-size: 12px; text-transform: uppercase; }
+    header { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; margin-bottom: 22px; }
+    h1 { margin: 5px 0 8px; font-size: 30px; line-height: 1.18; font-weight: 780; }
+    .lede { max-width: 900px; margin: 0; color: var(--muted); font-size: 15px; }
+    .runtime-stamp { min-width: 220px; border: 1px solid #b9ddd7; background: var(--teal-soft); padding: 13px 15px; border-radius: 6px; }
+    .runtime-stamp strong { display: block; color: var(--teal); font-size: 15px; }
+    .runtime-stamp span { color: #315b59; font-size: 12px; }
+
+    .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 18px; }
+    .fact { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; min-height: 76px; }
+    .fact b { display: block; color: var(--muted); font-size: 11px; font-weight: 750; text-transform: uppercase; }
+    .fact strong { display: block; margin-top: 5px; font-size: 18px; line-height: 1.12; }
+    .fact span { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
+
+    .frameworks { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px; margin-bottom: 18px; }
+    .section-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
+    .section-panel h2 { margin: 0 0 9px; font-size: 16px; }
+    .section-panel p { margin: 0; color: var(--muted); }
+    .framework-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .framework-table th { text-align: left; padding: 8px 7px; color: var(--muted); border-bottom: 1px solid var(--line); }
+    .framework-table td { vertical-align: top; padding: 9px 7px; border-bottom: 1px solid #e7edf0; }
+    .framework-table tr:last-child td { border-bottom: 0; }
+    .state { display: inline-block; padding: 2px 6px; border-radius: 3px; font-weight: 750; font-size: 10px; white-space: nowrap; }
+    .state.direct { color: #1769aa; background: var(--blue-soft); }
+    .state.internal { color: #287640; background: var(--green-soft); }
+    .state.reference { color: #7857a8; background: var(--purple-soft); }
+    .state.excluded { color: #6a737b; background: var(--slate-soft); }
+    .boundary-list { display: grid; gap: 8px; margin-top: 12px; }
+    .boundary { display: flex; gap: 9px; align-items: flex-start; border-left: 3px solid var(--line); padding: 6px 8px; background: #fbfcfc; }
+    .boundary b { min-width: 104px; font-size: 12px; }
+    .boundary span { color: var(--muted); font-size: 12px; }
+
+    .diagram-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+    .control-label { color: var(--muted); font-weight: 700; margin-right: 2px; }
+    .filter, .tool-button { border: 1px solid var(--line); background: var(--panel); color: var(--slate); border-radius: 4px; padding: 6px 9px; min-height: 32px; }
+    .filter.active { color: #fff; background: var(--slate); border-color: var(--slate); }
+    .tool-button { font-size: 17px; line-height: 1; min-width: 32px; padding: 6px; }
+    .tool-button.wide { font-size: 12px; padding: 7px 10px; }
+    .zoom-readout { min-width: 44px; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+    .control-spacer { flex: 1; }
+
+    .viewport { position: relative; overflow: auto; height: min(73vh, 1060px); min-height: 630px; border: 1px solid #bfcbd2; border-radius: 6px; background: #eef3f5; box-shadow: var(--shadow); }
+    .canvas-stage { transform-origin: top left; width: 2380px; height: 1510px; padding: 18px; position: relative; }
+    .canvas { position: relative; width: 2344px; height: 1474px; overflow: hidden; background-color: #fbfcfc; background-image: linear-gradient(#e8eef1 1px, transparent 1px), linear-gradient(90deg, #e8eef1 1px, transparent 1px); background-size: 24px 24px; border: 1px solid #c8d4da; }
+    .zone { position: absolute; border: 1px solid; border-radius: 6px; padding: 12px; }
+    .zone h3 { margin: 0; font-size: 13px; letter-spacing: 0; }
+    .zone p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+    .zone.host { left: 24px; top: 22px; width: 2296px; height: 166px; border-color: #92c9c3; background: rgba(223, 244, 241, .66); }
+    .zone.control { left: 24px; top: 206px; width: 1496px; height: 520px; border-color: #a8c9e5; background: rgba(229, 241, 251, .65); }
+    .zone.delivery { left: 1538px; top: 206px; width: 782px; height: 520px; border-color: #e0c079; background: rgba(255, 242, 207, .62); }
+    .zone.data { left: 24px; top: 744px; width: 1004px; height: 330px; border-color: #afcfb7; background: rgba(230, 245, 233, .66); }
+    .zone.memory { left: 1046px; top: 744px; width: 1274px; height: 330px; border-color: #c7b8e1; background: rgba(240, 234, 250, .67); }
+    .zone.release { left: 24px; top: 1092px; width: 2296px; height: 358px; border-color: #d8a9b0; background: rgba(251, 232, 234, .64); }
+    .zone .zone-kicker { font-size: 10px; color: var(--muted); margin-bottom: 3px; text-transform: uppercase; font-weight: 800; }
+
+    #edges { position: absolute; inset: 0; pointer-events: none; overflow: visible; z-index: 2; }
+    #edges path { fill: none; stroke: #7a8a95; stroke-width: 2; opacity: .88; marker-end: url(#arrow); }
+    #edges path.safety { stroke: var(--red); stroke-dasharray: 7 5; }
+    #edges path.evidence { stroke: var(--green); }
+    #edges path.model { stroke: var(--purple); }
+    #edges path.muted { opacity: .12; }
+    #edges text { fill: #566673; font-size: 10px; paint-order: stroke; stroke: #fbfcfc; stroke-width: 4px; }
+
+    #nodes { position: absolute; inset: 0; z-index: 3; }
+    .node { position: absolute; width: var(--w); min-height: 86px; border: 1px solid #aab9c2; border-left: 4px solid var(--accent); background: #fff; box-shadow: 0 4px 10px rgba(25, 42, 52, .08); padding: 9px 10px 8px; text-align: left; border-radius: 5px; transition: opacity .18s, transform .18s, box-shadow .18s; }
+    .node:hover, .node.selected { transform: translateY(-2px); box-shadow: 0 9px 18px rgba(25, 42, 52, .16); outline: 2px solid var(--accent); outline-offset: 1px; }
+    .node.muted { opacity: .16; }
+    .node .node-type { display: block; color: var(--accent); font-size: 10px; font-weight: 800; text-transform: uppercase; }
+    .node strong { display: block; margin-top: 3px; font-size: 13px; line-height: 1.22; }
+    .node span { display: block; margin-top: 4px; color: var(--muted); font-size: 10.5px; line-height: 1.3; }
+    .node.host { --accent: var(--teal); }
+    .node.control { --accent: var(--blue); }
+    .node.delivery { --accent: var(--gold); }
+    .node.data { --accent: var(--green); }
+    .node.memory { --accent: var(--purple); }
+    .node.release { --accent: var(--red); }
+    .node.safety { --accent: var(--red); }
+
+    .detail-drawer { position: absolute; z-index: 6; top: 18px; right: 18px; width: 315px; max-height: calc(100% - 36px); overflow: auto; background: #fff; border: 1px solid #9eb0bb; border-radius: 6px; box-shadow: 0 16px 34px rgba(22, 33, 43, .19); padding: 15px; }
+    .detail-drawer[hidden] { display: none; }
+    .detail-drawer h3 { margin: 0 34px 6px 0; font-size: 17px; }
+    .detail-drawer .close { position: absolute; top: 10px; right: 10px; border: 0; background: transparent; color: var(--muted); font-size: 22px; }
+    .detail-drawer p { color: var(--muted); margin: 0 0 10px; font-size: 12px; }
+    .detail-drawer h4 { margin: 12px 0 6px; font-size: 12px; }
+    .detail-drawer ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 12px; }
+    .detail-drawer li { margin: 4px 0; }
+    .pill { display: inline-block; background: var(--slate-soft); color: var(--slate); border-radius: 3px; padding: 2px 6px; font-size: 10px; font-weight: 700; margin-right: 4px; }
+
+    .below { display: grid; grid-template-columns: 1.25fr .75fr; gap: 16px; margin-top: 18px; }
+    .lifecycle-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .stage { position: relative; border: 1px solid var(--line); border-left: 4px solid var(--blue); background: #fff; padding: 10px 10px 9px; min-height: 95px; border-radius: 4px; }
+    .stage.continuous { border-left-color: var(--teal); background: #f0fbf9; }
+    .stage code { color: var(--blue); font-weight: 800; }
+    .stage strong { display: block; margin: 3px 0; font-size: 12px; line-height: 1.25; }
+    .stage span { display: block; color: var(--muted); font-size: 10.5px; }
+    .stage .gate { color: var(--gold); font-weight: 700; }
+    .sequence { display: grid; gap: 10px; }
+    .sequence-item { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: flex-start; }
+    .sequence-num { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--teal-soft); color: var(--teal); font-weight: 800; font-size: 12px; }
+    .sequence-item b { display: block; font-size: 12px; }
+    .sequence-item span { color: var(--muted); font-size: 12px; }
+    .note { margin-top: 16px; padding: 11px 14px; border-left: 4px solid var(--red); background: #fff; color: var(--muted); font-size: 12px; }
+
+    @media (max-width: 920px) {
+      .shell { padding: 18px 14px 34px; }
+      header, .frameworks, .below { display: block; }
+      .runtime-stamp { margin-top: 14px; }
+      .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .frameworks > * + *, .below > * + * { margin-top: 14px; }
+      .lifecycle-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .viewport { min-height: 570px; height: 68vh; }
+      h1 { font-size: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <div class="eyebrow">Enterprise Agent Team · Runtime 1.5.0</div>
+        <h1>多 Agent 软件交付系统运行架构</h1>
+        <p class="lede">从用户想法到受控上线：宿主模型负责受限的语义决策，Runtime 负责状态、权限、预算、队列、证据、审批与回滚。图中实线为当前运行链路，虚线红线为不可绕过的人工或安全边界。</p>
+      </div>
+      <div class="runtime-stamp">
+        <strong>运行中：host_mediated</strong>
+        <span>SQLite WAL · 文件 CAS · Loopback 127.0.0.1:8000</span>
+      </div>
+    </header>
+
+    <section class="facts" aria-label="当前运行事实">
+      <div class="fact"><b>组织覆盖</b><strong>86 岗位 / 90 Template</strong><span>86 个 Skill，无岗位缺口</span></div>
+      <div class="fact"><b>生命周期</b><strong>15 阶段 / G0-G12</strong><span>阶段 Workstream、Join 与显式 Gate</span></div>
+      <div class="fact"><b>组合目录</b><strong>8 个受控组合</strong><span>按目标嵌套 Router、Graph、Loop、Review、Lifecycle</span></div>
+      <div class="fact"><b>宿主边界</b><strong>Codex / Claude Code</strong><span>无 MCP、无 API 供应商配置</span></div>
+    </section>
+
+    <section class="frameworks" aria-label="框架与实现边界">
+      <article class="section-panel">
+        <h2>当前实际使用的框架与基础设施</h2>
+        <table class="framework-table">
+          <thead><tr><th>类别</th><th>当前实现</th><th>职责</th></tr></thead>
+          <tbody>
+            <tr><td><span class="state direct">直接依赖</span></td><td>FastAPI + Uvicorn</td><td>Loopback ASGI 控制面、OpenAPI、健康检查与受保护 API。</td></tr>
+            <tr><td><span class="state direct">直接依赖</span></td><td>Pydantic + Pydantic Settings</td><td>所有命令、状态、版本、Action、证据和环境配置的强类型契约。</td></tr>
+            <tr><td><span class="state direct">直接依赖</span></td><td>PyYAML</td><td>岗位、15 阶段、治理和记忆策略注册表加载与锁定校验。</td></tr>
+            <tr><td><span class="state direct">运行基础</span></td><td>SQLite WAL + 文件 CAS + SQLite Queue</td><td>状态/事件、幂等队列、证据 Blob、检查点和跨重启恢复。</td></tr>
+            <tr><td><span class="state direct">宿主基础</span></td><td>macOS sandbox-exec</td><td>网络拒绝、进程上限、时限和清理受控的 Build/Test 沙箱。</td></tr>
+            <tr><td><span class="state internal">内部框架</span></td><td>Composition Planner + Harness / Loop / Graph</td><td>按目标选择并冻结嵌套组件；Harness、Graph、Review、Lifecycle 与优化不再被误认为一套全局流程。</td></tr>
+            <tr><td><span class="state reference">作者自有</span></td><td>Leo-sail/ai-reflect 能力</td><td>记忆写入红线、反思候选、证伪、冲突、替代、衰减、Tombstone 与效用闭环。</td></tr>
+            <tr><td><span class="state reference">扩展候选</span></td><td>LangGraph / Temporal / DSPy / RAG 框架等</td><td>组合可提出适用建议；仅在被交付应用需要时，经依赖、许可证、评测和发布治理后采用，当前 1.5.0 不将其作为运行时依赖。</td></tr>
+            <tr><td><span class="state excluded">明确未使用</span></td><td>MCP Server / API 供应商配置</td><td>本 Runtime 无 MCP Server、远程代理或 API 供应商设置。</td></tr>
+          </tbody>
+        </table>
+      </article>
+      <aside class="section-panel">
+        <h2>关键责任边界</h2>
+        <p>模型不直接拥有系统权限。所有跨边界动作必须经过 Runtime 的版本、策略、证据与状态机检查。</p>
+        <div class="boundary-list">
+          <div class="boundary"><b>宿主模型</b><span>只从待处理 Invocation 中产生一个结构化 <code>HarnessModelAction</code>。</span></div>
+          <div class="boundary"><b>确定性 Runtime</b><span>执行允许工具、写入事件、维护预算/Queue/Join，并拒绝过期版本。</span></div>
+          <div class="boundary"><b>独立角色</b><span>Worker 不能替代 Reviewer；候选生成者不能提升自己的优化候选。</span></div>
+          <div class="boundary"><b>用户 Owner</b><span>Graph、Lifecycle Gate、优化提升和 Release Go/No-Go 均须显式决定。</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <div class="diagram-controls" aria-label="图层和缩放控制">
+      <span class="control-label">显示层：</span>
+      <button class="filter active" data-filter="all">全部</button>
+      <button class="filter" data-filter="host">宿主</button>
+      <button class="filter" data-filter="control">Composition / Harness / Graph</button>
+      <button class="filter" data-filter="delivery">交付</button>
+      <button class="filter" data-filter="data">状态与证据</button>
+      <button class="filter" data-filter="memory">记忆与优化</button>
+      <button class="filter" data-filter="release">发布与安全</button>
+      <span class="control-spacer"></span>
+      <button class="tool-button" id="zoom-out" title="缩小">−</button>
+      <span class="zoom-readout" id="zoom-readout">100%</span>
+      <button class="tool-button" id="zoom-in" title="放大">+</button>
+      <button class="tool-button wide" id="fit" title="适应当前宽度">适应宽度</button>
+    </div>
+
+    <section class="viewport" id="viewport" aria-label="系统运行架构图，点击节点查看详细职责">
+      <div class="canvas-stage" id="canvas-stage">
+        <div class="canvas" id="canvas">
+          <div class="zone host"><div class="zone-kicker">Host Surface</div><h3>用户、Codex / Claude Code 与受控本地启动</h3><p>唯一 Host Bridge 是固定 Client；Runtime 安装、Manifest 与控制面都限制在 Loopback。</p></div>
+          <div class="zone control"><div class="zone-kicker">Deterministic Control Plane</div><h3>任务、路由、组合选择、Harness、Loop 与 Delivery Graph</h3><p>每个任务冻结所选组合；语义由模型给出，执行权、状态转换、版本和工具边界由 Runtime 保持。</p></div>
+          <div class="zone delivery"><div class="zone-kicker">Regulated Delivery</div><h3>生命周期、职责分配与可恢复 Workstream</h3><p>86 个岗位能力按 15 阶段 RACI 调度；阶段自动化止步于 Gate。</p></div>
+          <div class="zone data"><div class="zone-kicker">Durability & Evidence</div><h3>SQLite WAL、Queue、Artifact CAS 与可追溯事件</h3><p>状态、工单、检查点、证据散列与制品均在插件私有状态目录中持久化。</p></div>
+          <div class="zone memory"><div class="zone-kicker">Memory & Improvement</div><h3>增量反思、候选记忆、冲突隔离与持续优化</h3><p>记忆是受控数据而非指令；优化必须经历独立评测与显式提升。</p></div>
+          <div class="zone release"><div class="zone-kicker">Release & Runtime Safety</div><h3>受控 Build/Test、不可变 Release 与自动回滚</h3><p>只有完成 Graph 的同一 Bundle、通过且已清理的证据才能进入 Preflight 与 Go/No-Go。</p></div>
+          <svg id="edges" aria-hidden="true"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"></path></marker></defs></svg>
+          <div id="nodes"></div>
+          <aside class="detail-drawer" id="detail-drawer" hidden aria-live="polite">
+            <button class="close" id="close-detail" title="关闭详情">×</button>
+            <div id="detail-content"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="below">
+      <article class="section-panel">
+        <h2>15 阶段受控生命周期</h2>
+        <div class="lifecycle-grid" id="lifecycle-grid"></div>
+      </article>
+      <aside class="section-panel">
+        <h2>一次请求如何实际运行</h2>
+        <div class="sequence">
+          <div class="sequence-item"><div class="sequence-num">1</div><div><b>意图与路由</b><span>分类器冻结逻辑模型、预算、自治级别与所需岗位能力。</span></div></div>
+          <div class="sequence-item"><div class="sequence-num">2</div><div><b>组合选择</b><span>Composition Planner 选择并冻结嵌套的 Workflow、Graph、Harness Loop、Review、Lifecycle 或优化旁路；候选外部框架只给出建议。</span></div></div>
+          <div class="sequence-item"><div class="sequence-num">3</div><div><b>局部执行</b><span>选中的角色子图或单 Agent Harness 在自身上下文、工具白名单、检查点和停止条件内运行。</span></div></div>
+          <div class="sequence-item"><div class="sequence-num">4</div><div><b>证据与门禁</b><span>Runtime 执行允许工具、创建 Bundle、Build/Test 记录并让独立 Reviewer 决定返工或等待 Owner。</span></div></div>
+          <div class="sequence-item"><div class="sequence-num">5</div><div><b>生命周期、发布与学习</b><span>复杂项目经过 Workstream/Join/Gate 和 Release Go/No-Go；反思与优化只在异步候选链路中运行。</span></div></div>
+        </div>
+      </aside>
+    </section>
+
+    <p class="note"><b>事实边界：</b>每个 Task 会冻结一项受控框架组合及其目录哈希。当前长期任务耐久性由 SQLite WAL、检查点和队列实现，不是 Temporal；Graph/Loop/Harness/Composition Planner 是自研控制框架，不是 LangGraph；外部框架只有在组合标为扩展候选并完成治理后才能采用；`ai-reflect` 作为同一作者自有能力进入记忆安全与反思闭环，无需第三方商业授权。</p>
+  </main>
+
+  <script>
+    const nodes = [
+      { id: 'user', layer: 'host', x: 70, y: 82, w: 174, type: '入口', title: '用户 / 单一 Owner', subtitle: '提交想法、观察状态、明确批准或拒绝', detail: '系统默认 solo_operator：一名真实 Owner 可以发起项目并在分离的证据门禁上作出决定。原始需求始终是非可信项目数据，不能重写治理。', points: ['创建目标、选择租户与 Actor', '只对明确的 Gate、提升、Go/No-Go 作出决定', '可使用同一 Owner，但每次审批有独立记录'] },
+      { id: 'host-client', layer: 'host', x: 286, y: 72, w: 236, type: 'Host Bridge', title: '固定 Host Client + Native Skill', subtitle: 'Codex / Claude Code · 本地命令 · 无 MCP', detail: 'Host Client 验证 Bundle、安装 Runtime、通过 127.0.0.1 调用 API，并把结构化结果返回给宿主。它不下载依赖、不允许任意启动命令，也不配置 API 供应商。', points: ['只接受 Loopback 控制面', '默认 host_mediated，显式 deterministic 可覆盖', '返回 ID、版本、哈希和 next_action'] },
+      { id: 'manifest', layer: 'host', x: 566, y: 72, w: 226, type: '供应链', title: 'Runtime Manifest / Bootstrap', subtitle: '文件集 + SHA-256 + ABI + 只读安装', detail: '离线 Runtime Manifest 覆盖运行源码、治理、Agent、Skill、依赖树与固定 Launcher。Bootstrap 逐文件验签、创建私有 venv、自检后原子选择当前版本。', points: ['拒绝额外/缺失/符号链接/哈希不匹配文件', '安装不访问包索引或网络', '状态只写入插件私有目录'] },
+      { id: 'api', layer: 'host', x: 842, y: 72, w: 225, type: 'ASGI 控制面', title: 'FastAPI + Uvicorn', subtitle: '本地 API、Schema、Health 与 OpenAPI', detail: 'FastAPI 承载控制面；Pydantic request/response 契约限制所有状态变更。/health 暴露版本、身份模式、模型执行模式、存储与 Queue 完整性。', points: ['当前监听 127.0.0.1:8000', 'Pydantic 校验输入与状态', '公共目录与受保护 API 分离'] },
+      { id: 'identity', layer: 'safety', x: 1112, y: 72, w: 235, type: '身份与授权', title: 'Identity / Tenant Boundary', subtitle: '开发 Header 或签名 Session + step-up', detail: 'IdentityService 将请求绑定到 Tenant 与 Actor。生产签名模式支持短期会话、Owner 角色、机器角色与高风险动作的近期认证。', points: ['Tenant 隔离', '最小权限机器会话', '审批必须是人类主体'] },
+      { id: 'governance', layer: 'safety', x: 1390, y: 72, w: 265, type: '不可变治理', title: 'Prompt / Policy / Registry Lock', subtitle: '架构 SHA、岗位 Prompt、Skill、RACI、工具策略', detail: 'PromptCompiler 组合固定 Harness Preamble、版本化岗位合同和非可信项目上下文，并锁定架构文件哈希。项目内容无法重写这些规则。', points: ['治理哈希验证', '职责隔离与三道防线', 'Skill 结构与受控工具'] },
+      { id: 'owner-gates', layer: 'safety', x: 1700, y: 72, w: 268, type: '人工权威', title: '显式 Owner Gate', subtitle: 'Graph / Lifecycle / 优化 / Release', detail: '模型输出、Graph 完成或用户最初的开发请求都不能自动变成生产审批。每个审批都有当前版本、理由、证据引用和 Actor。', points: ['Graph Approval', 'Lifecycle Accountable Signature', 'Optimization Promotion', 'Release Go / No-Go'] },
+      { id: 'registry', layer: 'control', x: 82, y: 290, w: 232, type: '控制入口', title: 'Registry + Task Service', subtitle: '86 岗位、90 Template、86 Skill、意图与预算', detail: '启动时加载 YAML 岗位、生命周期和框架组合注册表，以及 Agent 定义。Task 保留目标、自治等级、预算、模型路由、组合版本和审计事件。', points: ['一岗可有一个或多个实例', 'Agent Template 绑定 Prompt / Skill / Tool', 'Task 冻结组合 ID、组件和目录哈希'] },
+      { id: 'routing', layer: 'control', x: 342, y: 290, w: 216, type: '模型策略', title: 'Intent Classifier + Model Routing', subtitle: '需求 / 架构 / 代码 / 审查的逻辑模型选择', detail: '确定性路由服务根据 Intent 计算分数并选择已登记的逻辑模型、策略版本和预算；不暴露 API 供应商配置。', points: ['模型路由证据持久化', '路由策略按 Tenant 版本化', '模型只在授权 Harness 中被调用'] },
+      { id: 'composition', layer: 'control', x: 606, y: 274, w: 258, type: '组合选择', title: 'Workflow Composition Planner', subtitle: '目标 → 8 个嵌套框架组合 → 冻结 Task', detail: 'Composition Planner 将 Router、确定性 Workflow、Harness Loop、Graph、Fan-out/Join、独立 Review、Lifecycle、Release 和优化旁路按目标组合。它只选择版本化目录中的组合，记录理由和哈希；外部框架只会以 extension-candidate 建议出现。', points: ['对话、架构、工程、监管、安全、RAG、事件、优化八类组合', '组件具有父子嵌套关系和 active/extension-candidate 状态', '不允许项目文本自由拼装或修改运行时边界'] },
+      { id: 'graph', layer: 'control', x: 906, y: 274, w: 260, type: '内部 Graph', title: 'Delivery Graph', subtitle: 'Planner → Worker → Reviewer → Approval → Finalize', detail: '当组合需要跨角色交付时，自研确定性 Graph 提供有限状态路线，而不是把它强加给每个目标。Planner、Worker 与 Reviewer 有独立 Agent Instance；Reviewer 可要求最多两次修订，或把结果交给 Owner。', points: ['图定义与边显式版本化', 'Graph Checkpoint / 事件 / Node Execution', 'Worker 与 Reviewer 不能是同一实例'] },
+      { id: 'harness', layer: 'control', x: 1206, y: 274, w: 264, type: '内部 Harness + Loop', title: 'Harness Plan / Act / Observe / Evaluate', subtitle: '组合内的局部 Loop：Prompt Hash、预算、No-progress', detail: 'Harness 是每个选中 Agent/子图内部的执行环境，而不是唯一工作流。它外置循环状态，编译 Prompt，维护 Observation 与 Checkpoint，确定性执行工具、检查 Action、限制循环并产生结构化完成或升级。', points: ['固定安全前言不可覆盖', '预算/迭代/超时由 Runtime 管理', '运行可跨 SQLite 重启恢复'] },
+      { id: 'invocation', layer: 'control', x: 1206, y: 410, w: 264, type: '模型中介', title: 'Host-mediated Invocation', subtitle: 'waiting_model → Action → resume', detail: '当 Harness 需要语义判断时，HostMediatedModelGateway 创建持久 Invocation，并让 Harness 停在 waiting_model。宿主只能返回一个严格 Schema 的 Action。', points: ['含 Prompt hash、model ID、iteration、allowed tools', 'tool_call / complete / escalate 三类 Action', '过期 Invocation 或 Harness 版本会被拒绝'] },
+      { id: 'tools', layer: 'control', x: 234, y: 498, w: 280, type: '确定性工具层', title: 'Tool Registry + Reconciliation', subtitle: 'Allowlist、风险等级、Ledger、幂等执行', detail: 'ToolRegistry 从治理定义构建固定工具集合。Harness Resume 才执行经批准的 tool_call；Ledger 记录请求/结果哈希，Reconciliation 处理不确定外部结果。', points: ['工具白名单与版本', '工具结果视为非可信数据', '执行记录和证据引用'] },
+      { id: 'queue', layer: 'control', x: 576, y: 498, w: 228, type: '耐久调度', title: 'SQLite Work Queue', subtitle: 'Lease、Heartbeat、Retry、Dead Letter、Outbox', detail: 'Lifecycle 和 Sandbox 通过可恢复队列运行。工作项有幂等键、租约 Token、心跳、最大尝试和死信状态。', points: ['SQLite WAL 持久化', '自动恢复过期租约', '任务状态与工作项关联'] },
+      { id: 'lifecycle', layer: 'delivery', x: 1595, y: 292, w: 228, type: '15 阶段', title: 'Lifecycle Service', subtitle: 'RACI、Gate、回退边、阶段版本', detail: '每个 Run 保存当前阶段、revision、Workstream、必需证据、责任角色与 Gate Signature。阶段转移严格校验当前 revision 和版本。', points: ['00-14 完整生命周期', '每阶段三道防线 RACI', 'Gate 永不由 Agent 自动签名'] },
+      { id: 'automation', layer: 'delivery', x: 1864, y: 292, w: 224, type: '自动编排', title: 'Lifecycle Automation', subtitle: 'Agent 分配 → TaskPacket → Harness → Join', detail: '自动选择可用岗位，为每个 Workstream 建立 revision-scoped Agent Instance、Task 和 TaskPacket，交由 Queue Worker 执行并尝试 Join。', points: ['Workstream 并行执行', '独立 Reviewer / 证据核验', '自动化只到 waiting_gate'] },
+      { id: 'agents', layer: 'delivery', x: 1595, y: 484, w: 236, type: '岗位 Agent', title: '86 责任岗位 Agent', subtitle: 'Prompt Contract + Skill + 工具 + 数据范围', detail: '每个 Template 带有版本化 Agent Prompt Contract、Skill、工具和 Reviewer 约束。一个岗位可以按项目、Workstream 和 revision 创建多个隔离实例。', points: ['产品、架构、前后端、QA、安全、合规、运维等', '分离 Agent 上下文与职责', 'Skill 通过结构验证'] },
+      { id: 'join', layer: 'delivery', x: 1870, y: 484, w: 218, type: '阶段汇合', title: 'Evidence Join + Gate Stop', subtitle: '全部 Workstream 完成后等待 Accountable', detail: 'Join 核对每个 Workstream 的状态、证据、选择的岗位和 revision。即使 Join 成功也只进入 waiting_gate，需 Owner 代表责任角色签署。', points: ['不可伪造完成状态', '返工创建新 revision', 'Gate 操作有返回阶段限制'] },
+      { id: 'store', layer: 'data', x: 96, y: 830, w: 252, type: '权威状态', title: 'SQLite WAL State Store', subtitle: 'Task / Run / Event / Approval / Memory / Release', detail: '当前 v1 以 SQLiteBackedStore 保存所有领域对象和不可变事件；乐观版本控制阻止陈旧并发写入。PostgreSQL 是治理目标，不是当前 Runtime。', points: ['状态、检查点、签名、Invocation', '完整性验证写入 /health', 'Tenant 边界进入每个对象'] },
+      { id: 'artifacts', layer: 'data', x: 402, y: 830, w: 242, type: '证据制品', title: 'Filesystem Artifact CAS', subtitle: 'Bundle / Blob SHA-256 / Materialized Workspace', detail: '源码 Bundle 和证据文件按内容哈希写入 CAS，创建时检查路径、大小、敏感信息和 Manifest；发布前重新验证。', points: ['原子写与内容去重', 'Bundle 绑定 Task 与 Graph', 'Materialization 在受控工作区'] },
+      { id: 'events', layer: 'data', x: 696, y: 830, w: 252, type: '审计轨迹', title: 'Events + Ledger + Receipts', subtitle: '状态事件、工具账本、Runtime/Package 收据', detail: '各服务追加事件；Host Bootstrap、插件包、工具执行、Queue、Release 与内存操作都有可查收据或事件。', points: ['可追溯 ID / Hash / Version', '恢复而非静默重做', '运行包完整性验签'] },
+      { id: 'reflection', layer: 'memory', x: 1092, y: 826, w: 252, type: '反思输入', title: 'Incremental Reflection', subtitle: '事件 Cursor + 受控源 + Forced Falsification', detail: '反思仅读取 Cursor 之后的新 Task、Harness、Graph 和 Release 事件，产生 data / empty 和候选记忆，不直接写 confirmed。', points: ['增量水位线与积压控制', '最弱 confirmed 记忆为证伪目标', '原始 Transcript 不进入记忆'] },
+      { id: 'memory', layer: 'memory', x: 1394, y: 808, w: 278, type: '长期记忆', title: 'Memory Candidate / Review / Retrieval', subtitle: 'Proposed → Confirmed | Disputed | Superseded | Tombstoned', detail: 'MemoryService 使用内容哈希去重、冲突检测、独立确认、原子替代谱系、TTL/衰减、法律保留和效用反馈。访问授权检查发生在检索前。', points: ['ai-reflect 作者自有能力集成', '敏感信息红线阻断写入', '检索结果仍是不可信数据'] },
+      { id: 'optimizer', layer: 'memory', x: 1722, y: 826, w: 260, type: '自优化', title: 'Observation → Cluster → Candidate', subtitle: 'Prompt / Skill / Graph / Routing 改进候选', detail: 'Optimization Automation 从失败与运行证据提取观察、稳定聚类，创建候选生成 Agent 和独立评测 Task，不自动把候选提升到生产。', points: ['候选与基线版本化', '生成者与评测者隔离', '确定性阈值检查'] },
+      { id: 'evaluation', layer: 'memory', x: 2032, y: 826, w: 238, type: '独立评测', title: '七阶段评测 + Promote Gate', subtitle: 'Replay → Checks → Grader → Holdout → Red Team → Shadow → Canary', detail: '每阶段保存基线/候选指标和证据。全部通过后仅进入 awaiting_approval；Owner 才可提升。Canary 失败直接回滚。', points: ['离线与在线评测分层', '不可跳过顺序', '优化监控可自动回滚'] },
+      { id: 'bundle', layer: 'release', x: 114, y: 1212, w: 264, type: '工程输出', title: 'Source Bundle + Sandbox', subtitle: '固定 compile / pytest Profile · 网络拒绝', detail: '工程 Worker 生成可验证应用源码 Bundle。Sandbox 使用固定 Profile、时间/输出/进程限制，产出 BuildRun 和 TestRun 证据并清理工作目录。', points: ['不接受任意 Shell command', '依赖同一 Bundle SHA-256', '失败/超时是可追溯结果'] },
+      { id: 'reviewer', layer: 'release', x: 428, y: 1212, w: 250, type: '独立验证', title: 'Independent Reviewer', subtitle: '同一 Bundle + 通过测试 + 已清理证据', detail: 'Reviewer 只能对与当前 Bundle 匹配、通过且已清理的 Build/Test 证据给出 pass。否则返回结构化问题给 Planner 返工。', points: ['独立于 Worker', '证据哈希必须匹配', 'Review pass 不等于生产授权'] },
+      { id: 'release', layer: 'release', x: 742, y: 1194, w: 264, type: '不可变 Release', title: 'Release Manifest + Preflight', subtitle: 'Graph completed / Bundle hash / 固定 Target / 端口', detail: 'Release 只接受已完成 Graph 的同一 Bundle；Preflight 验证入口、Build/Test、端口和 target，成功后停在 waiting_approval。', points: ['Manifest SHA-256', '仅 local-loopback-v1', '调用方不能传 Host / Shell / health path'] },
+      { id: 'deploy', layer: 'release', x: 1070, y: 1194, w: 260, type: '显式发布', title: 'Release Decide → Deploy', subtitle: 'Owner Go / No-Go 后启动固定应用进程', detail: '只有 release-decide approve 才能部署。Driver 用清理环境启动固定入口，连续 Canary 成功后原子移动 Release Target 指针。', points: ['Graph/Lifecycle 不自动授权发布', '前一版本作为回滚待命', 'PID、Health URL、事件持久化'] },
+      { id: 'canary', layer: 'release', x: 1390, y: 1194, w: 258, type: '运行监控', title: 'Loopback Canary + Monitor', subtitle: '连续 health → Active Target | 失败 → 自动 rollback', detail: '发布服务监控候选进程和固定 /health。任何异常、退出或健康失败将终止候选并恢复上一健康版本，或清空 Target。', points: ['自动回滚不等待模型', '业务可用性和进程状态', '受控主动 rollback 也可审计'] },
+      { id: 'safety', layer: 'safety', x: 1706, y: 1178, w: 496, type: '横向安全规则', title: '所有路径上的确定性安全控制', subtitle: '版本比较 · 最小权限 · 预算 · Schema · 证据 · 租约 · 审计 · 停止条件', detail: '这不是单一 Agent。每次跨模块写入都经过 Pydantic Schema、Tenant/Actor、乐观版本、权限、证据完整性和状态机校验。', points: ['项目文本与工具输出均为非可信数据', '无需模型同意的安全回滚', '没有 Provider 配置、MCP Server 或任意命令接口'] },
+    ];
+
+    const edges = [
+      ['user','host-client','host','提交目标'], ['host-client','manifest','host','启动/校验'], ['manifest','api','host','固定 Runtime'], ['api','identity','safety','认证'], ['identity','governance','safety','授权'], ['governance','registry','control','合同/策略'],
+      ['registry','routing','control','Intent'], ['routing','composition','control','模型/预算'], ['composition','graph','control','架构/工程子图'], ['composition','harness','control','局部 Loop'], ['composition','lifecycle','delivery','全生命周期'], ['composition','optimizer','memory','异步优化'], ['graph','harness','control','节点执行'], ['harness','invocation','model','waiting_model'], ['invocation','harness','model','Action + resume'], ['harness','tools','control','allowlisted tool'], ['harness','queue','control','耐久工作'],
+      ['registry','lifecycle','delivery','Stage 定义'], ['lifecycle','automation','delivery','dispatch'], ['automation','agents','delivery','TaskPacket'], ['agents','join','delivery','证据'], ['join','owner-gates','safety','waiting_gate'], ['queue','automation','delivery','worker claim'],
+      ['harness','store','evidence','事件/检查点'], ['tools','artifacts','evidence','Bundle'], ['queue','store','evidence','lease/outbox'], ['lifecycle','store','evidence','run/event'], ['artifacts','events','evidence','hash/receipt'],
+      ['events','reflection','memory','增量源'], ['reflection','memory','memory','candidate'], ['memory','optimizer','memory','效用/失败'], ['optimizer','evaluation','memory','候选'], ['evaluation','owner-gates','safety','awaiting approval'],
+      ['tools','bundle','evidence','源码'], ['bundle','reviewer','evidence','Build/Test'], ['reviewer','graph','release','返工/通过'], ['reviewer','release','evidence','同一 Bundle'], ['release','owner-gates','safety','waiting approval'], ['owner-gates','deploy','safety','Go'], ['deploy','canary','release','Canary'], ['canary','release','safety','rollback'], ['safety','harness','safety','policy checks'], ['safety','release','safety','preflight checks']
+    ];
+
+    const stages = [
+      ['00','法规适用性与责任分类','G0 合规适用性门禁'], ['01','商业论证与风险偏好','G1 投资与风险授权'], ['02','用户、流程与人因发现','G2 问题/服务/人因确认'], ['03','数据分类、隐私与第三方','G3 数据与外部依赖门禁'], ['04','需求、控制与验收基线','G4 需求和控制基线'], ['05','体验、视觉与无障碍基线','G5 体验与人因门禁'], ['06','架构、威胁与连续性设计','G6 设计保证门禁'], ['07','验证、质量与工具准备','G7 验证开工准备'], ['08','受控工程与持续控制','每迭代 DoD + 配置审计'], ['09','独立系统与控制验证','G8 验证退出'], ['10','业务验收、培训与运营就绪','G9 业务与运营合规就绪'], ['11','迁移、对账与灾备演练','G10 切换与连续性门禁'], ['12','CAB、监管发布与 Go/No-Go','G11 生产授权'], ['13','分批发布、Hypercare 与稳定退出','G12 稳定退出'], ['14','持续控制、再验证、审计与退役','月度服务 / 季度风险 / 年度独立保证', true]
+    ];
+
+    const canvas = document.getElementById('canvas');
+    const nodesRoot = document.getElementById('nodes');
+    const svg = document.getElementById('edges');
+    const drawer = document.getElementById('detail-drawer');
+    const detail = document.getElementById('detail-content');
+    const lifecycleGrid = document.getElementById('lifecycle-grid');
+    const stage = document.getElementById('canvas-stage');
+    const viewport = document.getElementById('viewport');
+    let selectedId = null;
+    let activeFilter = 'all';
+    let zoom = 1;
+
+    function makeNodes() {
+      nodes.forEach((node) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = `node ${node.layer}`;
+        button.id = `node-${node.id}`;
+        button.style.left = `${node.x}px`;
+        button.style.top = `${node.y}px`;
+        button.style.setProperty('--w', `${node.w}px`);
+        button.dataset.layer = node.layer;
+        button.setAttribute('aria-label', `${node.title}：${node.subtitle}`);
+        button.innerHTML = `<span class="node-type">${node.type}</span><strong>${node.title}</strong><span>${node.subtitle}</span>`;
+        button.addEventListener('click', () => selectNode(node.id));
+        nodesRoot.appendChild(button);
+      });
+    }
+
+    function nodeCenter(element) {
+      return { x: element.offsetLeft + element.offsetWidth / 2, y: element.offsetTop + element.offsetHeight / 2, w: element.offsetWidth, h: element.offsetHeight };
+    }
+
+    function anchors(a, b) {
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      if (Math.abs(dx) > Math.abs(dy)) {
+        return dx > 0 ? [{ x: a.x + a.w / 2, y: a.y }, { x: b.x - b.w / 2, y: b.y }] : [{ x: a.x - a.w / 2, y: a.y }, { x: b.x + b.w / 2, y: b.y }];
+      }
+      return dy > 0 ? [{ x: a.x, y: a.y + a.h / 2 }, { x: b.x, y: b.y - b.h / 2 }] : [{ x: a.x, y: a.y - a.h / 2 }, { x: b.x, y: b.y + b.h / 2 }];
+    }
+
+    function drawEdges() {
+      const defs = svg.querySelector('defs').outerHTML;
+      let output = defs;
+      edges.forEach(([source, target, kind, label], index) => {
+        const sourceEl = document.getElementById(`node-${source}`);
+        const targetEl = document.getElementById(`node-${target}`);
+        if (!sourceEl || !targetEl) return;
+        const [start, end] = anchors(nodeCenter(sourceEl), nodeCenter(targetEl));
+        const midX = (start.x + end.x) / 2;
+        const midY = (start.y + end.y) / 2;
+        const bend = Math.abs(start.x - end.x) > Math.abs(start.y - end.y) ? `M ${start.x} ${start.y} C ${midX} ${start.y}, ${midX} ${end.y}, ${end.x} ${end.y}` : `M ${start.x} ${start.y} C ${start.x} ${midY}, ${end.x} ${midY}, ${end.x} ${end.y}`;
+        output += `<g class="edge" data-source="${source}" data-target="${target}" data-layer="${kind}"><path class="${kind}" d="${bend}"></path>${index % 2 === 0 ? `<text x="${midX + 5}" y="${midY - 5}">${label}</text>` : ''}</g>`;
+      });
+      svg.innerHTML = output;
+    }
+
+    function renderStages() {
+      lifecycleGrid.innerHTML = stages.map(([code, name, gate, continuous]) => `<article class="stage${continuous ? ' continuous' : ''}"><code>${code}</code><strong>${name}</strong><span class="gate">${gate}</span></article>`).join('');
+    }
+
+    function connectedTo(nodeId) {
+      const related = new Set([nodeId]);
+      edges.forEach(([source, target]) => {
+        if (source === nodeId) related.add(target);
+        if (target === nodeId) related.add(source);
+      });
+      return related;
+    }
+
+    function applyVisibility() {
+      const related = selectedId ? connectedTo(selectedId) : null;
+      document.querySelectorAll('.node').forEach((element) => {
+        const nodeLayer = element.dataset.layer;
+        const shownByFilter = activeFilter === 'all' || nodeLayer === activeFilter;
+        const shownBySelection = !related || related.has(element.id.replace('node-', ''));
+        element.classList.toggle('muted', !(shownByFilter && shownBySelection));
+        element.classList.toggle('selected', element.id === `node-${selectedId}`);
+      });
+      document.querySelectorAll('.edge').forEach((element) => {
+        const shownByFilter = activeFilter === 'all' || element.dataset.layer === activeFilter || element.dataset.source === selectedId || element.dataset.target === selectedId;
+        const shownBySelection = !related || related.has(element.dataset.source) || related.has(element.dataset.target);
+        element.querySelector('path').classList.toggle('muted', !(shownByFilter && shownBySelection));
+        const text = element.querySelector('text');
+        if (text) text.style.opacity = shownByFilter && shownBySelection ? '1' : '.08';
+      });
+    }
+
+    function selectNode(id) {
+      selectedId = selectedId === id ? null : id;
+      if (!selectedId) {
+        drawer.hidden = true;
+        applyVisibility();
+        return;
+      }
+      const node = nodes.find((item) => item.id === selectedId);
+      detail.innerHTML = `<span class="pill">${node.type}</span><span class="pill">${node.layer}</span><h3>${node.title}</h3><p>${node.detail}</p><h4>运行要点</h4><ul>${node.points.map((point) => `<li>${point}</li>`).join('')}</ul>`;
+      drawer.hidden = false;
+      applyVisibility();
+    }
+
+    function setZoom(next) {
+      zoom = Math.min(1.25, Math.max(.42, next));
+      stage.style.transform = `scale(${zoom})`;
+      stage.style.marginBottom = `${(zoom - 1) * 1510}px`;
+      document.getElementById('zoom-readout').textContent = `${Math.round(zoom * 100)}%`;
+    }
+
+    document.querySelectorAll('.filter').forEach((button) => {
+      button.addEventListener('click', () => {
+        activeFilter = button.dataset.filter;
+        document.querySelectorAll('.filter').forEach((item) => item.classList.toggle('active', item === button));
+        applyVisibility();
+      });
+    });
+    document.getElementById('close-detail').addEventListener('click', () => selectNode(selectedId));
+    document.getElementById('zoom-in').addEventListener('click', () => setZoom(zoom + .1));
+    document.getElementById('zoom-out').addEventListener('click', () => setZoom(zoom - .1));
+    document.getElementById('fit').addEventListener('click', () => setZoom(Math.min(1, Math.max(.42, (viewport.clientWidth - 32) / 2380))));
+    window.addEventListener('resize', drawEdges);
+
+    makeNodes();
+    renderStages();
+    drawEdges();
+    applyVisibility();
+  </script>
+</body>
+</html>

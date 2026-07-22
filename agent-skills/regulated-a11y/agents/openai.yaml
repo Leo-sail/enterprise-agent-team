@@ -1,0 +1,4 @@
+interface:
+  display_name: "无障碍设计与合规专家"
+  short_description: "Execute the governed a11y role method"
+  default_prompt: "Use $regulated-a11y to execute the assigned regulated role Work Order."

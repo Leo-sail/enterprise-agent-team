@@ -1,0 +1,4 @@
+interface:
+  display_name: "执行发起人"
+  short_description: "Execute the governed sponsor role method"
+  default_prompt: "Use $regulated-sponsor to execute the assigned regulated role Work Order."

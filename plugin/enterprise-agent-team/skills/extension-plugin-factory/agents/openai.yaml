@@ -1,0 +1,4 @@
+interface:
+  display_name: "Extension Plugin Factory"
+  short_description: "Create and validate governed local plugins"
+  default_prompt: "Use $extension-plugin-factory to create or validate a portable Claude Code and Codex plugin with the bundled offline factory."

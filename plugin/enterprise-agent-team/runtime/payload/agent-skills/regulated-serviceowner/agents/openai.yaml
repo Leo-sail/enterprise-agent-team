@@ -1,0 +1,4 @@
+interface:
+  display_name: "生产服务Owner"
+  short_description: "Execute the governed serviceowner role method"
+  default_prompt: "Use $regulated-serviceowner to execute the assigned regulated role Work Order."

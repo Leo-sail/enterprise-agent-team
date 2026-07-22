@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://enterprise-agent-team.local/schemas/host-adapters.schema.json",
+  "title": "Enterprise Agent Team host adapters",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "package_name",
+    "canonical_skill_path",
+    "runtime_path",
+    "plugin_manifest_path",
+    "hosts"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "package_name": {
+      "const": "enterprise-agent-team"
+    },
+    "canonical_skill_path": {
+      "type": "string"
+    },
+    "runtime_path": {
+      "type": "string"
+    },
+    "plugin_manifest_path": {
+      "type": "string"
+    },
+    "hosts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claude",
+        "codex"
+      ],
+      "properties": {
+        "claude": {
+          "$ref": "#/$defs/host"
+        },
+        "codex": {
+          "$ref": "#/$defs/host"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "host": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "display_name",
+        "cli_commands",
+        "global_skill_path",
+        "include_openai_metadata",
+        "invocation_hint",
+        "supported_surface",
+        "unsupported_surface"
+      ],
+      "properties": {
+        "display_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cli_commands": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]*$"
+          }
+        },
+        "global_skill_path": {
+          "type": "string",
+          "pattern": "^[.a-zA-Z0-9_/-]+$"
+        },
+        "include_openai_metadata": {
+          "type": "boolean"
+        },
+        "invocation_hint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supported_surface": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unsupported_surface": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

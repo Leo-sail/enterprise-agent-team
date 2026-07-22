@@ -1,0 +1,4 @@
+interface:
+  display_name: "供应商服务经理"
+  short_description: "Execute the governed vendorrun role method"
+  default_prompt: "Use $regulated-vendorrun to execute the assigned regulated role Work Order."

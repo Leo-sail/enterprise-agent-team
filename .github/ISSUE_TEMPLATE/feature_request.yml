@@ -1,0 +1,52 @@
+name: 功能建议 / Feature request
+description: 提议受治理的产品或目标扩展。Propose a governed product or target-profile extension.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 问题与用户结果 / Problem and user outcome
+      description: 不包含私有项目细节。Do not include private project details.
+    validations:
+      required: true
+  - type: textarea
+    id: boundary
+    attributes:
+      label: 上下文、权限与项目边界 / Context, permission, and project boundary
+      description: 说明为什么应进入 Runtime 或受治理扩展。Explain why it belongs in the Runtime or a governed extension.
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: 框架组合与工作流 / Framework composition and workflow
+      description: 包含证据、停止条件、批准与回滚。Include evidence, stop conditions, approvals, and rollback.
+    validations:
+      required: true
+  - type: textarea
+    id: economy
+    attributes:
+      label: 最小充分实现 / Smallest-sufficient implementation
+      description: 说明为何新增代码、依赖、文件或抽象不可避免。Explain why new code, dependencies, files, or abstractions are necessary.
+    validations:
+      required: true
+  - type: textarea
+    id: security
+    attributes:
+      label: 安全与供应链影响 / Security and supply-chain impact
+      description: 覆盖隔离、Secret、依赖、许可证和宿主。Cover isolation, secrets, dependencies, licenses, and hosts.
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: 必须约束 / Required constraints
+      options:
+        - label: 保持无 MCP 和无模型供应商配置边界。 / Preserve the no-MCP and no-provider-configuration boundary.
+          required: true
+        - label: 不跨项目共享状态、上下文或记忆。 / Do not share state, context, or memory across projects.
+          required: true
+        - label: 不通过减少功能、性能、安全或测试缩短代码。 / Do not reduce functionality, performance, security, or tests to shorten code.
+          required: true

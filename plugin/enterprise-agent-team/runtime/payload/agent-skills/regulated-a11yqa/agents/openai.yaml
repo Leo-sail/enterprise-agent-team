@@ -1,0 +1,4 @@
+interface:
+  display_name: "独立无障碍验证负责人"
+  short_description: "Execute the governed a11yqa role method"
+  default_prompt: "Use $regulated-a11yqa to execute the assigned regulated role Work Order."

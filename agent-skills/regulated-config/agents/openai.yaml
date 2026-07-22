@@ -1,0 +1,4 @@
+interface:
+  display_name: "配置、制品与SBOM管理员"
+  short_description: "Execute the governed config role method"
+  default_prompt: "Use $regulated-config to execute the assigned regulated role Work Order."

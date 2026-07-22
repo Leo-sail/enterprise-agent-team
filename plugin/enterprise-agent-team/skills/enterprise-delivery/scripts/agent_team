@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+
+SCRIPT_ROOT=$(CDPATH= cd -P -- "$(dirname -- "$0")" && pwd)
+for RUNTIME_ROOT in "$SCRIPT_ROOT/../runtime" "$SCRIPT_ROOT/../../../runtime"; do
+  PYTHON="$RUNTIME_ROOT/payload/python/bin/python3.12"
+  if [ -x "$PYTHON" ]; then
+    exec "$PYTHON" -B -I "$SCRIPT_ROOT/agent_team_client.py" "$@"
+  fi
+done
+
+printf '%s\n' 'The verified self-contained runtime is missing.' >&2
+exit 1

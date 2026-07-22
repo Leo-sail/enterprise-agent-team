@@ -1,0 +1,4 @@
+interface:
+  display_name: "变更、CAB与发布经理"
+  short_description: "Execute the governed release role method"
+  default_prompt: "Use $regulated-release to execute the assigned regulated role Work Order."

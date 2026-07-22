@@ -1,0 +1,4 @@
+interface:
+  display_name: "连续性与灾备架构师"
+  short_description: "Execute the governed bcmarch role method"
+  default_prompt: "Use $regulated-bcmarch to execute the assigned regulated role Work Order."

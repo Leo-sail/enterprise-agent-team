@@ -1,0 +1,4 @@
+interface:
+  display_name: "DevSecOps与供应链工程师"
+  short_description: "Execute the governed devsecops role method"
+  default_prompt: "Use $regulated-devsecops to execute the assigned regulated role Work Order."

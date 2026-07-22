@@ -1,0 +1,4 @@
+interface:
+  display_name: "首席数据官/数据治理官"
+  short_description: "Execute the governed datagov role method"
+  default_prompt: "Use $regulated-datagov to execute the assigned regulated role Work Order."

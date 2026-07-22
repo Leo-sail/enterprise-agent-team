@@ -1,0 +1,4 @@
+interface:
+  display_name: "监管责任高管"
+  short_description: "Execute the governed accountable role method"
+  default_prompt: "Use $regulated-accountable to execute the assigned regulated role Work Order."

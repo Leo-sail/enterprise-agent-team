@@ -1,0 +1,4 @@
+interface:
+  display_name: "安全架构师"
+  short_description: "Execute the governed securarch role method"
+  default_prompt: "Use $regulated-securarch to execute the assigned regulated role Work Order."

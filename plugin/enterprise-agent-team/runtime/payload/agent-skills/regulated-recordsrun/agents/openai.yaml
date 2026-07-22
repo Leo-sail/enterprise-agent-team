@@ -1,0 +1,4 @@
+interface:
+  display_name: "运行记录与证据管理员"
+  short_description: "Execute the governed recordsrun role method"
+  default_prompt: "Use $regulated-recordsrun to execute the assigned regulated role Work Order."

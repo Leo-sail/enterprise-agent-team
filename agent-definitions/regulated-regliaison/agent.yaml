@@ -1,0 +1,14 @@
+id: regulated-regliaison-v1
+role_id: regulated-regliaison
+name: 监管事务与外部联络负责人 Agent
+prompt_ref: AGENT.md
+prompt_version: 1.1.0
+autonomy_level: L2
+tools:
+- read-governance-baseline
+- record-role-deliverable
+skills:
+- regulated-regliaison
+reviewer_role_id: regulated-compliance
+active: true
+generated_by: regulated-agent-skill-factory-v1

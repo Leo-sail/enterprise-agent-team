@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+SCRIPT_ROOT=$(CDPATH= cd -P -- "$(dirname -- "$0")" && pwd)
+for CLIENT in "$SCRIPT_ROOT/../../enterprise-delivery/scripts/agent_team" "$SCRIPT_ROOT/../../enterprise-agent-team/bin/enterprise-agent-team" "$SCRIPT_ROOT/../../../bin/enterprise-agent-team"; do
+  if [ -x "$CLIENT" ]; then
+    exec "$CLIENT" workflow-recommend "$@"
+  fi
+done
+printf '%s\n' 'The verified workflow recommendation bridge is unavailable.' >&2
+exit 1

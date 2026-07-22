@@ -1,0 +1,11 @@
+id: "independent-reviewer-v1"
+role_id: "regulated-quality"
+name: "独立质量审查Agent"
+prompt_ref: "AGENT.md"
+prompt_version: "1.1.0"
+autonomy_level: "L1"
+tools:
+  - "review-work-artifact"
+skills: []
+reviewer_role_id: "regulated-audit"
+active: true

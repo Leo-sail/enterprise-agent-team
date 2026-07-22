@@ -1,0 +1,4 @@
+interface:
+  display_name: "外部审计与监管检查联络"
+  short_description: "Execute the governed externalaudit role method"
+  default_prompt: "Use $regulated-externalaudit to execute the assigned regulated role Work Order."

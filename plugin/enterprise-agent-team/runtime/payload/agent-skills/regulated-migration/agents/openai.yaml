@@ -1,0 +1,4 @@
+interface:
+  display_name: "迁移与切换负责人"
+  short_description: "Execute the governed migration role method"
+  default_prompt: "Use $regulated-migration to execute the assigned regulated role Work Order."

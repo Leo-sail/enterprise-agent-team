@@ -1,0 +1,4 @@
+interface:
+  display_name: "可观测性与业务监控负责人"
+  short_description: "Execute the governed observability role method"
+  default_prompt: "Use $regulated-observability to execute the assigned regulated role Work Order."

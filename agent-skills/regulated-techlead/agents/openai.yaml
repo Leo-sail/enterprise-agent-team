@@ -1,0 +1,4 @@
+interface:
+  display_name: "技术负责人/组件Owner"
+  short_description: "Execute the governed techlead role method"
+  default_prompt: "Use $regulated-techlead to execute the assigned regulated role Work Order."

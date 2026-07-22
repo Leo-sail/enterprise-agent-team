@@ -1,0 +1,4 @@
+interface:
+  display_name: "UX/交互设计师"
+  short_description: "Execute the governed interaction role method"
+  default_prompt: "Use $regulated-interaction to execute the assigned regulated role Work Order."

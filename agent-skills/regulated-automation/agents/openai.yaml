@@ -1,0 +1,4 @@
+interface:
+  display_name: "验证自动化工程师"
+  short_description: "Execute the governed automation role method"
+  default_prompt: "Use $regulated-automation to execute the assigned regulated role Work Order."

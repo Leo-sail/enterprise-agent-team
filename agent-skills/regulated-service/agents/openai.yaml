@@ -1,0 +1,4 @@
+interface:
+  display_name: "服务设计师"
+  short_description: "Execute the governed service role method"
+  default_prompt: "Use $regulated-service to execute the assigned regulated role Work Order."

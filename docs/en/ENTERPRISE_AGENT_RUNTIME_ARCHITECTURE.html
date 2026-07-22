@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enterprise Agent Team Runtime Architecture</title>
+  <style>
+    :root{--ink:#17212b;--muted:#52616d;--line:#cbd6dd;--paper:#f4f7f8;--panel:#fff;--teal:#007f7a;--blue:#1769aa;--gold:#956300;--green:#287640;--purple:#7857a8;--red:#b23a48}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0}.shell{max-width:1500px;margin:auto;padding:28px clamp(16px,3vw,44px) 48px}h1{font-size:30px;margin:5px 0 8px}h2{font-size:17px;margin:0 0 12px}.eyebrow{color:var(--teal);font-weight:800;font-size:12px}.lede{color:var(--muted);max-width:1000px}.facts,.grid{display:grid;gap:10px}.facts{grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0}.fact,.panel,.node{background:var(--panel);border:1px solid var(--line);border-radius:6px}.fact{padding:12px}.fact b{display:block;color:var(--muted);font-size:11px}.fact strong{display:block;font-size:18px;margin-top:4px}.panel{padding:16px;margin-top:14px}.flow{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:18px;align-items:stretch}.node{padding:12px;border-left:4px solid var(--accent);position:relative;min-height:116px}.node:not(:nth-child(5n))::after{content:"→";position:absolute;right:-17px;top:42%;color:#7a8a95;font-size:22px}.node b{display:block;color:var(--accent);font-size:11px;text-transform:uppercase}.node strong{display:block;margin:4px 0}.node span{color:var(--muted);font-size:12px}.host{--accent:var(--teal)}.control{--accent:var(--blue)}.delivery{--accent:var(--gold)}.evidence{--accent:var(--green)}.memory{--accent:var(--purple)}.safety{--accent:var(--red)}.lanes{grid-template-columns:repeat(3,minmax(0,1fr))}.lane h3{margin:0 0 7px;font-size:14px}.lane ul,.stage-grid{margin:0;padding-left:18px;color:var(--muted)}.stage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0;list-style:none}.stage{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);padding:10px;min-height:80px}.stage code{color:var(--blue);font-weight:800}.stage b{display:block}.review{border-left:4px solid var(--red);background:#fff;padding:14px;margin-top:14px}.review code{white-space:pre-wrap}.footer{color:var(--muted);font-size:12px;margin-top:16px}@media(max-width:950px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.flow,.lanes,.stage-grid{grid-template-columns:1fr}.node::after{display:none}}
+  </style>
+</head>
+<body>
+<main class="shell">
+  <div class="eyebrow">Enterprise Agent Team · Runtime 1.5.0 · English Architecture</div>
+  <h1>Governed Multi-Agent Software Delivery Runtime</h1>
+  <p class="lede">One real Owner drives an isolated project from idea to acceptance and distribution. Host models make bounded semantic decisions; deterministic Runtime code owns identity, project boundaries, workflow state, tools, budgets, evidence, approval, release, and rollback.</p>
+
+  <section class="facts">
+    <div class="fact"><b>Organization</b><strong>86 roles</strong><span>90 Templates and 86 role Skills</span></div>
+    <div class="fact"><b>Lifecycle</b><strong>15 stages</strong><span>Workstreams, Join, rework, explicit Gates</span></div>
+    <div class="fact"><b>Compositions</b><strong>8 objective families</strong><span>Router, Graph, Loop, Review, Lifecycle</span></div>
+    <div class="fact"><b>Host boundary</b><strong>Codex / Claude Code</strong><span>No MCP or provider configuration</span></div>
+  </section>
+
+  <section class="panel">
+    <h2>End-to-end runtime chain</h2>
+    <div class="flow">
+      <div class="node host"><b>Owner and host</b><strong>Claude Code / Codex Skill</strong><span>Creates project, submits objective, reviews exact waiting decisions.</span></div>
+      <div class="node host"><b>Verified bridge</b><strong>Fixed Host Client</strong><span>Bootstraps immutable local Runtime and returns IDs, versions, hashes, next action.</span></div>
+      <div class="node safety"><b>Boundary</b><strong>Tenant + Actor + Project</strong><span>Every object is bound to one immutable project. Object IDs alone grant no authority.</span></div>
+      <div class="node control"><b>Routing</b><strong>Intent and logical model purpose</strong><span>A for reasoning/architecture, B for code, C for independent review/testing/security.</span></div>
+      <div class="node control"><b>Composition</b><strong>Workflow Composition Planner</strong><span>Freezes the smallest sufficient nested workflow and catalog hash.</span></div>
+
+      <div class="node delivery"><b>Program control</b><strong>15-stage durable Lifecycle</strong><span>Revision-scoped role Workstreams, TaskPackets, queues, Join, rework, Gates.</span></div>
+      <div class="node control"><b>Local execution</b><strong>Role Harness Loop</strong><span>Fixed Prompt policy, semantic-preserving context, allowed tools, budget, checkpoint, stop.</span></div>
+      <div class="node control"><b>Engineering Graph</b><strong>Planner A → Worker B → Reviewer C</strong><span>Structured pass/revise/escalate; author and Reviewer remain separate.</span></div>
+      <div class="node evidence"><b>Execution evidence</b><strong>Immutable Bundle + Build + Test</strong><span>Content-addressed files, fixed network-denied profiles, cleanup and evidence hashes.</span></div>
+      <div class="node safety"><b>Independent control</b><strong>Review + explicit Owner Gate</strong><span>No inferred approval. Passing review does not equal production or final acceptance.</span></div>
+
+      <div class="node safety"><b>Release</b><strong>Manifest + Preflight + Go/No-Go</strong><span>Same Graph, Bundle, BuildRun and TestRun; fixed loopback target and predecessor.</span></div>
+      <div class="node safety"><b>Runtime safety</b><strong>Canary + Monitor + Rollback</strong><span>Consecutive health checks; hard failure restores the healthy predecessor automatically.</span></div>
+      <div class="node evidence"><b>Completion</b><strong>13-domain Acceptance Dossier</strong><span>Product, UX, architecture, engineering, data, security, AI, performance, compatibility, operations, recovery, compliance, user.</span></div>
+      <div class="node evidence"><b>Distribution</b><strong>Handover + Final Distribution Bundle</strong><span>Artifacts, locks, SBOM, licenses, migration, operations, risk, evidence, final report.</span></div>
+      <div class="node memory"><b>Continuous control</b><strong>Reflection + Optimization</strong><span>De-identified candidate memory and seven-stage candidate evaluation; no self-promotion.</span></div>
+    </div>
+  </section>
+
+  <section class="panel grid lanes">
+    <div class="lane"><h3>Deterministic Runtime owns</h3><ul><li>identity, authorization, project binding</li><li>state, checkpoints, queue leases, retries</li><li>tool allowlists, idempotency, reconciliation</li><li>Artifact hashes, Build/Test evidence</li><li>Gates, Release pointers, automatic rollback</li></ul></div>
+    <div class="lane"><h3>Host model may do</h3><ul><li>interpret objective and controlled evidence</li><li>produce one structured Harness action</li><li>call one allowlisted tool or complete/escalate</li><li>plan, implement, review, explain within role</li><li>never expand authority or fabricate evidence</li></ul></div>
+    <div class="lane"><h3>Owner must explicitly decide</h3><ul><li>material product trade-offs and risk</li><li>Lifecycle accountable signatures</li><li>Graph approval and production Go/No-Go</li><li>optimization candidate promotion</li><li>final project acceptance and publication</li></ul></div>
+  </section>
+
+  <section class="panel">
+    <h2>15 regulated stages</h2>
+    <ol class="stage-grid">
+      <li class="stage"><code>00</code><b>Obligations</b><span>Regulatory applicability and accountability</span></li>
+      <li class="stage"><code>01</code><b>Initiation</b><span>Business case and risk appetite</span></li>
+      <li class="stage"><code>02</code><b>Research</b><span>Users, service, process, human factors</span></li>
+      <li class="stage"><code>03</code><b>Data scope</b><span>Classification, privacy, third parties</span></li>
+      <li class="stage"><code>04</code><b>Requirements</b><span>Controls and acceptance baseline</span></li>
+      <li class="stage"><code>05</code><b>Experience</b><span>UX, UI, design system, content, accessibility</span></li>
+      <li class="stage"><code>06</code><b>Architecture</b><span>Enterprise, solution, security, data, continuity</span></li>
+      <li class="stage"><code>07</code><b>Quality setup</b><span>Verification, configuration, test strategy</span></li>
+      <li class="stage"><code>08</code><b>Engineering</b><span>Controlled implementation and integration</span></li>
+      <li class="stage"><code>09</code><b>Independent validation</b><span>System, security, performance, model, accessibility</span></li>
+      <li class="stage"><code>10</code><b>Readiness</b><span>UAT, training, support, business readiness</span></li>
+      <li class="stage"><code>11</code><b>Migration</b><span>Reconciliation, recovery, continuity drill</span></li>
+      <li class="stage"><code>12</code><b>Release governance</b><span>CAB, compliance, explicit Go/No-Go</span></li>
+      <li class="stage"><code>13</code><b>Production</b><span>Phased release, observation, incident, Hypercare</span></li>
+      <li class="stage"><code>14</code><b>Continuous operation</b><span>Control, audit, optimization, retirement</span></li>
+    </ol>
+  </section>
+
+  <section class="review"><strong>Independent code-review evidence</strong><code>Worker Model B
+  -> immutable Bundle and per-file SHA-256
+  -> passed + cleaned BuildRun and evidence hash
+  -> passed + cleaned TestRun and evidence hash
+  -> Reviewer Model C reloads the same durable objects
+  -> verifies six deterministic fields and implementation economy
+  -> pass | revise | escalate
+  -> explicit Owner approval</code></section>
+
+  <p class="footer">Active foundations: FastAPI/Uvicorn, Pydantic, PyYAML, SQLite WAL, content-addressed files, fixed macOS sandbox execution, and original internal Composition/Harness/Loop/Graph/Lifecycle/Review/Release/Memory/Optimizer controls. LangGraph, Temporal, DSPy, RAG frameworks, and similar tools are candidate advice only until a delivered application passes dependency, license, security, evaluation, rollout, and rollback governance.</p>
+</main>
+</body>
+</html>

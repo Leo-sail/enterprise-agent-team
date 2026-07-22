@@ -1,0 +1,4 @@
+interface:
+  display_name: "FinOps/容量与韧性成本经理"
+  short_description: "Execute the governed finops role method"
+  default_prompt: "Use $regulated-finops to execute the assigned regulated role Work Order."

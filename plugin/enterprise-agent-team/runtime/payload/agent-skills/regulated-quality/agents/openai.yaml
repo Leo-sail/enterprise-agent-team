@@ -1,0 +1,4 @@
+interface:
+  display_name: "质量与验证总监"
+  short_description: "Execute the governed quality role method"
+  default_prompt: "Use $regulated-quality to execute the assigned regulated role Work Order."

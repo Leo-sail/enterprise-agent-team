@@ -1,0 +1,4 @@
+interface:
+  display_name: "服务转移与变更分析师"
+  short_description: "Execute the governed transition role method"
+  default_prompt: "Use $regulated-transition to execute the assigned regulated role Work Order."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "关键任务人因与安全设计师"
+  short_description: "Execute the governed human role method"
+  default_prompt: "Use $regulated-human to execute the assigned regulated role Work Order."

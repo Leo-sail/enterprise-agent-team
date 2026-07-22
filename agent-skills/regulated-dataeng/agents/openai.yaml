@@ -1,0 +1,4 @@
+interface:
+  display_name: "数据平台工程师"
+  short_description: "Execute the governed dataeng role method"
+  default_prompt: "Use $regulated-dataeng to execute the assigned regulated role Work Order."

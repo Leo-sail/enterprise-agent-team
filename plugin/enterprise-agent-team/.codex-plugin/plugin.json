@@ -1,0 +1,29 @@
+{
+  "name": "enterprise-agent-team",
+  "version": "1.5.0",
+  "description": "Select governed nested workflow compositions and run the self-bootstrapping 86-role regulated multi-Agent software delivery platform from Codex without MCP.",
+  "author": {
+    "name": "Leo-sail",
+    "url": "https://github.com/Leo-sail"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Enterprise Agent Team",
+    "shortDescription": "Select governed workflows and run local AI delivery.",
+    "longDescription": "Select a versioned nested workflow composition, then turn a software idea into a governed delivery using an 86-role responsibility catalog, 15-stage regulated lifecycle, generated role Agents and Skills, sandbox testing and independent review. The plugin verifies, installs and starts its bundled local runtime automatically. No MCP server is included or required.",
+    "developerName": "Leo-sail",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Local execution",
+      "Software delivery",
+      "Build and test evidence"
+    ],
+    "defaultPrompt": [
+      "Select the right governed workflow composition for my software goal.",
+      "Turn my software idea into a governed tested delivery.",
+      "Show the current delivery Graph and test evidence.",
+      "Review the waiting delivery before I approve it."
+    ]
+  }
+}

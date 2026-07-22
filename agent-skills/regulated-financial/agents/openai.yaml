@@ -1,0 +1,4 @@
+interface:
+  display_name: "金融犯罪/安全/患者安全责任人（按行业启用）"
+  short_description: "Execute the governed financial role method"
+  default_prompt: "Use $regulated-financial to execute the assigned regulated role Work Order."

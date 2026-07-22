@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目群总监"
+  short_description: "Execute the governed program role method"
+  default_prompt: "Use $regulated-program to execute the assigned regulated role Work Order."

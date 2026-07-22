@@ -1,0 +1,64 @@
+name: Bug 报告 / Bug report
+description: 报告可复现缺陷。Report a reproducible Enterprise Agent Team defect.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        不要提交 Secret、客户数据、私有源码、数据库、Runtime 状态、本机绝对路径或完整日志。安全问题请使用私有漏洞报告。
+        Do not submit secrets, customer data, private source, databases, Runtime state, local absolute paths, or full logs. Use private vulnerability reporting for security issues.
+  - type: input
+    id: version
+    attributes:
+      label: 产品版本与 Runtime Digest / Product version and Runtime Digest
+      placeholder: "1.5.0 / sha256..."
+    validations:
+      required: true
+  - type: dropdown
+    id: host
+    attributes:
+      label: 宿主 / Host
+      options:
+        - OpenAI Codex app 或 CLI / app or CLI
+        - Claude Code
+        - 仓库维护命令 / Repository maintenance command
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 环境 / Environment
+      description: macOS 版本、架构与宿主版本。macOS version, architecture, and host version.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期行为 / Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际行为 / Actual behavior
+      description: 包含状态、错误类别与脱敏证据哈希。Include status, error class, and redacted evidence hashes.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 最小复现 / Minimal reproduction
+      description: 使用非敏感样例和准确命令。Use non-sensitive sample data and exact commands.
+    validations:
+      required: true
+  - type: checkboxes
+    id: boundaries
+    attributes:
+      label: 边界确认 / Boundary confirmation
+      options:
+        - label: 我已删除凭据、客户数据、项目源码、私人路径和 Runtime 状态。 / I removed credentials, customer data, project source, private paths, and Runtime state.
+          required: true
+        - label: 该问题不依赖 MCP、模型供应商配置或远程控制端点。 / The issue does not depend on MCP, model-provider configuration, or a remote control endpoint.
+          required: true

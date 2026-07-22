@@ -1,0 +1,14 @@
+id: "project-intake-v1"
+role_id: "project-intake"
+name: "项目接入与分类Agent"
+prompt_ref: "AGENT.md"
+prompt_version: "1.1.0"
+autonomy_level: "L2"
+tools:
+  - "read-governance-baseline"
+  - "classify-project-risk"
+  - "create-controlled-intake"
+  - "emit-work-order"
+skills: []
+reviewer_role_id: "regulatory-governance-reviewer"
+active: true

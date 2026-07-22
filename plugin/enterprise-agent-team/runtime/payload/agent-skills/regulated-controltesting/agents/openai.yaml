@@ -1,0 +1,4 @@
+interface:
+  display_name: "内部控制测试负责人"
+  short_description: "Execute the governed controltesting role method"
+  default_prompt: "Use $regulated-controltesting to execute the assigned regulated role Work Order."

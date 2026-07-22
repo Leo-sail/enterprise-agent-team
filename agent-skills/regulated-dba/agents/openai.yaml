@@ -1,0 +1,4 @@
+interface:
+  display_name: "数据库可靠性工程师"
+  short_description: "Execute the governed dba role method"
+  default_prompt: "Use $regulated-dba to execute the assigned regulated role Work Order."

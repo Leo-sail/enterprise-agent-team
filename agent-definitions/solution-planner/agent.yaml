@@ -1,0 +1,12 @@
+id: "solution-planner-v1"
+role_id: "regulated-solution"
+name: "解决方案规划Agent"
+prompt_ref: "AGENT.md"
+prompt_version: "1.1.0"
+autonomy_level: "L2"
+tools:
+  - "read-governance-baseline"
+  - "create-delivery-plan"
+skills: []
+reviewer_role_id: "regulated-quality"
+active: true

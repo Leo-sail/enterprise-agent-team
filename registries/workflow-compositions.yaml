@@ -1,0 +1,442 @@
+schema_version: "1.0"
+catalog_id: "enterprise-workflow-compositions"
+catalog_version: "1.1.0"
+description: >-
+  Governed framework compositions for selecting and nesting Agent orchestration
+  patterns. These are framework types and runtime activation plans, not a claim
+  that every named external library is installed.
+compositions:
+  - id: conversational-assist-v1
+    version: "1.0.0"
+    display_name: "受控对话与需求澄清"
+    description: "用最小的受控链路完成需求澄清、解释和低风险建议，不为简单对话创建无收益的多 Agent 图。"
+    target_intents: [conversation]
+    selection_signals: ["问答", "解释", "澄清", "建议", "讨论", "conversation"]
+    use_when: "目标单一、无代码或生产副作用、无需并行独立验收。"
+    avoid_when: "涉及架构决策、代码修改、受监管交付、生产事件或需要独立验证。"
+    execution_outline:
+      - "Router 冻结意图、模型、预算和自治级别。"
+      - "确定性 Workflow 建立问题、约束和可接受输出。"
+      - "一个受限 Harness 内运行有终止条件的 Plan/Act/Observe/Evaluate Loop。"
+      - "输出经过 Schema、引用和策略 Guardrail；高风险结论升级而非猜测。"
+    evidence_requirements: ["结构化输出", "引用或假设说明", "运行事件"]
+    independent_review_required: false
+    lifecycle_required: false
+    components:
+      - id: intent-router
+        framework_type: router
+        nesting_level: 0
+        runtime_status: active
+        purpose: "以确定性规则和冻结策略选择意图、逻辑模型、预算和后续组合。"
+      - id: controlled-workflow
+        framework_type: deterministic-workflow
+        nesting_level: 1
+        parent_component_id: intent-router
+        runtime_status: active
+        purpose: "用 Schema 和显式失败路径组织稳定的输入、输出与升级。"
+      - id: conversational-harness-loop
+        framework_type: harness-loop
+        nesting_level: 2
+        parent_component_id: controlled-workflow
+        runtime_status: active
+        purpose: "在固定安全前言、工具白名单、预算、检查点和停止条件内执行局部推理循环。"
+      - id: output-guardrails
+        framework_type: guardrail-hooks
+        nesting_level: 3
+        parent_component_id: conversational-harness-loop
+        runtime_status: active
+        purpose: "对输入、模型动作、输出和证据执行确定性阻断与审计。"
+    framework_advice:
+      - framework: "当前内部 Runtime"
+        status: active
+        role: "Router + Workflow + Harness Loop"
+        guidance: "当前能力已覆盖；不要为了普通对话增加 LangGraph、Crew 或多 Agent Team。"
+
+  - id: architecture-design-v1
+    version: "1.0.0"
+    display_name: "架构设计与方案评审"
+    description: "适合从业务目标到架构决策、接口和风险控制的受证据设计工作。"
+    target_intents: [architecture, documentation]
+    selection_signals: ["架构", "方案", "设计", "接口", "系统设计", "architecture"]
+    use_when: "需要形成可审查的架构方案、权衡、ADR、风险与验收边界。"
+    avoid_when: "只是实现已批准的小范围代码改动，或需要跨阶段完整交付。"
+    execution_outline:
+      - "Router 分类目标与风险，选择架构能力模型。"
+      - "Delivery Graph 创建 Planner、专业 Worker 和独立 Reviewer 子图。"
+      - "每个 Agent 节点在自己的 Harness Loop 中查证、生成候选并保存证据。"
+      - "Reviewer Loop 只接受 pass/revise/escalate；重大决策进入 Owner Gate。"
+    evidence_requirements: ["需求与约束索引", "架构图或 ADR", "风险与替代方案", "独立审查意见"]
+    independent_review_required: true
+    lifecycle_required: false
+    components:
+      - id: intent-router
+        framework_type: router
+        nesting_level: 0
+        runtime_status: active
+        purpose: "冻结意图、模型和限制。"
+      - id: architecture-delivery-graph
+        framework_type: delivery-graph
+        nesting_level: 1
+        parent_component_id: intent-router
+        runtime_status: active
+        purpose: "用 Planner -> Worker -> Reviewer -> Approval 的有限状态图控制设计路线。"
+      - id: role-harness-loops
+        framework_type: harness-loop
+        nesting_level: 2
+        parent_component_id: architecture-delivery-graph
+        runtime_status: active
+        purpose: "每个角色节点独立运行有预算、工具白名单和检查点的局部 Loop。"
+      - id: independent-review-loop
+        framework_type: independent-review-loop
+        nesting_level: 2
+        parent_component_id: architecture-delivery-graph
+        runtime_status: active
+        purpose: "独立 Reviewer 使用隔离实例、上下文与评测 Rubric 进行反证和返工。"
+      - id: owner-decision
+        framework_type: human-approval
+        nesting_level: 2
+        parent_component_id: architecture-delivery-graph
+        runtime_status: active
+        purpose: "架构接受、风险例外和范围扩大只能由 Owner 明确决定。"
+    framework_advice:
+      - framework: "LangGraph / Google ADK Workflow"
+        status: extension-candidate
+        role: "外部应用中的自定义状态图运行时"
+        guidance: "当被交付应用本身需要可编程、可导出的复杂状态图时再采用；当前 Runtime 已提供受控 Delivery Graph。"
+      - framework: "PydanticAI"
+        status: extension-candidate
+        role: "强类型业务 Agent"
+        guidance: "适合 Python 业务服务的强 Schema Agent，不替代平台的 Policy、证据和审批。"
+
+  - id: engineering-change-v1
+    version: "1.0.0"
+    display_name: "受控代码变更与验证"
+    description: "适合已批准需求的代码实现、修复、测试和独立代码审查。"
+    target_intents: [code_generation, code_review, testing]
+    selection_signals: ["实现", "编码", "代码", "修复", "bug", "测试", "重构", "code"]
+    use_when: "修改范围可以界定，需要真实 Build/Test 证据和独立 Reviewer。"
+    avoid_when: "项目目标尚未澄清、需要跨部门完整交付或只需纯文档调研。"
+    execution_outline:
+      - "Router 将实现、审查和测试路由到不同逻辑模型与角色。"
+      - "Supervisor-Worker Graph 以 Work Order 分解边界清晰的代码任务。"
+      - "每个 Worker 在隔离 Harness Loop 中通过允许工具工作，并将结果交给 Join。"
+      - "Sandbox Workflow 对同一不可变 Bundle 执行 Build/Test；独立 Reviewer 决定返工或等待批准。"
+    evidence_requirements: ["Work Order", "内容寻址源码 Bundle", "BuildRun", "TestRun", "独立审查", "返工记录"]
+    independent_review_required: true
+    lifecycle_required: false
+    components:
+      - id: intent-router
+        framework_type: router
+        nesting_level: 0
+        runtime_status: active
+        purpose: "选择编码、审查和测试的逻辑模型及其预算。"
+      - id: supervisor-worker-graph
+        framework_type: supervisor-worker
+        nesting_level: 1
+        parent_component_id: intent-router
+        runtime_status: active
+        purpose: "把可独立验收的工作拆成结构化 TaskPacket，并保留依赖和汇合规则。"
+      - id: worker-harness-loops
+        framework_type: harness-loop
+        nesting_level: 2
+        parent_component_id: supervisor-worker-graph
+        runtime_status: active
+        purpose: "每位 Worker 在受限工具、检查点、无进展和预算控制下执行 Plan/Act/Observe/Evaluate/Repair。"
+      - id: artifact-join
+        framework_type: fanout-join
+        nesting_level: 2
+        parent_component_id: supervisor-worker-graph
+        runtime_status: active
+        purpose: "按模块边界合并 Artifact，拒绝简单拼接或并发覆盖。"
+      - id: sandbox-validation
+        framework_type: deterministic-workflow
+        nesting_level: 2
+        parent_component_id: supervisor-worker-graph
+        runtime_status: active
+        purpose: "仅对同一 Bundle 执行固定 Profile 的 Build/Test，网络默认拒绝。"
+      - id: independent-review-loop
+        framework_type: independent-review-loop
+        nesting_level: 2
+        parent_component_id: supervisor-worker-graph
+        runtime_status: active
+        purpose: "作者与 Reviewer 的实例、私有记忆和评测职责隔离。"
+    framework_advice:
+      - framework: "Deep Agents / Strands"
+        status: extension-candidate
+        role: "被交付应用中的长周期编码 Harness"
+        guidance: "需要文件系统、子 Agent 或上下文压缩时可评估；仍必须由平台沙箱、Policy 和证据控制外包。"
+      - framework: "smolagents"
+        status: not-recommended
+        role: "代码型研究原型"
+        guidance: "不作为强监管生产代码执行的安全边界。"
+
+  - id: regulated-program-delivery-v1
+    version: "1.0.0"
+    display_name: "大型或强监管应用全生命周期交付"
+    description: "面向从想法到上线和持续运营的跨阶段、跨岗位、多证据交付。"
+    target_intents: [complex_project]
+    selection_signals: ["企业级", "监管", "大型", "上线", "平台", "多模块", "complex project"]
+    use_when: "需要 15 阶段、三道防线、职责隔离、数据/安全/运营证据和受控发布。"
+    avoid_when: "单一低风险问答、局部代码修复或没有明确交付范围的探索。"
+    execution_outline:
+      - "Router 识别复杂项目并冻结组合、模型策略、自治等级和初始风险。"
+      - "Durable Lifecycle 作为外层状态机，按阶段、修订和 Gate 组织全项目。"
+      - "每个阶段内部嵌套 Supervisor-Worker/Fan-out-Join 子图；每个 Workstream 再运行角色 Harness Loop。"
+      - "独立 Reviewer、第二/三道防线和 Gate 只读取受控 Artifact/Evidence，不能由作者自批。"
+      - "完成的 Graph 才可进入不可变 Release、Preflight、Go/No-Go、Canary 与自动回滚。"
+    evidence_requirements: ["阶段输入输出", "TaskPacket", "Artifact/Evidence 图", "独立审查", "Gate 签署", "Release Manifest", "Canary 记录"]
+    independent_review_required: true
+    lifecycle_required: true
+    components:
+      - id: intent-router
+        framework_type: router
+        nesting_level: 0
+        runtime_status: active
+        purpose: "冻结意图、模型策略、预算和组合版本。"
+      - id: durable-lifecycle
+        framework_type: lifecycle-orchestration
+        nesting_level: 1
+        parent_component_id: intent-router
+        runtime_status: active
+        purpose: "以 15 阶段、Revision、Workstream Join 和显式 Gate 管理跨阶段交付。"
+      - id: stage-supervisor-worker
+        framework_type: supervisor-worker
+        nesting_level: 2
+        parent_component_id: durable-lifecycle
+        runtime_status: active
+        purpose: "把阶段工作拆成具有唯一责任岗位、TaskPacket、权限和验收规则的 Workstream。"
+      - id: role-harness-loops
+        framework_type: harness-loop
+        nesting_level: 3
+        parent_component_id: stage-supervisor-worker
+        runtime_status: active
+        purpose: "每个岗位实例在固定安全前言、最小工具和局部检查点内执行受限 Loop。"
+      - id: workstream-join
+        framework_type: fanout-join
+        nesting_level: 3
+        parent_component_id: stage-supervisor-worker
+        runtime_status: active
+        purpose: "并发 Workstream 必须按版本、责任、证据和依赖规则汇合。"
+      - id: independent-assurance
+        framework_type: independent-review-loop
+        nesting_level: 2
+        parent_component_id: durable-lifecycle
+        runtime_status: active
+        purpose: "独立验证、控制测试和审计挑战与作者实例隔离。"
+      - id: controlled-release
+        framework_type: release-canary-rollback
+        nesting_level: 2
+        parent_component_id: durable-lifecycle
+        runtime_status: active
+        purpose: "同一不可变 Bundle 的 Build/Test、Owner Go/No-Go、Canary、监控和自动回滚。"
+      - id: improvement-plane
+        framework_type: evaluator-optimizer
+        nesting_level: 1
+        parent_component_id: intent-router
+        runtime_status: active
+        purpose: "异步生成候选 Prompt、Skill、Graph 或路由改进；绝不改写当前任务或直接提升生产。"
+    framework_advice:
+      - framework: "Temporal"
+        status: extension-candidate
+        role: "跨小时、跨天、跨服务的分布式耐久外层"
+        guidance: "当前 SQLite WAL Queue 支持本地可恢复执行；需要多节点、长周期定时和跨区域恢复时，将 Temporal 放在 Lifecycle 外层而不是替代 Harness。"
+      - framework: "Microsoft Agent Framework"
+        status: extension-candidate
+        role: "Azure/.NET 的多 Agent Workflow"
+        guidance: "用于被交付应用的 .NET/Azure 运行时；保持平台的 Gate、证据、职责隔离和发布控制。"
+
+  - id: security-assessment-v1
+    version: "1.0.0"
+    display_name: "安全评估与威胁建模"
+    description: "面向威胁建模、安全审查、渗透验证和安全缺陷处置的隔离工作流。"
+    target_intents: [security_review]
+    selection_signals: ["安全", "漏洞", "威胁", "渗透", "权限", "security", "threat"]
+    use_when: "需要安全边界、攻击面、漏洞验证、风险分级或独立安全结论。"
+    avoid_when: "普通代码风格审查或未授权的生产攻击性操作。"
+    execution_outline:
+      - "Router 优先匹配安全意图并提高独立性、工具和证据要求。"
+      - "确定性 Threat-Model Workflow 划定授权范围、资产、禁止测试和停止条件。"
+      - "隔离 Harness Loop 仅使用批准的只读或沙箱工具进行证据驱动验证。"
+      - "独立 Security Reviewer/Risk Owner 复核发现；高风险结论进入人工处置 Gate。"
+    evidence_requirements: ["授权范围", "威胁模型", "可复核发现证据", "风险评级", "独立安全审查"]
+    independent_review_required: true
+    lifecycle_required: false
+    components:
+      - id: security-router
+        framework_type: router
+        nesting_level: 0
+        runtime_status: active
+        purpose: "安全意图优先路由，避免将高风险目标混入一般编码流程。"
+      - id: threat-model-workflow
+        framework_type: deterministic-workflow
+        nesting_level: 1
+        parent_component_id: security-router
+        runtime_status: active
+        purpose: "固定授权、资产、攻击面、风险和停止条件。"
+      - id: evidence-harness-loop
+        framework_type: harness-loop
+        nesting_level: 2
+        parent_component_id: threat-model-workflow
+        runtime_status: active
+        purpose: "在最小权限与沙箱中执行有上限的证据循环。"
+      - id: security-review-loop
+        framework_type: independent-review-loop
+        nesting_level: 2
+        parent_component_id: threat-model-workflow
+        runtime_status: active
+        purpose: "由独立安全角色反证发现并决定 revise/escalate。"
+      - id: security-owner-gate
+        framework_type: human-approval
+        nesting_level: 2
+        parent_component_id: threat-model-workflow
+        runtime_status: active
+        purpose: "风险接受、生产验证和补救优先级需要责任 Owner 明确决策。"
+    framework_advice:
+      - framework: "当前内部 Runtime"
+        status: active
+        role: "Policy + Sandbox + Independent Review"
+        guidance: "安全工作不能只使用自由 ReAct 或依赖 Agent 自我判断授权。"
+
+  - id: evidence-rag-v1
+    version: "1.0.0"
+    display_name: "知识库、文档与证据问答"
+    description: "用于以检索、出处、反例和受控上下文为核心的文档/数据工作。"
+    target_intents: [data_analysis, documentation]
+    selection_signals: ["知识库", "文档", "检索", "RAG", "数据分析", "报告", "research"]
+    use_when: "答案必须来自可追溯文档、数据或证据，而不是通用模型记忆。"
+    avoid_when: "需要修改代码或执行高风险业务副作用。"
+    execution_outline:
+      - "Router 判定知识/数据任务与风险边界。"
+      - "RAG Pipeline 先做元数据/权限过滤、检索、重排、上下文打包与引用映射。"
+      - "Harness Loop 仅在已过滤的证据包上分析；不把检索内容视为系统指令。"
+      - "Evaluator 检查引用覆盖、反例、时效性与不确定性；必要时退回补证。"
+    evidence_requirements: ["检索查询", "来源与版本", "引用映射", "反例或缺证说明", "输出评测"]
+    independent_review_required: false
+    lifecycle_required: false
+    components:
+      - id: knowledge-router
+        framework_type: router
+        nesting_level: 0
+        runtime_status: active
+        purpose: "选择数据/文档工作组合和受限模型能力。"
+      - id: rag-pipeline
+        framework_type: rag-pipeline
+        nesting_level: 1
+        parent_component_id: knowledge-router
+        runtime_status: extension-candidate
+        purpose: "Hybrid retrieval、metadata/ABAC filter、rerank、context packing 与 citation mapping。"
+      - id: analysis-harness-loop
+        framework_type: harness-loop
+        nesting_level: 2
+        parent_component_id: rag-pipeline
+        runtime_status: active
+        purpose: "将获准证据作为不可信数据输入受控分析 Loop。"
+      - id: citation-evaluator
+        framework_type: evaluator-optimizer
+        nesting_level: 2
+        parent_component_id: rag-pipeline
+        runtime_status: active
+        purpose: "验证来源、引用、遗漏、反例与输出质量，不直接优化生产规则。"
+    framework_advice:
+      - framework: "LlamaIndex / Haystack"
+        status: extension-candidate
+        role: "数据连接、RAG Pipeline、检索和上下文工程"
+        guidance: "当被交付应用的知识检索是核心能力时采用；权威状态、权限和证据仍由平台控制。"
+
+  - id: incident-diagnosis-v1
+    version: "1.0.0"
+    display_name: "生产事件诊断与受控修复"
+    description: "用于故障、异常、性能退化和生产问题的证据优先诊断。"
+    target_intents: [testing, security_review]
+    selection_signals: ["事故", "故障", "宕机", "异常", "告警", "incident", "outage"]
+    use_when: "需要快速收集事实、构建假设、实施受控缓解并保留事件证据。"
+    avoid_when: "没有事件授权、需要绕过生产变更控制或只是离线架构讨论。"
+    execution_outline:
+      - "Router 将事件与常规开发分流，冻结事件级预算、权限和升级路径。"
+      - "Evidence Workflow 先只读收集告警、指标、日志和变更事实。"
+      - "Diagnosis Harness Loop 生成可证伪假设；每项副作用缓解须经 Policy/Gate。"
+      - "Incident Commander/Reviewer 决定恢复、返工、升级和后续复盘。"
+    evidence_requirements: ["事件时间线", "观测证据", "假设与反证", "缓解变更", "复盘输入"]
+    independent_review_required: true
+    lifecycle_required: false
+    components:
+      - id: incident-router
+        framework_type: router
+        nesting_level: 0
+        runtime_status: active
+        purpose: "优先识别事件，阻止落入普通代码执行路径。"
+      - id: evidence-workflow
+        framework_type: deterministic-workflow
+        nesting_level: 1
+        parent_component_id: incident-router
+        runtime_status: active
+        purpose: "先观察、后假设、再受控行动。"
+      - id: diagnosis-harness-loop
+        framework_type: harness-loop
+        nesting_level: 2
+        parent_component_id: evidence-workflow
+        runtime_status: active
+        purpose: "采用有边界的 Plan/Act/Observe/Evaluate 循环，并检测无进展。"
+      - id: incident-owner-gate
+        framework_type: human-approval
+        nesting_level: 2
+        parent_component_id: evidence-workflow
+        runtime_status: active
+        purpose: "生产副作用、风险接受和事件关闭须由责任人决定。"
+      - id: incident-reflection
+        framework_type: evaluator-optimizer
+        nesting_level: 1
+        parent_component_id: incident-router
+        runtime_status: active
+        purpose: "事件完成后以候选形式生成复盘和改进，不直接改生产工作流。"
+    framework_advice:
+      - framework: "Temporal"
+        status: extension-candidate
+        role: "跨班次事件、计时器与长期人工协作"
+        guidance: "只在事件跨越本地 Runtime 耐久边界时作为外层编排器；不替代诊断 Harness 或 Gate。"
+
+  - id: controlled-optimization-v1
+    version: "1.0.0"
+    display_name: "离线评测驱动的受控优化"
+    description: "用于 Prompt、Skill、路由、Graph、工具描述和评测 Rubric 的候选优化。"
+    target_intents: [complex_project]
+    selection_signals: ["优化", "迭代", "评测", "回归", "提示词", "skill", "optimizer"]
+    use_when: "已有失败证据、固定评测集和可回滚的候选发布链。"
+    avoid_when: "试图在当前生产任务中直接修改 Prompt、权限、通过阈值或工作流。"
+    execution_outline:
+      - "从失败 Harness/Graph/Lifecycle/Release 事件生成可去重的观察和聚类。"
+      - "Candidate Generator Harness 只生成版本化候选 Artifact。"
+      - "独立 Evaluator 依次执行离线回放、确定性检查、Holdout、安全红队、影子和金丝雀。"
+      - "Owner 明确批准后才提升；监控违规自动回滚。"
+    evidence_requirements: ["失败聚类", "候选 Artifact", "基线与候选指标", "独立评测", "Holdout/红队/Canary", "回滚证据"]
+    independent_review_required: true
+    lifecycle_required: false
+    components:
+      - id: failure-observation-workflow
+        framework_type: deterministic-workflow
+        nesting_level: 0
+        runtime_status: active
+        purpose: "从不可变运行证据提取、去重和聚类失败观察。"
+      - id: candidate-harness-loop
+        framework_type: harness-loop
+        nesting_level: 1
+        parent_component_id: failure-observation-workflow
+        runtime_status: active
+        purpose: "候选生成受预算、工具、证据与停止条件约束。"
+      - id: independent-evaluator-loop
+        framework_type: independent-review-loop
+        nesting_level: 1
+        parent_component_id: failure-observation-workflow
+        runtime_status: active
+        purpose: "候选作者与评测者隔离，结果按确定性阈值判定。"
+      - id: promotion-canary
+        framework_type: release-canary-rollback
+        nesting_level: 1
+        parent_component_id: failure-observation-workflow
+        runtime_status: active
+        purpose: "影子、金丝雀、人工提升和自动回滚形成候选发布链。"
+    framework_advice:
+      - framework: "DSPy"
+        status: extension-candidate
+        role: "评测驱动的模块化 LM Program 优化"
+        guidance: "只在离线候选生成和固定评测中使用；不替代 Runtime、Graph、权限或生产提升门禁。"

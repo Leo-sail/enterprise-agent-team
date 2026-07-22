@@ -1,0 +1,122 @@
+schema_version: "1.0"
+project_profile: "regulated-enterprise-multi-agent-system"
+
+architecture_standard:
+  document: "../docs/AI-Agent-架构与多智能体协作系统开发说明.md"
+  version: "2.6"
+  sha256: "ca66aef6c83b4ceed6f9c54cbae8bc999675afbf3c7ffb4261d967e7435b6d45"
+  required: true
+  allow_stricter_project_rules: true
+  allow_unapproved_relaxation: false
+
+product_goal:
+  document: "../docs/SOLO_OWNER_END_TO_END_PRODUCT_GOAL.md"
+  version: "1.1"
+  sha256: "f8200cd9f317f4faf689a1bfc6b44070b820881185678a78c1b2e07b9ffebd75"
+  required: true
+  operating_model: "single-human-owner"
+  supported_no_mcp_hosts:
+    - "claude-code"
+    - "codex-app-cli"
+  consumer_chat_support_must_not_be_claimed: true
+  final_acceptance_dossier_required: true
+  final_distribution_bundle_required: true
+  operational_handover_required: true
+  self_contained_host_runtime_required: true
+  external_application_deployment_drivers_required: false
+
+organization_model:
+  profile: "large-or-strongly-regulated"
+  role_template_coverage_required: true
+  instance_cardinality: "one-or-more-per-role-as-required"
+  three_lines_of_defense_required: true
+  segregation_of_duties_required: true
+
+agent_prompt_policy:
+  standard: "enterprise-agent-prompt-contract-v3"
+  layered_prompt_required: true
+  prompt_versioning_required: true
+  independent_review_required: true
+  semantic_preservation_required: true
+  minimal_sufficient_implementation_required: true
+  functionality_or_performance_reduction_for_code_size_forbidden: true
+  irrelevant_exploration_forbidden: true
+
+context_efficiency_policy:
+  version: "semantic-preservation-context-v1"
+  preserve_original_user_meaning_and_requirements: true
+  exact_duplicate_observation_removal_allowed: true
+  semantic_truncation_forbidden: true
+  repeated_settled_analysis_forbidden: true
+  irrelevant_branch_exploration_forbidden: true
+  invocation_character_and_token_estimate_required: true
+  deterministic_context_retrieval_preferred: true
+
+skill_policy:
+  creator: "enterprise-extension-skill-factory-v1"
+  manual_unvalidated_skills_allowed: false
+  structural_validation_required: true
+  script_execution_tests_required: true
+  forward_test_required_for_complex_skills: true
+  holdout_evaluation_required_for_trigger_optimization: true
+
+runtime_policy:
+  graph_loop_harness_nesting_required: true
+  workflow_composition_registry: "../registries/workflow-compositions.yaml"
+  workflow_composition_selection_required: true
+  workflow_composition_must_be_frozen_on_task: true
+  external_frameworks_are_advisory_until_installed: true
+  workflow_composition_guide: "../docs/WORKFLOW_COMPOSITION_GUIDE.md"
+  hooks_must_be_declarative: true
+  guardrails_may_block: true
+  deterministic_policy_engine_required: true
+  immutable_evidence_required: true
+  project_boundary_required: true
+  project_header: "X-Project-ID"
+  project_workspace_rules_file: ".enterprise-agent/project-rules.yaml"
+  cross_project_aggregate_binding_forbidden: true
+  cross_project_artifact_reuse_forbidden: true
+  cross_project_memory_retrieval_forbidden: true
+
+memory_policy:
+  standard: "./memory-governance.yaml"
+  long_term_memory_required: true
+  memory_is_not_authoritative_business_state: true
+  incremental_ingestion_required: true
+  forced_falsification_required: true
+  draft_first_default: true
+  provenance_confidence_expiry_and_deletion_required: true
+  independent_assurance_memory_isolation_required: true
+  project_and_program_memory_scopes_forbidden: true
+  project_content_in_long_term_memory_forbidden: true
+  deidentified_project_retrospective_only: true
+  controlled_memory_api_required: true
+  memory_mcp_forbidden: true
+  ai_reflect_capability_compatibility_required: true
+  ai_reflect_ownership: "same-author"
+  ai_reflect_external_authorization_required: false
+  ai_reflect_code_reuse_allowed: true
+
+autonomy_policy:
+  default_level: "L2"
+  engineering_maximum: "L4"
+  production_maximum: "controlled-L5"
+  self_modification_direct_to_production: false
+  candidate_eval_canary_and_rollback_required: true
+
+delivery_completion_policy:
+  graph_completion_is_not_final_completion: true
+  release_deployment_is_not_final_completion: true
+  comprehensive_acceptance_required: true
+  supported_host_runtime_verification_required: true
+  external_application_deployment_drivers_required: false
+  final_distribution_required: true
+  final_owner_acceptance_required: true
+  p0_p1_open_defects_allowed: false
+
+standards_and_component_locks:
+  anthropics_skills: "fa0fa64bdc967915dc8399e803be67759e1e62b8"
+  anthropics_claude_code: "015170d3fd84fb57ef4685a64b673fadd0690dc1"
+  anthropics_claude_plugins_official: "06a4dfeffbfee567b419357dbb693ecbd4ff740a"
+  anthropics_defending_code_reference_harness: "6de8141b971d917a461bce4193c8b535a6b6cfc1"
+  leo_sail_ai_reflect: "954ffdc7c746782eda72009eb5d2fdcc2d611cbb"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "受监管服务台与应用支持负责人"
+  short_description: "Execute the governed support role method"
+  default_prompt: "Use $regulated-support to execute the assigned regulated role Work Order."

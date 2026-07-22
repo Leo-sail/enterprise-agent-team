@@ -1,0 +1,4 @@
+interface:
+  display_name: "云平台与基础设施工程师"
+  short_description: "Execute the governed platform role method"
+  default_prompt: "Use $regulated-platform to execute the assigned regulated role Work Order."

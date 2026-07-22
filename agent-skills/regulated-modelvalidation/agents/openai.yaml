@@ -1,0 +1,4 @@
+interface:
+  display_name: "独立模型验证负责人（涉及AI时）"
+  short_description: "Execute the governed modelvalidation role method"
+  default_prompt: "Use $regulated-modelvalidation to execute the assigned regulated role Work Order."

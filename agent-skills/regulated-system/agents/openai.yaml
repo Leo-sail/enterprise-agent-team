@@ -1,0 +1,4 @@
+interface:
+  display_name: "设计系统负责人"
+  short_description: "Execute the governed system role method"
+  default_prompt: "Use $regulated-system to execute the assigned regulated role Work Order."

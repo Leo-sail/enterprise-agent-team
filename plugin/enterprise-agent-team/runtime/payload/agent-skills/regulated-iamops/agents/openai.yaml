@@ -1,0 +1,4 @@
+interface:
+  display_name: "IAM/PAM运营与特权管理员"
+  short_description: "Execute the governed iamops role method"
+  default_prompt: "Use $regulated-iamops to execute the assigned regulated role Work Order."

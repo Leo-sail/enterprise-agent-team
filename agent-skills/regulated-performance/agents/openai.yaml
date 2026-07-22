@@ -1,0 +1,4 @@
+interface:
+  display_name: "独立性能与容量验证负责人"
+  short_description: "Execute the governed performance role method"
+  default_prompt: "Use $regulated-performance to execute the assigned regulated role Work Order."

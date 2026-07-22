@@ -1,0 +1,14 @@
+id: regulated-accountable-v1
+role_id: regulated-accountable
+name: 监管责任高管 Agent
+prompt_ref: AGENT.md
+prompt_version: 1.1.0
+autonomy_level: L2
+tools:
+- read-governance-baseline
+- record-role-deliverable
+skills:
+- regulated-accountable
+reviewer_role_id: regulated-compliance
+active: true
+generated_by: regulated-agent-skill-factory-v1

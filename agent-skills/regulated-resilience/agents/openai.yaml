@@ -1,0 +1,4 @@
+interface:
+  display_name: "独立韧性与灾备验证工程师"
+  short_description: "Execute the governed resilience role method"
+  default_prompt: "Use $regulated-resilience to execute the assigned regulated role Work Order."

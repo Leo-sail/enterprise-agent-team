@@ -1,0 +1,4 @@
+interface:
+  display_name: "用户研究与人因研究员"
+  short_description: "Execute the governed research role method"
+  default_prompt: "Use $regulated-research to execute the assigned regulated role Work Order."

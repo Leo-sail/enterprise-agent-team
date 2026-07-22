@@ -1,0 +1,952 @@
+schema_version: '1.0'
+id: regulated-enterprise-lifecycle
+version: 1.0.0
+source_sha256: 8107e01d1e5f25c2703f398fa5e0688eebd3881b07bc8ea666ce8496d16d3b71
+responsibility_role_count: 86
+stages:
+- id: regulated-stage-00
+  code: '00'
+  name: 法规适用性与责任分类
+  accountable_parties:
+  - 监管责任高管
+  responsible_parties:
+  - 合规、法务、业务Owner
+  consulted_parties:
+  - CRO、DPO、CISO、架构、数据治理
+  informed_parties:
+  - 董事会、PMO、供应商
+  accountable_role_ids:
+  - regulated-accountable
+  responsible_role_ids:
+  - regulated-compliance
+  - regulated-legal
+  - regulated-business
+  consulted_role_ids:
+  - regulated-cro
+  - regulated-dpo
+  - regulated-ciso
+  - regulated-enterprise
+  - regulated-datagov
+  informed_role_ids:
+  - regulated-board
+  - regulated-pmo
+  - regulated-thirdparty
+  - regulated-regliaison
+  controlled_input: 业务想法、实体/地区、数据/模型/用户范围
+  workstreams:
+  - name: 法规与责任
+    description: 识别适用法规、许可证、个人问责、记录、通知和监管接口
+  - name: 分类
+    description: 按业务关键性、数据敏感性、外包、AI和安全后果分级
+  - name: 治理
+    description: 建立三道防线、责任映射、保留期、审计范围和独立性
+  controlled_output: 义务库、系统/数据/模型分类、责任矩阵、初始控制范围
+  gate: G0 合规适用性门禁
+  required_evidence:
+  - 法规来源与版本
+  - 责任/授权/独立性声明
+  - 系统和数据分类
+  - 监管解释或咨询记录
+  stop_conditions:
+  - 法定责任实体不清
+  - 计划依赖未获许可的数据用途
+  - 第二/三道防线无人任命
+  next_stage_codes:
+  - '01'
+  return_stage_codes: []
+  continuous_stage: false
+- id: regulated-stage-01
+  code: '01'
+  name: 商业论证与风险偏好
+  accountable_parties:
+  - 执行发起人
+  responsible_parties:
+  - 项目群总监、产品负责人
+  consulted_parties:
+  - 业务Owner、财务、CRO、CISO、供应商
+  informed_parties:
+  - 董事会、PMO、设计/工程
+  accountable_role_ids:
+  - regulated-sponsor
+  responsible_role_ids:
+  - regulated-program
+  - regulated-po
+  consulted_role_ids:
+  - regulated-business
+  - regulated-finance
+  - regulated-cro
+  - regulated-ciso
+  - regulated-thirdparty
+  informed_role_ids:
+  - regulated-board
+  - regulated-pmo
+  - regulated-designdirector
+  - regulated-engmanager
+  controlled_input: 分类结果、战略目标、候选方案
+  workstreams:
+  - name: 方案
+    description: 比较不建设、采购、定制、分期和替代控制
+  - name: 价值
+    description: 量化收益、TCO、持续合规、运行、退出和集中度成本
+  - name: 风险
+    description: 确认风险偏好、停止条件、资金、资源和监管承诺
+  controlled_output: 商业论证、投资决议、预算基线、RAID和停止条件
+  gate: G1 投资与风险授权
+  required_evidence:
+  - 方案/TCO比较
+  - 收益基线和Owner
+  - 风险偏好和接受权限
+  - 供应商初评/退出假设
+  stop_conditions:
+  - 只有上线日期没有持续成本
+  - 重大风险没有接受权人
+  - 关键供应商无替代/退出可行性
+  next_stage_codes:
+  - '02'
+  return_stage_codes:
+  - '00'
+  continuous_stage: false
+- id: regulated-stage-02
+  code: '02'
+  name: 用户、流程与人因发现
+  accountable_parties:
+  - 业务Owner
+  responsible_parties:
+  - 研究、服务设计、产品、领域专家
+  consulted_parties:
+  - 人因/UX、变更、支持、合规、风险
+  informed_parties:
+  - 架构、工程、验证
+  accountable_role_ids:
+  - regulated-business
+  responsible_role_ids:
+  - regulated-research
+  - regulated-service
+  - regulated-product
+  - regulated-sme
+  consulted_role_ids:
+  - regulated-human
+  - regulated-interaction
+  - regulated-transition
+  - regulated-support
+  - regulated-compliance
+  - regulated-cro
+  informed_role_ids:
+  - regulated-solution
+  - regulated-engmanager
+  - regulated-quality
+  controlled_input: 授权范围、现状流程、用户群
+  workstreams:
+  - name: 研究
+    description: 观察一线、关键岗位、弱势/少数用户和高压场景
+  - name: 服务
+    description: 绘制前后台、人工接管、供应商、投诉和支持蓝图
+  - name: 人因
+    description: 分析认知负荷、告警、误操作、双人复核和恢复
+  controlled_output: 研究证据、服务蓝图、人因风险、采用假设
+  gate: G2 问题/服务/人因确认
+  required_evidence:
+  - 研究计划/原始记录
+  - 服务蓝图和责任断点
+  - 人因风险分析
+  - 采用和培训假设
+  stop_conditions:
+  - 只研究管理层/正常路径
+  - 人工控制和异常接管未建模
+  - 用户证据被选择性呈现
+  next_stage_codes:
+  - '03'
+  return_stage_codes:
+  - '00'
+  - '01'
+  continuous_stage: false
+- id: regulated-stage-03
+  code: '03'
+  name: 数据分类、隐私与第三方
+  accountable_parties:
+  - 数据治理官/DPO
+  responsible_parties:
+  - 数据架构、隐私架构、第三方风险
+  consulted_parties:
+  - 业务Owner、CISO、法务、采购、合规
+  informed_parties:
+  - 研发、验证、PMO、董事会
+  accountable_role_ids:
+  - regulated-datagov
+  - regulated-dpo
+  responsible_role_ids:
+  - regulated-dataarch
+  - regulated-privacyarch
+  - regulated-thirdparty
+  consulted_role_ids:
+  - regulated-business
+  - regulated-ciso
+  - regulated-legal
+  - regulated-finance
+  - regulated-compliance
+  informed_role_ids:
+  - regulated-engmanager
+  - regulated-quality
+  - regulated-pmo
+  - regulated-board
+  controlled_input: 业务流程、数据流、候选供应商
+  workstreams:
+  - name: 数据
+    description: 目录、分类、Owner、血缘、质量、用途、保留、删除和跨境
+  - name: 隐私
+    description: DPIA、法律依据、最小化、主体权利、日志和二次用途
+  - name: 第三方
+    description: 尽调、第四方、分包、SLA、审计权、通知和退出
+  controlled_output: 数据模型/流图、DPIA、处理活动、第三方风险包
+  gate: G3 数据与外部依赖门禁
+  required_evidence:
+  - 数据目录/血缘/用途
+  - DPIA和处理活动记录
+  - 跨境/保留/删除决定
+  - 尽调/合同控制/退出方案
+  stop_conditions:
+  - 无法说明为何收集和保留
+  - 关键第四方不可见
+  - 合同缺少审计权、事件通知或数据返还删除
+  next_stage_codes:
+  - '04'
+  return_stage_codes:
+  - '00'
+  - '01'
+  - '02'
+  continuous_stage: false
+- id: regulated-stage-04
+  code: '04'
+  name: 需求、控制与验收基线
+  accountable_parties:
+  - 业务Owner
+  responsible_parties:
+  - 首席BA、产品、控制Owner
+  consulted_parties:
+  - SME、设计、数据、合规、验证、QA
+  informed_parties:
+  - 架构、研发、运营、审计
+  accountable_role_ids:
+  - regulated-business
+  responsible_role_ids:
+  - regulated-balead
+  - regulated-product
+  - regulated-po
+  consulted_role_ids:
+  - regulated-sme
+  - regulated-designdirector
+  - regulated-datagov
+  - regulated-compliance
+  - regulated-quality
+  - regulated-csv
+  informed_role_ids:
+  - regulated-solution
+  - regulated-engmanager
+  - regulated-serviceowner
+  - regulated-audit
+  controlled_input: 法规/数据/人因决定、研究和目标服务
+  workstreams:
+  - name: 业务
+    description: 流程、规则、角色、权限、异常、人工控制和报表
+  - name: 控制
+    description: 将义务映射为预防/检测/纠正控制和Owner
+  - name: 验收
+    description: 定义功能、NFR、电子记录、审计、数据和业务验收
+  controlled_output: 需求/控制规格、流程、权限/数据矩阵、追踪矩阵
+  gate: G4 需求和控制基线
+  required_evidence:
+  - 义务-控制-需求追踪
+  - 需求/验收和异常案例
+  - 权限/数据/记录矩阵
+  - 控制Owner和测试方法
+  stop_conditions:
+  - 关键控制无Owner
+  - 需求不能客观测试
+  - 控制缺少执行频率和有效性标准
+  next_stage_codes:
+  - '05'
+  return_stage_codes:
+  - '02'
+  - '03'
+  continuous_stage: false
+- id: regulated-stage-05
+  code: '05'
+  name: 体验、视觉与无障碍基线
+  accountable_parties:
+  - 产品设计负责人
+  responsible_parties:
+  - UX、UI、系统、内容、无障碍、人因
+  consulted_parties:
+  - 业务、前端、QA、验证、法务
+  informed_parties:
+  - 架构、变更、支持
+  accountable_role_ids:
+  - regulated-designdirector
+  responsible_role_ids:
+  - regulated-interaction
+  - regulated-ui
+  - regulated-system
+  - regulated-content
+  - regulated-a11y
+  - regulated-human
+  - regulated-uxeng
+  consulted_role_ids:
+  - regulated-business
+  - regulated-frontend
+  - regulated-functional
+  - regulated-quality
+  - regulated-legal
+  - regulated-research
+  informed_role_ids:
+  - regulated-solution
+  - regulated-transition
+  - regulated-support
+  - regulated-trainingdesign
+  controlled_input: 需求、控制、研究和服务蓝图
+  workstreams:
+  - name: 交互/人因
+    description: 设计权限、双人控制、确认、防错、错误、恢复和人工接管
+  - name: 视觉/系统
+    description: 高保真UI、Token、组件、主题、响应式、图标和资产
+  - name: 内容/无障碍
+    description: 术语、通知、本地化、辅助技术、合理便利和例外
+  controlled_output: 设计基线、组件/Token、内容/无障碍验收标准
+  gate: G5 体验与人因门禁
+  required_evidence:
+  - 原型/视觉稿/组件版本
+  - 可用性/人因/辅助技术记录
+  - 内容/本地化验收
+  - 设计差异和例外
+  stop_conditions:
+  - 只有静态正常截图
+  - 关键文本/状态缺失
+  - 无障碍和高后果人因不纳入验收
+  next_stage_codes:
+  - '06'
+  return_stage_codes:
+  - '02'
+  - '04'
+  continuous_stage: false
+- id: regulated-stage-06
+  code: '06'
+  name: 架构、威胁与连续性设计
+  accountable_parties:
+  - 解决方案架构师
+  responsible_parties:
+  - 企业/安全/数据/IAM/BCM架构
+  consulted_parties:
+  - CRO、DPO、SRE、供应链、验证
+  informed_parties:
+  - 产品、研发、PMO、审计
+  accountable_role_ids:
+  - regulated-solution
+  responsible_role_ids:
+  - regulated-enterprise
+  - regulated-securarch
+  - regulated-privacyarch
+  - regulated-dataarch
+  - regulated-integrationarch
+  - regulated-apigov
+  - regulated-iamarch
+  - regulated-bcmarch
+  consulted_role_ids:
+  - regulated-cro
+  - regulated-dpo
+  - regulated-sre
+  - regulated-devsecops
+  - regulated-quality
+  - regulated-thirdparty
+  informed_role_ids:
+  - regulated-product
+  - regulated-engmanager
+  - regulated-pmo
+  - regulated-audit
+  controlled_input: 受控需求、体验、数据和第三方决定
+  workstreams:
+  - name: 架构
+    description: 应用、数据、集成、信任边界、区域、容量和故障模式
+  - name: 安全/隐私
+    description: 威胁、IAM/PAM、加密、密钥、审计、最小化和删除
+  - name: 韧性
+    description: BIA、RTO/RPO、备份、恢复、手工替代和供应商依赖
+  controlled_output: 多视图架构、ADR、威胁/DPIA、BIA/DR、验证策略
+  gate: G6 设计保证门禁
+  required_evidence:
+  - 架构/ADR/例外
+  - 威胁/FMEA/隐私模型
+  - 容量/BIA/RTO/RPO
+  - PoC和质量属性测试方法
+  stop_conditions:
+  - 单点故障和权限边界不清
+  - 恢复目标无业务批准
+  - 高风险假设没有验证计划
+  next_stage_codes:
+  - '07'
+  return_stage_codes:
+  - '03'
+  - '04'
+  - '05'
+  continuous_stage: false
+- id: regulated-stage-07
+  code: '07'
+  name: 验证、质量与工具准备
+  accountable_parties:
+  - 质量与验证总监
+  responsible_parties:
+  - CSV、独立测试架构、QA、配置
+  consulted_parties:
+  - 工程、DevSecOps、合规、DPO、安全
+  informed_parties:
+  - 项目、产品、审计
+  accountable_role_ids:
+  - regulated-quality
+  responsible_role_ids:
+  - regulated-csv
+  - regulated-testarch
+  - regulated-automation
+  - regulated-config
+  consulted_role_ids:
+  - regulated-engmanager
+  - regulated-devsecops
+  - regulated-compliance
+  - regulated-dpo
+  - regulated-ciso
+  - regulated-records
+  informed_role_ids:
+  - regulated-program
+  - regulated-po
+  - regulated-audit
+  - regulated-ivv
+  controlled_input: 批准架构、需求、控制和设计基线
+  workstreams:
+  - name: 验证
+    description: 批准验证主计划、风险分类、抽样、追踪、偏差和见证
+  - name: 工具/环境
+    description: 确认仓库、测试工具、环境、数据、制品和电子签名适用性
+  - name: 人员/权限
+    description: 培训角色、职责分离、访问、代理和能力资格
+  controlled_output: 验证主计划、工具/环境确认、配置/培训/权限基线
+  gate: G7 验证开工准备
+  required_evidence:
+  - 验证计划/风险覆盖
+  - 工具/环境确认
+  - 测试数据合法性/代表性
+  - 人员培训和权限记录
+  stop_conditions:
+  - 开发者可修改验证证据
+  - 工具和环境未确认适用
+  - 测试数据违反隐私或无代表性
+  next_stage_codes:
+  - 08
+  return_stage_codes:
+  - '04'
+  - '05'
+  - '06'
+  continuous_stage: false
+- id: regulated-stage-08
+  code: 08
+  name: 受控工程与持续控制
+  accountable_parties:
+  - 工程总监
+  responsible_parties:
+  - Tech Lead、研发、DevSecOps、配置、AppSec
+  consulted_parties:
+  - 产品、设计、QA、验证、数据
+  informed_parties:
+  - PMO、风险、运营
+  accountable_role_ids:
+  - regulated-engmanager
+  responsible_role_ids:
+  - regulated-techlead
+  - regulated-frontend
+  - regulated-backend
+  - regulated-client
+  - regulated-integration
+  - regulated-dataeng
+  - regulated-dba
+  - regulated-aiml
+  - regulated-mlops
+  - regulated-devsecops
+  - regulated-config
+  - regulated-securarch
+  - regulated-uxeng
+  consulted_role_ids:
+  - regulated-po
+  - regulated-designdirector
+  - regulated-functional
+  - regulated-quality
+  - regulated-datagov
+  - regulated-apigov
+  informed_role_ids:
+  - regulated-pmo
+  - regulated-cro
+  - regulated-serviceowner
+  - regulated-problem
+  controlled_input: 受控基线、详细设计、测试和控制规格
+  workstreams:
+  - name: 开发
+    description: 受控迭代、同行评审、单元/组件/集成、数据库和配置变更
+  - name: 安全/供应链
+    description: 扫描、SBOM、签名、依赖、密钥、来源和策略即代码
+  - name: 追踪/记录
+    description: 需求-设计-代码-测试-偏差双向追踪，保留原始结果
+  controlled_output: 可追溯制品、代码/测试/安全证据、SBOM、偏差/CAPA
+  gate: 每迭代DoD + 配置审计
+  required_evidence:
+  - 评审/签名/版本
+  - 自动化原始结果
+  - 扫描/SBOM/来源证明
+  - 追踪/偏差/CAPA
+  stop_conditions:
+  - 作者自批关键变更
+  - 失败结果删除无偏差
+  - 口头变更未更新追踪和批准
+  next_stage_codes:
+  - 09
+  return_stage_codes:
+  - '04'
+  - '05'
+  - '06'
+  - '07'
+  continuous_stage: false
+- id: regulated-stage-09
+  code: 09
+  name: 独立系统与控制验证
+  accountable_parties:
+  - 质量与验证总监
+  responsible_parties:
+  - IV&V、功能、性能、韧性、安全、无障碍、数据验证
+  consulted_parties:
+  - 业务见证人、QA、研发、SRE、合规
+  informed_parties:
+  - 董事会、项目群、发布
+  accountable_role_ids:
+  - regulated-quality
+  responsible_role_ids:
+  - regulated-ivv
+  - regulated-functional
+  - regulated-automation
+  - regulated-performance
+  - regulated-resilience
+  - regulated-securitytest
+  - regulated-pentest
+  - regulated-a11yqa
+  - regulated-dataquality
+  - regulated-modelvalidation
+  consulted_role_ids:
+  - regulated-business
+  - regulated-csv
+  - regulated-engmanager
+  - regulated-sre
+  - regulated-compliance
+  - regulated-controltesting
+  informed_role_ids:
+  - regulated-board
+  - regulated-program
+  - regulated-release
+  - regulated-externalaudit
+  controlled_input: 配置冻结、功能完整候选和验证计划
+  workstreams:
+  - name: 功能/控制
+    description: 正负向、权限、审计、记录、边界、异常和端到端
+  - name: 质量属性
+    description: 性能、长稳、故障、恢复、安全、无障碍和迁移数据
+  - name: 独立保证
+    description: 核对追踪、样本、环境、原始证据、偏差和复测
+  controlled_output: 独立测试包、覆盖/追踪、缺陷/偏差、验证总结草案
+  gate: G8 验证退出
+  required_evidence:
+  - 签名协议/原始结果
+  - 缺陷/偏差/复测
+  - 性能/安全/无障碍/迁移报告
+  - 独立IV&V意见
+  stop_conditions:
+  - 关键测试由开发自证
+  - 高危缺陷无修复或正式接受
+  - 生产差异无法解释
+  next_stage_codes:
+  - '10'
+  return_stage_codes:
+  - 08
+  continuous_stage: false
+- id: regulated-stage-10
+  code: '10'
+  name: 业务验收、培训与运营就绪
+  accountable_parties:
+  - 业务Owner/服务Owner
+  responsible_parties:
+  - 业务UAT、实施、变更、培训、支持、SOC、记录
+  consulted_parties:
+  - QA、验证、SRE、合规、DPO、法务
+  informed_parties:
+  - 所有受影响用户和供应商
+  accountable_role_ids:
+  - regulated-business
+  - regulated-serviceowner
+  responsible_role_ids:
+  - regulated-functional
+  - regulated-transition
+  - regulated-trainingdesign
+  - regulated-support
+  - regulated-soc
+  - regulated-recordsrun
+  consulted_role_ids:
+  - regulated-quality
+  - regulated-sre
+  - regulated-compliance
+  - regulated-dpo
+  - regulated-legal
+  - regulated-iamops
+  informed_role_ids:
+  - regulated-pmo
+  - regulated-thirdparty
+  - regulated-vendorrun
+  - regulated-regliaison
+  controlled_input: 通过独立验证的候选和业务案例
+  workstreams:
+  - name: 业务
+    description: 真实岗位执行控制、异常、人工接管、报表和投诉路径
+  - name: 能力
+    description: 分角色培训、模拟、考试、再认证并关联权限
+  - name: 运营
+    description: SOP、值班、SOC、服务台、记录、通知和供应商就绪
+  controlled_output: UAT签署、运营准备、资格记录、SOP/支持/通知
+  gate: G9 业务与运营合规就绪
+  required_evidence:
+  - 独立业务UAT
+  - 培训能力/权限关联
+  - SOP/Runbook/值班
+  - 记录/隐私/安全事件流程
+  stop_conditions:
+  - 项目成员代签UAT
+  - 高风险岗位未认证
+  - 无事件通知、投诉或监管沟通流程
+  next_stage_codes:
+  - '11'
+  return_stage_codes:
+  - 08
+  - 09
+  continuous_stage: false
+- id: regulated-stage-11
+  code: '11'
+  name: 迁移、对账与灾备演练
+  accountable_parties:
+  - 业务/数据Owner
+  responsible_parties:
+  - 迁移、DBA、数据工程、业务对账、SRE/BCM
+  consulted_parties:
+  - 独立数据验证、发布、QA、审计见证
+  informed_parties:
+  - 业务、供应商、监管联络
+  accountable_role_ids:
+  - regulated-business
+  - regulated-datagov
+  responsible_role_ids:
+  - regulated-migration
+  - regulated-dba
+  - regulated-dataeng
+  - regulated-sre
+  - regulated-bcm
+  consulted_role_ids:
+  - regulated-dataquality
+  - regulated-release
+  - regulated-quality
+  - regulated-audit
+  - regulated-resilience
+  informed_role_ids:
+  - regulated-thirdparty
+  - regulated-regliaison
+  - regulated-serviceowner
+  - regulated-support
+  controlled_input: 迁移策略、冻结候选、验证版本和DR方案
+  workstreams:
+  - name: 迁移
+    description: 全量、增量、冻结、映射、转换、性能和回退
+  - name: 对账
+    description: 计数、哈希、金额、关键字段、报表和业务抽样
+  - name: 韧性
+    description: 故障转移、恢复、通信、手工替代、权限和记录
+  controlled_output: 对账签署、切换/回退、DR演练、缺陷关闭
+  gate: G10 切换与连续性门禁
+  required_evidence:
+  - 脚本/日志/版本
+  - 多层对账/差异
+  - 回退/DR实际时间线
+  - 冻结/通信/批准
+  stop_conditions:
+  - 无法在窗口内完成验证
+  - 回退只存在文档
+  - 执行人与最终对账批准相同
+  next_stage_codes:
+  - '12'
+  return_stage_codes:
+  - 08
+  - 09
+  - '10'
+  continuous_stage: false
+- id: regulated-stage-12
+  code: '12'
+  name: CAB、监管发布与Go/No-Go
+  accountable_parties:
+  - 变更/发布经理
+  responsible_parties:
+  - 各领域签署人、PMO、项目群
+  consulted_parties:
+  - 业务、验证、QA、安全、隐私、合规、SRE
+  informed_parties:
+  - 董事会、供应商、用户和监管联络
+  accountable_role_ids:
+  - regulated-release
+  responsible_role_ids:
+  - regulated-pmo
+  - regulated-program
+  - regulated-recordsrun
+  consulted_role_ids:
+  - regulated-business
+  - regulated-quality
+  - regulated-compliance
+  - regulated-ciso
+  - regulated-dpo
+  - regulated-sre
+  - regulated-cro
+  - regulated-accountable
+  informed_role_ids:
+  - regulated-board
+  - regulated-thirdparty
+  - regulated-regliaison
+  - regulated-support
+  - regulated-vendorrun
+  controlled_input: 所有门禁证据、残余风险、制品和Runbook
+  workstreams:
+  - name: 证据核对
+    description: 逐项确认基线、哈希、签署、分权、通知、监控和回退
+  - name: 风险决定
+    description: 记录继续、延期、条件批准、拒绝和责任人
+  - name: 监管/合同
+    description: 确认通知、窗口、供应商、数据地区和保密要求
+  controlled_output: 不可变发布基线、CAB/Go-NoGo、监管沟通和现场计划
+  gate: G11 生产授权
+  required_evidence:
+  - 门禁签署包
+  - 残余风险/例外
+  - 基线哈希/分权
+  - 通知/通信/监管记录
+  stop_conditions:
+  - 强制签署缺失
+  - 临时加入未经验证变更
+  - 回退阈值和决定人不清
+  next_stage_codes:
+  - '13'
+  return_stage_codes:
+  - '10'
+  - '11'
+  continuous_stage: false
+- id: regulated-stage-13
+  code: '13'
+  name: 分批发布、Hypercare与稳定退出
+  accountable_parties:
+  - 服务Owner/事件指挥官
+  responsible_parties:
+  - 发布、SRE、SOC、业务验证、支持、研发、供应商
+  consulted_parties:
+  - 风险、合规、DPO、法务、验证
+  informed_parties:
+  - 高管、用户、监管联络
+  accountable_role_ids:
+  - regulated-serviceowner
+  - regulated-incident
+  responsible_role_ids:
+  - regulated-release
+  - regulated-sre
+  - regulated-soc
+  - regulated-business
+  - regulated-support
+  - regulated-techlead
+  - regulated-vendorrun
+  - regulated-observability
+  consulted_role_ids:
+  - regulated-cro
+  - regulated-compliance
+  - regulated-dpo
+  - regulated-legal
+  - regulated-quality
+  - regulated-problem
+  informed_role_ids:
+  - regulated-board
+  - regulated-regliaison
+  - regulated-accountable
+  - regulated-program
+  controlled_input: 批准制品、分批计划和指挥Runbook
+  workstreams:
+  - name: 发布
+    description: 试点/区域/租户分批、暴露控制、技术和业务冒烟
+  - name: 控制
+    description: 实时核对SLO、业务控制、安全、隐私、数据质量和投诉
+  - name: 指挥
+    description: 单一指挥继续/暂停/回退，保留时间线、证据和通知
+  controlled_output: 发布/迁移日志、业务验证、事件/通知和稳定报告
+  gate: G12 稳定退出
+  required_evidence:
+  - 执行者/时间线
+  - 业务交易/控制验证
+  - 监控/异常/决定
+  - 问题/回退/通知
+  stop_conditions:
+  - 实际制品与批准基线不一致
+  - 关键业务控制异常
+  - 指挥链或监控存在盲区
+  next_stage_codes:
+  - '14'
+  return_stage_codes:
+  - '11'
+  - '12'
+  continuous_stage: false
+- id: regulated-stage-14
+  code: '14'
+  name: 持续控制、再验证、审计与退役
+  accountable_parties:
+  - 服务Owner/业务Owner
+  responsible_parties:
+  - 第一线运营、第二线监督、验证、审计、产品
+  consulted_parties:
+  - CRO、CISO、DPO、合规、供应商、董事会
+  informed_parties:
+  - 监管/外部审计/用户
+  accountable_role_ids:
+  - regulated-serviceowner
+  - regulated-business
+  responsible_role_ids:
+  - regulated-platform
+  - regulated-sre
+  - regulated-soc
+  - regulated-iamops
+  - regulated-support
+  - regulated-problem
+  - regulated-recordsrun
+  - regulated-vendorrun
+  - regulated-finops
+  - regulated-observability
+  - regulated-transition
+  consulted_role_ids:
+  - regulated-cro
+  - regulated-ciso
+  - regulated-dpo
+  - regulated-compliance
+  - regulated-board
+  - regulated-thirdparty
+  - regulated-quality
+  - regulated-audit
+  - regulated-modelrisk
+  - regulated-financial
+  - regulated-records
+  informed_role_ids:
+  - regulated-regliaison
+  - regulated-externalaudit
+  - regulated-accountable
+  - regulated-po
+  controlled_input: 生产服务、控制/SLO、事件、模型、使用和成本数据
+  workstreams:
+  - name: 持续控制
+    description: 监控SLO、访问、漏洞、数据质量、模型、供应商、记录和投诉
+  - name: 保证
+    description: 周期复审、再验证、渗透、恢复、权限、控制测试和审计整改
+  - name: 变更/退役
+    description: 按风险重走门禁；归档/删除数据，关闭账号、接口、密钥、合同和资源
+  controlled_output: 控制运行/审计证据、再验证、CAPA、服务/风险报告或退役证明
+  gate: 月度服务、季度风险、年度独立保证
+  required_evidence:
+  - 控制趋势/样本
+  - 权限/漏洞/供应商/模型复核
+  - 事件/CAPA有效性
+  - 退役/归档/删除/回收证明
+  stop_conditions:
+  - 控制只上线前测一次
+  - 例外无Owner/到期
+  - 退役后仍有账号、接口、密钥或无主数据
+  next_stage_codes:
+  - '14'
+  return_stage_codes:
+  - '03'
+  - '04'
+  - '05'
+  - '06'
+  - '07'
+  - 08
+  - 09
+  - '10'
+  - '11'
+  - '12'
+  - '13'
+  continuous_stage: true
+edges:
+  '00':
+  - '01'
+  '01':
+  - '02'
+  - '00'
+  '02':
+  - '03'
+  - '00'
+  - '01'
+  '03':
+  - '04'
+  - '00'
+  - '01'
+  - '02'
+  '04':
+  - '05'
+  - '02'
+  - '03'
+  '05':
+  - '06'
+  - '02'
+  - '04'
+  '06':
+  - '07'
+  - '03'
+  - '04'
+  - '05'
+  '07':
+  - 08
+  - '04'
+  - '05'
+  - '06'
+  08:
+  - 09
+  - '04'
+  - '05'
+  - '06'
+  - '07'
+  09:
+  - '10'
+  - 08
+  '10':
+  - '11'
+  - 08
+  - 09
+  '11':
+  - '12'
+  - 08
+  - 09
+  - '10'
+  '12':
+  - '13'
+  - '10'
+  - '11'
+  '13':
+  - '14'
+  - '11'
+  - '12'
+  '14':
+  - '14'
+  - '03'
+  - '04'
+  - '05'
+  - '06'
+  - '07'
+  - 08
+  - 09
+  - '10'
+  - '11'
+  - '12'
+  - '13'

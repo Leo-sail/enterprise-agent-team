@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全漏洞 / Security vulnerability
+    url: https://github.com/Leo-sail
+    about: 使用私有漏洞报告或私下联系维护者。Use private vulnerability reporting or contact the maintainer privately.

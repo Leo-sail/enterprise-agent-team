@@ -1,0 +1,14 @@
+id: regulated-integration-v1
+role_id: regulated-integration
+name: 集成工程师 Agent
+prompt_ref: AGENT.md
+prompt_version: 1.1.0
+autonomy_level: L2
+tools:
+- read-governance-baseline
+- record-role-deliverable
+skills:
+- regulated-integration
+reviewer_role_id: regulated-quality
+active: true
+generated_by: regulated-agent-skill-factory-v1

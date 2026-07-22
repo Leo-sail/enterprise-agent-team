@@ -1,0 +1,14 @@
+id: regulated-mlops-v1
+role_id: regulated-mlops
+name: 模型平台与MLOps工程师（涉及AI时） Agent
+prompt_ref: AGENT.md
+prompt_version: 1.1.0
+autonomy_level: L2
+tools:
+- read-governance-baseline
+- record-role-deliverable
+skills:
+- regulated-mlops
+reviewer_role_id: regulated-quality
+active: true
+generated_by: regulated-agent-skill-factory-v1

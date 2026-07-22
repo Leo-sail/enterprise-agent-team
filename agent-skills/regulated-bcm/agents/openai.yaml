@@ -1,0 +1,4 @@
+interface:
+  display_name: "连续性与灾备监督负责人"
+  short_description: "Execute the governed bcm role method"
+  default_prompt: "Use $regulated-bcm to execute the assigned regulated role Work Order."

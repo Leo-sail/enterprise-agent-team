@@ -1,0 +1,4 @@
+interface:
+  display_name: "Extension Skill Factory"
+  short_description: "Create and validate governed host-native Skills"
+  default_prompt: "Use $extension-skill-factory to create or validate a production-grade Skill with the bundled offline factory."

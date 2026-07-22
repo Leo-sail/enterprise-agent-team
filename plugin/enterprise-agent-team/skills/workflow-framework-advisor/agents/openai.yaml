@@ -1,0 +1,4 @@
+interface:
+  display_name: "Workflow Framework Advisor"
+  short_description: "Design governed nested Agent framework workflows"
+  default_prompt: "Use $workflow-framework-advisor to recommend and explain the correct nested framework composition for my software goal."

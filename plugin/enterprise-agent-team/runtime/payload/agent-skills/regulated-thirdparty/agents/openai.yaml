@@ -1,0 +1,4 @@
+interface:
+  display_name: "第三方风险监督负责人"
+  short_description: "Execute the governed thirdparty role method"
+  default_prompt: "Use $regulated-thirdparty to execute the assigned regulated role Work Order."

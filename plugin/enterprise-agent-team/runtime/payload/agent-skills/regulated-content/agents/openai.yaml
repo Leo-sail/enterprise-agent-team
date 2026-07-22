@@ -1,0 +1,4 @@
+interface:
+  display_name: "UX文案、本地化与记录内容设计师"
+  short_description: "Execute the governed content role method"
+  default_prompt: "Use $regulated-content to execute the assigned regulated role Work Order."

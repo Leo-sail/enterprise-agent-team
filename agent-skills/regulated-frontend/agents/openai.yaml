@@ -1,0 +1,4 @@
+interface:
+  display_name: "前端工程师"
+  short_description: "Execute the governed frontend role method"
+  default_prompt: "Use $regulated-frontend to execute the assigned regulated role Work Order."

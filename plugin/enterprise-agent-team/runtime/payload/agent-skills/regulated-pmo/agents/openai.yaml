@@ -1,0 +1,4 @@
+interface:
+  display_name: "PMO、治理与证据秘书处"
+  short_description: "Execute the governed pmo role method"
+  default_prompt: "Use $regulated-pmo to execute the assigned regulated role Work Order."

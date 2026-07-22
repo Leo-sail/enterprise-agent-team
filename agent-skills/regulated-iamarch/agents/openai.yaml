@@ -1,0 +1,4 @@
+interface:
+  display_name: "IAM/PAM与密码架构师"
+  short_description: "Execute the governed iamarch role method"
+  default_prompt: "Use $regulated-iamarch to execute the assigned regulated role Work Order."
